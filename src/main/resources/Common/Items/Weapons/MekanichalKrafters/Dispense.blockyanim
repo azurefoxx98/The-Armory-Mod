@@ -113,19 +113,29 @@
     "Barrel": {
       "position": [
         {
+          "time": 0,
+          "delta": {"x": 0, "y": 0, "z": 0},
+          "interpolationType": "linear"
+        },
+        {
           "time": 58,
           "delta": {"x": 0, "y": 0, "z": 0},
-          "interpolationType": "smooth"
+          "interpolationType": "linear"
         },
         {
           "time": 78,
           "delta": {"x": 0, "y": 104, "z": 0},
-          "interpolationType": "smooth"
+          "interpolationType": "linear"
         },
         {
           "time": 100,
-          "delta": {"x": 0, "y": 67, "z": 0},
-          "interpolationType": "smooth"
+          "delta": {"x": 0, "y": 60, "z": 0},
+          "interpolationType": "linear"
+        },
+        {
+          "time": 145,
+          "delta": {"x": 0, "y": 60, "z": 0},
+          "interpolationType": "linear"
         }
       ],
       "orientation": [
@@ -175,7 +185,13 @@
           "interpolationType": "smooth"
         }
       ],
-      "shapeStretch": [],
+      "shapeStretch": [
+        {
+          "time": 0,
+          "delta": {"x": 8, "y": 8, "z": 8},
+          "interpolationType": "linear"
+        }
+      ],
       "shapeVisible": [],
       "shapeUvOffset": []
     }

@@ -1,0 +1,132 @@
+{
+  "RenderMode": "Erosion",
+  "ParticleRotationInfluence": "BillboardVelocity",
+  "LinearFiltering": true,
+  "LightInfluence": 0.0,
+  "ParticleRotateWithSpawner": true,
+  "MaxConcurrentParticles": 10,
+  "ParticleLifeSpan": {
+    "Min": 0.3,
+    "Max": 0.5
+  },
+  "SpawnRate": {
+    "Min": 50.0,
+    "Max": 70.0
+  },
+  "Particle": {
+    "Texture": "Particles/Textures/Rnd/Crack_Split3.png",
+    "ScaleRatioConstraint": "None",
+    "SoftParticles": "Require",
+    "Animation": {
+      "0": {
+        "FrameIndex": {
+          "Min": 0,
+          "Max": 0
+        },
+        "Scale": {
+          "X": {
+            "Min": 0.5,
+            "Max": 0.5
+          },
+          "Y": {
+            "Min": 0.5,
+            "Max": 0.5
+          }
+        },
+        "Opacity": 0.0,
+        "Color": "#147ee1"
+      },
+      "20": {
+        "Opacity": 1.0,
+        "Scale": {
+          "X": {
+            "Min": 1.0,
+            "Max": 1.0
+          },
+          "Y": {
+            "Min": 1.0,
+            "Max": 1.0
+          }
+        }
+      },
+      "50": {},
+      "100": {
+        "Opacity": 0,
+        "Scale": {
+          "X": {
+            "Min": 0.5,
+            "Max": 0.8
+          },
+          "Y": {
+            "Min": 1.2,
+            "Max": 1.5
+          }
+        },
+        "Color": "#fff5a2"
+      }
+    },
+    "InitialAnimationFrame": {
+      "Opacity": 0.892,
+      "Color": "#5600f5",
+      "FrameIndex": {
+        "Min": 1,
+        "Max": 1
+      },
+      "Scale": {
+        "X": {
+          "Min": 0.1,
+          "Max": 0.4
+        },
+        "Y": {
+          "Min": 0.1,
+          "Max": 0.4
+        }
+      },
+      "Rotation": {
+        "Z": {
+          "Min": 0,
+          "Max": 360
+        },
+        "Y": {
+          "Min": 0,
+          "Max": 360
+        },
+        "X": {
+          "Min": 0,
+          "Max": 360
+        }
+      }
+    },
+    "FrameSize": {
+      "Width": 256,
+      "Height": 256
+    }
+  },
+  "SpawnBurst": false,
+  "InitialVelocity": {
+    "Speed": {
+      "Min": 0.5,
+      "Max": 1.0
+    },
+    "Yaw": {
+      "Min": -30.0,
+      "Max": 30.0
+    },
+    "Pitch": {
+      "Min": -30.0,
+      "Max": 30.0
+    }
+  },
+  "EmitOffset": {
+    "X": {
+      "Max": 0.2
+    },
+    "Y": {
+      "Max": 0.2
+    },
+    "Z": {
+      "Max": 0.2
+    }
+  },
+  "UseEmitDirection": false
+}

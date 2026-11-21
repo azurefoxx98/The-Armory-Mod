@@ -60,7 +60,7 @@
         }
       ]
     },
-    "BlockSoundSetId": "Wood",
+    "BlockSoundSetId": "Metal",
     "BlockEntity": {
       "Components": {
         "MekanichalKrafterDispenser": {}
@@ -76,16 +76,23 @@
     "State": {
       "Definitions": {
         "Dispense": {
-          "CustomModelAnimation": "Items/Weapons/MekanichalKrafters/Dispense.blockyanim"
+          "CustomModelAnimation": "Items/Weapons/MekanichalKrafters/Dispense.blockyanim",
+          "Light": {
+            "Color": "#e40",
+            "Radius": 1
+          },
+          "AmbientSoundEventId": "Explosive_Mek_Krafter_Eject",
+          "Looping": true
         }
       }
     },
     "FlipType": "Symmetric",
     "RotationYawPlacementOffset": "TwoSeventy",
     "RandomRotation": "None",
-    "Looping": false,
+    "Looping": true,
     "CustomModelScale": 1.5,
-    "HitboxType": "Mekanichal_Crafter_Explosive_HB"
+    "HitboxType": "Mekanichal_Crafter_Explosive_HB",
+    "AmbientSoundEventId": "Explosive_Mek_Krafter_Ambient"
   },
   "PlayerAnimationsId": "Block",
   "IconProperties": {

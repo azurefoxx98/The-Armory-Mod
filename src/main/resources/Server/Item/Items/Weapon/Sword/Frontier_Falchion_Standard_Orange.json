@@ -1,0 +1,45 @@
+{
+  "Parent": "Frontier_Falchion_Standard",
+  "Quality": "Uncommon",
+  "Icon": "Icons/ItemsGenerated/Frontier_Falchion_Standard_Orange.png",
+  "Texture": "Items/Weapons/Frontier Falchion/Orange.png",
+  "Recipe": {
+    "Input": [
+      {
+        "Quantity": 1,
+        "ResourceTypeId": "Resource_Frontier_Falchion"
+      }
+    ],
+    "BenchRequirement": [
+      {
+        "Id": "ArmoryAlteration",
+        "Type": "StructuralCrafting",
+        "Categories": [
+          "ArmoryAlteration"
+        ]
+      }
+    ],
+    "KnowledgeRequired": false,
+    "TimeSeconds": 0
+  },
+  "Weapon": {
+    "StatModifiers": {
+      "Health": [
+        {
+          "Target": "Max",
+          "CalculationType": "Additive",
+          "Amount": 5
+        }
+      ],
+      "SignatureEnergy": [
+        {
+          "Target": "Max",
+          "CalculationType": "Additive",
+          "Amount": 20
+        }
+      ]
+    },
+    "EntityStatsToClear": [ "SignatureEnergy" ]
+  },
+  "Categories": [ "ArmoryCategory.ArmoryWeapons", "Items.Weapons" ]
+}

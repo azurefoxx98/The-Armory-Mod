@@ -1,0 +1,27 @@
+{
+  "Parent": "Arcspur",
+  "Quality": "Uncommon",
+  "Icon": "Icons/ItemsGenerated/Arcspur_Black.png",
+  "Texture": "Items/Weapons/Arcspur/Black.png",
+  "Recipe": {
+    "Input": [
+      {
+        "Quantity": 1,
+        "ResourceTypeId": "Resource_Arcspur"
+      }
+    ],
+    "BenchRequirement": [
+      {
+        "Id": "ArmoryAlteration",
+        "Type": "StructuralCrafting",
+        "Categories": [
+          "ArmoryAlteration"
+        ]
+      }
+    ],
+    "KnowledgeRequired": false,
+    "TimeSeconds": 0
+  },
+  "Categories": [ "ArmoryCategory.ArmoryWeapons", "Items.Weapons" ],
+  "SubCategory": "Arcspur"
+}

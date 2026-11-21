@@ -1,0 +1,60 @@
+{
+  "Parent": "Iron_Flamberge_Standard",
+  "Quality": "Uncommon",
+  "Icon": "Icons/ItemsGenerated/Iron_Flamberge_Standard_Black.png",
+  "Texture": "Items/Weapons/Flamberge/Black.png",
+  "Recipe": {
+    "Input": [
+      {
+        "Quantity": 1,
+        "ResourceTypeId": "Resource_Iron_Flamberge_Standard"
+      }
+    ],
+    "BenchRequirement": [
+      {
+        "Id": "ArmoryAlteration",
+        "Type": "StructuralCrafting",
+        "Categories": [
+          "ArmoryAlteration"
+        ]
+      }
+    ],
+    "KnowledgeRequired": false,
+    "TimeSeconds": 0
+  },
+  "IconProperties": {
+    "Scale": 0.21,
+    "Translation": [ -56, -44 ],
+    "Rotation": [ 45, 90, 0 ]
+  },
+  "Categories": [ "ArmoryCategory.ArmoryWeapons", "Items.Weapons" ],
+  "Weapon": {
+    "StatModifiers": {
+      "SignatureEnergy": [
+        {
+          "Amount": 20,
+          "CalculationType": "Additive"
+        }
+      ]
+    },
+    "EntityStatsToClear": [ "SignatureEnergy" ]
+  },
+  "Interactions": {
+    "Primary": "Longsword_Attack"
+  },
+  "Particles": [
+    {
+      "SystemId": "Weapon_Heat_System",
+      "TargetEntityPart": "PrimaryItem",
+      "TargetNodeName": "SwordTip",
+      "Scale": 1,
+      "PositionOffset": {
+        "Y": 0.2
+      },
+      "RotationOffset": {
+        "Pitch": 0,
+        "Roll": 90
+      }
+    }
+  ]
+}

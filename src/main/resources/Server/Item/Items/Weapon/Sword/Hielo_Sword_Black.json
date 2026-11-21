@@ -1,0 +1,27 @@
+{
+  "Parent": "Hielo_Sword",
+  "Quality": "Uncommon",
+  "Icon": "Icons/ItemsGenerated/Hielo_Sword_Black.png",
+  "Texture": "Items/Weapons/Hielo/Black.png",
+  "Recipe": {
+    "Input": [
+      {
+        "Quantity": 1,
+        "ResourceTypeId": "Resource_Hielo_Sword"
+      }
+    ],
+    "BenchRequirement": [
+      {
+        "Id": "ArmoryAlteration",
+        "Type": "StructuralCrafting",
+        "Categories": [
+          "ArmoryAlteration"
+        ]
+      }
+    ],
+    "KnowledgeRequired": false,
+    "TimeSeconds": 0
+  },
+  "Categories": [ "ArmoryCategory.ArmoryWeapons", "Items.Weapons" ],
+  "SubCategory": "Hielo Sword"
+}

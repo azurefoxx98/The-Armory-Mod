@@ -3,9 +3,7 @@
     "Name": "server.items.DaemonPlushie.name"
   },
   "Icon": "Icons/ItemsGenerated/Deco_Daemon_Plushie.png",
-  "Categories": [
-    "ArmoryCategory.ArmoryProps"
-  ],
+  "Categories": [ "ArmoryCategory.ArmoryProps" ],
   "Interactions": {
     "Primary": "Block_Primary",
     "Secondary": "Block_Secondary"
@@ -37,7 +35,12 @@
       "Use": {
         "Interactions": [
           {
-            "Type": "Simple",
+            "Type": "ChangeState",
+            "Changes": {
+              "default": "Static",
+              "Static": "Possessed",
+              "Possessed": "Static"
+            },
             "Effects": {
               "WorldSoundEventId": "DaemonPlushSFX",
               "CameraEffect": "Gobliterator_Arena_Horn"
@@ -53,25 +56,32 @@
         }
       ]
     },
-    "ParticleColor": "#75755b"
+    "ParticleColor": "#75755b",
+    "State": {
+      "Definitions": {
+        "Static": {},
+        "Possessed": {
+          "CustomModelAnimation": "Items/Blocks/Possess.blockyanim",
+          "Light": {
+            "Color": "#771100",
+            "Radius": 3
+          },
+          "Particles": [
+            {
+              "SystemId": "Praetorian_Summon_Ground"
+            }
+          ]
+        }
+      }
+    }
   },
-  "PlayerAnimationsId": "Block",
   "IconProperties": {
     "Scale": 0.7,
-    "Rotation": [
-      9,
-      335,
-      359
-    ],
-    "Translation": [
-      1,
-      -16
-    ]
+    "Rotation": [ 9, 335, 359 ],
+    "Translation": [ 1, -16 ]
   },
   "Tags": {
-    "Type": [
-      "Deco"
-    ]
+    "Type": [ "Deco" ]
   },
   "ItemSoundSetId": "ISS_Blocks_Wood",
   "Recipe": {
@@ -89,9 +99,7 @@
       {
         "Type": "Crafting",
         "Id": "Furniture_Bench",
-        "Categories": [
-          "Furniture_Misc"
-        ]
+        "Categories": [ "Furniture_Misc" ]
       }
     ]
   },

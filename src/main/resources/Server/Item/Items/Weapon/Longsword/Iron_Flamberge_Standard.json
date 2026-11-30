@@ -40,7 +40,9 @@
   "Texture": "Items/Weapons/Flamberge/Standard.png",
   "PlayerAnimationsId": "Longsword",
   "Interactions": {
-    "Primary": "Longsword_Attack"
+    "Ability1": "Root_Weapon_Flamberge_Flamestrike",
+    "Primary": "Longsword_Attack",
+    "Secondary": "Longsword_Block"
   },
   "InteractionVars": {
     "Longsword_Swing_Left_Effect": {
@@ -67,17 +69,13 @@
           },
           "DamageEffects": {
             "WorldSoundEventId": "SFX_Longsword_Special_Impact"
-          }
-        }
-      ]
-    },
-    "Longsword_Swing_Right_Effect": {
-      "Interactions": [
-        {
-          "Parent": "Longsword_Swing_Left_Effect",
-          "Effects": {
-            "WorldSoundEventId": "SFX_Longsword_Special_Swing"
-          }
+          },
+          "EntityStatsOnHit": [
+            {
+              "EntityStatId": "SignatureEnergy",
+              "Amount": 3
+            }
+          ]
         }
       ]
     },
@@ -94,17 +92,13 @@
           },
           "DamageEffects": {
             "WorldSoundEventId": "SFX_Longsword_Special_Impact"
-          }
-        }
-      ]
-    },
-    "Longsword_Swing_Up_Left_Effect": {
-      "Interactions": [
-        {
-          "Parent": "Longsword_Swing_Left_Effect",
-          "Effects": {
-            "WorldSoundEventId": "SFX_Longsword_Special_Swing"
-          }
+          },
+          "EntityStatsOnHit": [
+            {
+              "EntityStatId": "SignatureEnergy",
+              "Amount": 3
+            }
+          ]
         }
       ]
     },
@@ -121,11 +115,16 @@
           },
           "DamageEffects": {
             "WorldSoundEventId": "SFX_Longsword_Special_Impact"
-          }
+          },
+          "EntityStatsOnHit": [
+            {
+              "EntityStatId": "SignatureEnergy",
+              "Amount": 3
+            }
+          ]
         }
       ]
     },
-    "Longsword_Stab_Charged_Effect": "Longsword_Stab_Charged_Effect",
     "Longsword_Stab_Charged_Damage": {
       "Interactions": [
         {
@@ -142,7 +141,8 @@
           }
         }
       ]
-    }
+    },
+    "Longsword_Stab_Charged_Effect": "Longsword_Stab_Charged_Effect"
   },
   "IconProperties": {
     "Scale": 0.21,
@@ -177,7 +177,7 @@
       "TargetNodeName": "SwordTip",
       "Scale": 1,
       "PositionOffset": {
-        "Y": 0.2
+        "Y": 0.2441
       },
       "RotationOffset": {
         "Pitch": 0,
@@ -187,7 +187,7 @@
   ],
   "ResourceTypes": [
     {
-      "Id": "Resource_Iron_Flamberge_Standard"
+      "Id": "Resource_Iron_Flamberge"
     }
   ]
 }

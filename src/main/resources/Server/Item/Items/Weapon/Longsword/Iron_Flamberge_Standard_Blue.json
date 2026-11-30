@@ -39,9 +39,6 @@
     },
     "EntityStatsToClear": [ "SignatureEnergy" ]
   },
-  "Interactions": {
-    "Primary": "Longsword_Attack"
-  },
   "Particles": [
     {
       "SystemId": "Weapon_Heat_System",
@@ -56,5 +53,14 @@
         "Roll": 90
       }
     }
-  ]
+  ],
+  "ResourceTypes": [
+    {
+      "Id": "Resource_Iron_Flamberge"
+    }
+  ],
+  "Interactions": {
+    "Primary": "Longsword_Attack",
+    "Secondary": "Longsword_Block"
+  }
 }

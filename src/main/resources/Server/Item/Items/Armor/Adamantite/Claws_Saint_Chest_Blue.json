@@ -1,0 +1,31 @@
+{
+  "Parent": "Claws_Saint_Chest",
+  "Quality": "Legendary",
+  "Icon": "Icons/ItemsGenerated/Claws_Saint_Chest_Blue.png",
+  "Texture": "Items/Armors/Saint of Claws/Blue.png",
+  "Recipe": {
+    "Input": [
+      {
+        "Quantity": 1,
+        "ResourceTypeId": "Resource_Claws_Saint_Chest"
+      }
+    ],
+    "BenchRequirement": [
+      {
+        "Id": "ArmoryAlteration",
+        "Type": "StructuralCrafting",
+        "Categories": [
+          "ArmoryAlteration"
+        ]
+      }
+    ],
+    "KnowledgeRequired": false,
+    "TimeSeconds": 0
+  },
+  "Categories": [ "ArmoryCategory.ArmoryArmors" ],
+  "TranslationProperties": {
+    "Name": "server.items.Claws_Saint_Chest.name",
+    "Description": "server.items.Claws_Saint.description"
+  },
+  "SubCategory": "Saint of Claws"
+}

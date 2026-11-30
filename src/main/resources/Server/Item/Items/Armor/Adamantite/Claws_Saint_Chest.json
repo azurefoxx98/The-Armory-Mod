@@ -1,0 +1,116 @@
+{
+  "TranslationProperties": {
+    "Name": "server.items.Claws_Saint_Chest.name",
+    "Description": "server.items.Claws_Saint.description"
+  },
+  "Parent": "Armor_Iron_Chest",
+  "Quality": "Legendary",
+  "ItemLevel": 40,
+  "Icon": "Icons/ItemsGenerated/Claws_Saint_Chest.png",
+  "IconProperties": {
+    "Rotation": [ 22.5, 45, 22.5 ],
+    "Scale": 0.335,
+    "Translation": [ 0.3, 0.3 ]
+  },
+  "Model": "Items/Armors/Saint of Claws/Chest.blockymodel",
+  "Texture": "Items/Armors/Saint of Claws/Red.png",
+  "Recipe": {
+    "Input": [
+      {
+        "ItemId": "Ingredient_Bar_Cobalt",
+        "Quantity": 28
+      },
+      {
+        "ItemId": "Ingredient_Ice_Essence",
+        "Quantity": 75
+      },
+      {
+        "ItemId": "Ingredient_Fabric_Scrap_Cindercloth",
+        "Quantity": 45
+      },
+      {
+        "ItemId": "Ingredient_Fabric_Scrap_Wool",
+        "Quantity": 4
+      }
+    ],
+    "BenchRequirement": [
+      {
+        "Id": "Armor_Bench",
+        "Type": "Crafting",
+        "Categories": [ "Armor_Chest" ],
+        "RequiredTierLevel": 3
+      }
+    ],
+    "KnowledgeRequired": false,
+    "TimeSeconds": 3
+  },
+  "Armor": {
+    "ArmorSlot": "Chest",
+    "BaseDamageResistance": 0,
+    "CosmeticsToHide": [ "Overtop" ],
+    "StatModifiers": {
+      "Health": [
+        {
+          "Amount": 34,
+          "CalculationType": "Additive"
+        }
+      ],
+      "Mana": [
+        {
+          "CalculationType": "Additive",
+          "Amount": 20
+        }
+      ]
+    },
+    "DamageResistance": {
+      "Physical": [
+        {
+          "Amount": 0.144,
+          "CalculationType": "Percent"
+        }
+      ],
+      "Projectile": [
+        {
+          "Amount": 0.144,
+          "CalculationType": "Percent"
+        }
+      ],
+      "Ice": [
+        {
+          "CalculationType": "Percent",
+          "Amount": 0.15
+        }
+      ]
+    },
+    "DamageClassEnhancement": {
+      "Light": [
+        {
+          "Amount": 0.06,
+          "CalculationType": "Multiplicative"
+        }
+      ]
+    },
+    "DamageEnhancement": {
+      "Ice": [
+        {
+          "CalculationType": "Multiplicative",
+          "Amount": 0.1
+        }
+      ]
+    }
+  },
+  "MaxDurability": 150,
+  "Tags": {
+    "Type": [ "Armor" ],
+    "Family": [ "Adamantite" ]
+  },
+  "ItemSoundSetId": "ISS_Armor_Heavy",
+  "DurabilityLossOnDeath": false,
+  "ResourceTypes": [
+    {
+      "Id": "Resource_Claws_Saint_Chest"
+    }
+  ],
+  "Categories": [ "ArmoryCategory.ArmoryArmors" ],
+  "SubCategory": "Saint of Claws"
+}

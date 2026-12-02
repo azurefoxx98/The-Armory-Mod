@@ -38,13 +38,13 @@
   },
   "Model": "Items/Weapons/Arcspur/Arcspur.blockymodel",
   "Texture": "Items/Weapons/Arcspur/Arcspur.png",
-  "PlayerAnimationsId": "Club",
+  "PlayerAnimationsId": "Arcspur_Anim",
   "Utility": {
     "Compatible": true
   },
   "Interactions": {
     "Primary": "Club_Attack",
-    "Secondary": "Staff_Primary"
+    "Secondary": "Sword_Stab"
   },
   "InteractionVars": {
     "Club_Swing_Left_Effect": {
@@ -118,6 +118,28 @@
           },
           "DamageEffects": {
             "WorldSoundEventId": "SFX_Club_Steel_Impact"
+          }
+        }
+      ]
+    },
+    "Sword_Stab_Damage": {
+      "Interactions": [
+        {
+          "Parent": "Weapon_Sword_Primary_Thrust_Damage",
+          "DamageCalculator": {
+            "BaseDamage": {
+              "Lightning": 6
+            }
+          },
+          "EntityStatsOnHit": [
+            {
+              "EntityStatId": "SignatureEnergy",
+              "Amount": 3
+            }
+          ],
+          "DamageEffects": {
+            "WorldSoundEventId": "Electric_Hit",
+            "LocalSoundEventId": "Electric_Hit"
           }
         }
       ]

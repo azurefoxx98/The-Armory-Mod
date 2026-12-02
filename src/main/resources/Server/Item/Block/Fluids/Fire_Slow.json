@@ -1,0 +1,58 @@
+{
+  "MaxFluidLevel": 1,
+  "Effect": [ "Lava" ],
+  "Opacity": "Transparent",
+  "BlockParticleSetId": "Lava",
+  "ParticleColor": "#f94e11",
+  "BlockSoundSetId": "Empty",
+  "Light": {
+    "Color": "#e90"
+  },
+  "DrawType": "None",
+  "Particles": [
+    {
+      "SystemId": "Fluid_Fire",
+      "Scale": 1,
+      "PositionOffset": {
+        "Y": 0.5
+      }
+    }
+  ],
+  "Interactions": {
+    "Collision": {
+      "Cooldown": {
+        "Id": "BurnEffect",
+        "Cooldown": 1
+      },
+      "Interactions": [
+        {
+          "Type": "Condition",
+          "RequiredGameMode": "Adventure",
+          "Next": {
+            "Type": "ApplyEffect",
+            "EffectId": {
+              "Duration": 1,
+              "OverlapBehavior": "Overwrite",
+              "ApplicationEffects": {
+                "HorizontalSpeedMultiplier": 0.5
+              }
+            },
+            "Next": {
+              "Type": "ApplyEffect",
+              "EffectId": "Burn"
+            }
+          }
+        }
+      ]
+    }
+  },
+  "Tags": {
+    "Fluid": [ "Fire" ]
+  },
+  "Ticker": {
+    "Type": "Fire",
+    "CanDemote": false,
+    "FlowRate": 30,
+    "SupportedBy": "Fire"
+  }
+}

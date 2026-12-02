@@ -51,7 +51,8 @@
       "RotationOffset": {
         "Pitch": 0,
         "Roll": 90
-      }
+      },
+      "Color": "#80d4ff"
     }
   ],
   "ResourceTypes": [
@@ -62,5 +63,72 @@
   "Interactions": {
     "Primary": "Longsword_Attack",
     "Secondary": "Longsword_Block"
+  },
+  "ItemAppearanceConditions": {
+    "SignatureEnergy": [
+      {
+        "Condition": [ 100, 100 ],
+        "ConditionValueType": "Percent",
+        "Particles": [
+          {
+            "SystemId": "Armory_Sword_Signature_Ready",
+            "TargetNodeName": "Handle",
+            "PositionOffset": {
+              "X": 0.8
+            },
+            "TargetEntityPart": "PrimaryItem",
+            "Color": "#0084ff"
+          },
+          {
+            "SystemId": "Sword_Signature_Status_Spawn",
+            "TargetNodeName": "Handle",
+            "PositionOffset": {
+              "X": 0.5
+            },
+            "TargetEntityPart": "PrimaryItem",
+            "Color": "#0084ff"
+          },
+          {
+            "SystemId": "Weapon_Heat_Signature_Ready",
+            "TargetNodeName": "Handle",
+            "PositionOffset": {
+              "X": 0.55
+            },
+            "TargetEntityPart": "PrimaryItem",
+            "Scale": 1.3,
+            "Color": "#0084ff"
+          }
+        ],
+        "FirstPersonParticles": [
+          {
+            "SystemId": "Armory_Sword_Signature_Ready",
+            "TargetNodeName": "Handle",
+            "PositionOffset": {
+              "X": 0.8
+            },
+            "TargetEntityPart": "PrimaryItem",
+            "Color": "#0084ff"
+          },
+          {
+            "SystemId": "Sword_Signature_Status_Spawn",
+            "TargetNodeName": "Handle",
+            "TargetEntityPart": "PrimaryItem",
+            "PositionOffset": {
+              "Y": -100
+            },
+            "Color": "#0084ff"
+          },
+          {
+            "SystemId": "Weapon_Heat_Signature_Ready",
+            "TargetNodeName": "Handle",
+            "PositionOffset": {
+              "X": 0.5
+            },
+            "TargetEntityPart": "PrimaryItem",
+            "Color": "#0084ff"
+          }
+        ]
+      }
+    ]
   }
 }

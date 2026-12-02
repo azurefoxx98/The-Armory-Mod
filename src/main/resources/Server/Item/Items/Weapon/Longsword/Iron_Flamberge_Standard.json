@@ -182,12 +182,80 @@
       "RotationOffset": {
         "Pitch": 0,
         "Roll": 90
-      }
+      },
+      "Color": "#ff4000"
     }
   ],
   "ResourceTypes": [
     {
       "Id": "Resource_Iron_Flamberge"
     }
-  ]
+  ],
+  "ItemAppearanceConditions": {
+    "SignatureEnergy": [
+      {
+        "Condition": [ 100, 100 ],
+        "ConditionValueType": "Percent",
+        "Particles": [
+          {
+            "SystemId": "Armory_Sword_Signature_Ready",
+            "TargetNodeName": "Handle",
+            "PositionOffset": {
+              "X": 0.8
+            },
+            "TargetEntityPart": "PrimaryItem",
+            "Color": "#ff4000"
+          },
+          {
+            "SystemId": "Sword_Signature_Status_Spawn",
+            "TargetNodeName": "Handle",
+            "PositionOffset": {
+              "X": 0.5
+            },
+            "TargetEntityPart": "PrimaryItem",
+            "Color": "#ff7300"
+          },
+          {
+            "SystemId": "Weapon_Heat_Signature_Ready",
+            "TargetNodeName": "Handle",
+            "PositionOffset": {
+              "X": 0.55
+            },
+            "TargetEntityPart": "PrimaryItem",
+            "Scale": 1.3,
+            "Color": "#ff7300"
+          }
+        ],
+        "FirstPersonParticles": [
+          {
+            "SystemId": "Armory_Sword_Signature_Ready",
+            "TargetNodeName": "Handle",
+            "PositionOffset": {
+              "X": 0.8
+            },
+            "TargetEntityPart": "PrimaryItem",
+            "Color": "#ff3300"
+          },
+          {
+            "SystemId": "Sword_Signature_Status_Spawn",
+            "TargetNodeName": "Handle",
+            "TargetEntityPart": "PrimaryItem",
+            "PositionOffset": {
+              "Y": -100
+            },
+            "Color": "#ff7300"
+          },
+          {
+            "SystemId": "Weapon_Heat_Signature_Ready",
+            "TargetNodeName": "Handle",
+            "PositionOffset": {
+              "X": 0.5
+            },
+            "TargetEntityPart": "PrimaryItem",
+            "Color": "#ff7300"
+          }
+        ]
+      }
+    ]
+  }
 }

@@ -148,9 +148,36 @@
           }
         }
       ]
+    },
+    "Hatchet_Chop_Effect": {
+      "Interactions": [
+        {
+          "Parent": "Hatchet_Chop_Effect",
+          "Effects": {
+            "WorldSoundEventId": "SFX_Tool_T1_Swing",
+            "LocalSoundEventId": "SFX_Hatchet_T1_Swing_RL_Local"
+          }
+        }
+      ]
+    },
+    "Hatchet_Chop_Damage": {
+      "Interactions": [
+        {
+          "Parent": "Hatchet_Chop_Damage",
+          "DamageCalculator": {
+            "Type": "Dps",
+            "BaseDamage": {
+              "Physical": 5
+            }
+          },
+          "DamageEffects": {
+            "WorldSoundEventId": "SFX_Light_Melee_T1_Impact"
+          }
+        }
+      ]
     }
   },
-  "MaxDurability": 250,
+  "MaxDurability": 200,
   "DurabilityLossOnHit": 0.13,
   "IconProperties": {
     "Scale": 0.32,
@@ -158,7 +185,7 @@
     "Rotation": [ 45, 90, 0 ]
   },
   "SubCategory": "Frontier Falchion",
-  "Categories": [ "ArmoryCategory.ArmoryWeapons", "Items.Weapons" ],
+  "Categories": [ "ArmoryCategory.ArmoryWeapons", "Items.Weapons", "Items.Tools" ],
   "Weapon": {
     "StatModifiers": {
       "Health": [
@@ -182,5 +209,89 @@
     {
       "Id": "Resource_Frontier_Falchion"
     }
-  ]
+  ],
+  "Tool": {
+    "Specs": [
+      {
+        "Power": 1,
+        "GatherType": "SoftBlocks"
+      },
+      {
+        "Power": 0.05,
+        "GatherType": "Soils"
+      },
+      {
+        "Power": 0.3,
+        "GatherType": "Woods",
+        "HitSoundLayer": "SFX_Hatchet_T2_Impact_Nice"
+      },
+      {
+        "Power": 0.05,
+        "GatherType": "Rocks"
+      },
+      {
+        "Power": 0.5,
+        "GatherType": "Benches",
+        "HitSoundLayer": "SFX_Hatchet_T2_Impact_Nice"
+      },
+      {
+        "Power": 0.001,
+        "GatherType": "Metals",
+        "IsIncorrect": true,
+        "HitSoundLayer": "SFX_Pickaxe_Impact_Poor"
+      },
+      {
+        "Power": 0.017,
+        "GatherType": "VolcanicRocks"
+      },
+      {
+        "Power": 0.046,
+        "GatherType": "OreCopper"
+      },
+      {
+        "Power": 0.042,
+        "GatherType": "OreIron"
+      },
+      {
+        "Power": 0.042,
+        "GatherType": "OreSilver"
+      },
+      {
+        "Power": 0.042,
+        "GatherType": "OreGold"
+      },
+      {
+        "Power": 0.036,
+        "GatherType": "OreThorium"
+      },
+      {
+        "Power": 0.036,
+        "GatherType": "OreCobalt"
+      },
+      {
+        "Power": 0.032,
+        "GatherType": "OreAdamantite"
+      },
+      {
+        "Power": 0.028,
+        "GatherType": "OreMithril"
+      }
+    ],
+    "DurabilityLossBlockTypes": [
+      {
+        "BlockSets": [ "Stone", "Rock", "Ores", "Soil", "Wood" ],
+        "DurabilityLossOnHit": 0.25
+      }
+    ]
+  },
+  "Interactions": {
+    "Secondary": "Hatchet_Attack"
+  },
+  "PlayerAnimationsId": "Falchion",
+  "Utility": {
+    "Compatible": true
+  },
+  "Tags": {
+    "Tool": []
+  }
 }

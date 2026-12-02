@@ -94,6 +94,7 @@ public class MekanichalKrafterDispenserTickSystem extends EntityTickingSystem<Ch
         int deltaMillis = Math.max(1, (int) (dt * 1000.0F));
         MekanichalKrafterDispenser.Step step = dispenser.advance(deltaMillis);
         boolean changed = step != MekanichalKrafterDispenser.Step.NONE;
+        String working = MekanichalKrafterDispenser.STATE_WORKING;
 
         int x = position.x;
         int y = position.y;
@@ -110,6 +111,18 @@ public class MekanichalKrafterDispenserTickSystem extends EntityTickingSystem<Ch
                 && MekanichalKrafterUtil.isState(blockType, MekanichalKrafterDispenser.STATE_DISPENSE)) {
             // A restart can save the block in its Dispense state after the clock already moved on.
             world.execute(() -> MekanichalKrafterUtil.setState(world, x, y, z, StateData.NULL_STATE_ID));
+        } else if (!dispenser.isDispensing() && blockType.getBlockForState(working) != null) {
+            boolean free = isFree(world, x, y + topOffset(blockType), z);
+            boolean isWorking = MekanichalKrafterUtil.isState(blockType, working);
+
+            if (free && !isWorking) {
+                // The top was just cleared, so a whole interval of work starts now.
+                dispenser.restartInterval();
+                changed = true;
+                world.execute(() -> switchWorking(world, x, y, z, true));
+            } else if (!free && isWorking) {
+                world.execute(() -> switchWorking(world, x, y, z, false));
+            }
         }
 
         if (changed || dispenser.takeSaveDue()) {
@@ -132,6 +145,24 @@ public class MekanichalKrafterDispenserTickSystem extends EntityTickingSystem<Ch
         }
 
         MekanichalKrafterUtil.setState(world, x, y, z, StateData.NULL_STATE_ID);
+    }
+
+    // Runs on the world thread, so the block is read again: a tick queued before this one may already have switched it,
+    // and setting the same state twice would restart its sound.
+    private static void switchWorking(@Nonnull World world, int x, int y, int z, boolean on) {
+        BlockType krafterType = MekanichalKrafterUtil.dispenserType(world, x, y, z);
+
+        if (krafterType == null) {
+            return;
+        }
+
+        boolean isWorking = MekanichalKrafterUtil.isState(krafterType, MekanichalKrafterDispenser.STATE_WORKING);
+
+        if (on && !isWorking && !MekanichalKrafterUtil.isState(krafterType, MekanichalKrafterDispenser.STATE_DISPENSE)) {
+            MekanichalKrafterUtil.setState(world, x, y, z, MekanichalKrafterDispenser.STATE_WORKING);
+        } else if (!on && isWorking) {
+            MekanichalKrafterUtil.setState(world, x, y, z, StateData.NULL_STATE_ID);
+        }
     }
 
     /**

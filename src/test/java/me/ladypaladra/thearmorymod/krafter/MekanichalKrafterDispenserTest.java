@@ -56,6 +56,19 @@ class MekanichalKrafterDispenserTest {
     }
 
     @Test
+    void aClearedTopStartsAWholeMinuteOfWork() {
+        MekanichalKrafterDispenser dispenser = new MekanichalKrafterDispenser();
+        dispenser.advance(50_000);
+        assertEquals(10_000, dispenser.getRemainingMillis());
+
+        // The top is cleared ten seconds before the next try: the working sound starts now and lasts a minute,
+        // so the next block comes a whole minute later, as the sound ends.
+        dispenser.restartInterval();
+        assertEquals(MekanichalKrafterDispenser.Step.NONE, dispenser.advance(MekanichalKrafterDispenser.INTERVAL_MILLIS - 1));
+        assertEquals(MekanichalKrafterDispenser.Step.DUE, dispenser.advance(1));
+    }
+
+    @Test
     void aSavedClockComesBackWhereItStopped() {
         MekanichalKrafterDispenser dispenser = new MekanichalKrafterDispenser();
         dispenser.advance(20_000);

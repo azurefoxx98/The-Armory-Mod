@@ -1,0 +1,251 @@
+{
+  "TranslationProperties": {
+    "Name": "server.items.Iron_Flamberge.name",
+    "Description": "server.items.Iron_Flamberge_Standard.description"
+  },
+  "Categories": [ "Items.Weapons", "ArmoryCategory.ArmoryWeapons" ],
+  "Icon": "Icons/ItemsGenerated/Iron_Flamberge_Standard_Alt.png",
+  "Quality": "Uncommon",
+  "ItemLevel": 20,
+  "Recipe": {
+    "Input": [
+      {
+        "Quantity": 1,
+        "ResourceTypeId": "Resource_Iron_Flamberge"
+      }
+    ],
+    "BenchRequirement": [
+      {
+        "Id": "ArmoryAlteration",
+        "Type": "StructuralCrafting",
+        "Categories": [
+          "ArmoryAlteration"
+        ]
+      }
+    ],
+    "KnowledgeRequired": false,
+    "TimeSeconds": 0
+  },
+  "Model": "Items/Weapons/Flamberge/Flamberge.blockymodel",
+  "Texture": "Items/Weapons/Flamberge/Standard_Alt.png",
+  "PlayerAnimationsId": "Longsword",
+  "Interactions": {
+    "Ability1": "Root_Weapon_Flamberge_Flamestrike",
+    "Primary": "Longsword_Attack",
+    "Secondary": "Longsword_Block"
+  },
+  "InteractionVars": {
+    "Longsword_Swing_Left_Effect": {
+      "Interactions": [
+        {
+          "Parent": "Longsword_Swing_Left_Effect",
+          "Effects": {
+            "WorldSoundEventId": "SFX_Longsword_Special_Swing"
+          }
+        }
+      ]
+    },
+    "Longsword_Swing_Left_Damage": {
+      "Interactions": [
+        {
+          "Parent": "Longsword_Swing_Left_Damage",
+          "DamageCalculator": {
+            "Type": "Absolute",
+            "BaseDamage": {
+              "Physical": 16,
+              "Fire": 5
+            },
+            "RandomPercentageModifier": 0.15
+          },
+          "DamageEffects": {
+            "WorldSoundEventId": "SFX_Longsword_Special_Impact"
+          },
+          "EntityStatsOnHit": [
+            {
+              "EntityStatId": "SignatureEnergy",
+              "Amount": 3
+            }
+          ]
+        }
+      ]
+    },
+    "Longsword_Swing_Right_Damage": {
+      "Interactions": [
+        {
+          "Parent": "Longsword_Swing_Right_Damage",
+          "DamageCalculator": {
+            "Type": "Absolute",
+            "BaseDamage": {
+              "Physical": 16
+            },
+            "RandomPercentageModifier": 0.15
+          },
+          "DamageEffects": {
+            "WorldSoundEventId": "SFX_Longsword_Special_Impact"
+          },
+          "EntityStatsOnHit": [
+            {
+              "EntityStatId": "SignatureEnergy",
+              "Amount": 3
+            }
+          ]
+        }
+      ]
+    },
+    "Longsword_Swing_Up_Left_Damage": {
+      "Interactions": [
+        {
+          "Parent": "Longsword_Swing_Up_Left_Damage",
+          "DamageCalculator": {
+            "Type": "Absolute",
+            "BaseDamage": {
+              "Physical": 16
+            },
+            "RandomPercentageModifier": 0.15
+          },
+          "DamageEffects": {
+            "WorldSoundEventId": "SFX_Longsword_Special_Impact"
+          },
+          "EntityStatsOnHit": [
+            {
+              "EntityStatId": "SignatureEnergy",
+              "Amount": 3
+            }
+          ]
+        }
+      ]
+    },
+    "Longsword_Stab_Charged_Damage": {
+      "Interactions": [
+        {
+          "Parent": "Longsword_Stab_Charged_Damage",
+          "DamageCalculator": {
+            "BaseDamage": {
+              "Physical": 48
+            },
+            "Type": "Absolute",
+            "RandomPercentageModifier": 0.15
+          },
+          "DamageEffects": {
+            "WorldSoundEventId": "SFX_Longsword_Special_Impact"
+          }
+        }
+      ]
+    },
+    "Longsword_Stab_Charged_Effect": "Longsword_Stab_Charged_Effect"
+  },
+  "IconProperties": {
+    "Scale": 0.21,
+    "Translation": [ -56, -44 ],
+    "Rotation": [ 45, 90, 0 ]
+  },
+  "DroppedItemAnimation": "Items/Animations/Dropped/Dropped_Diagonal_Left.blockyanim",
+  "MaxDurability": 120,
+  "DurabilityLossOnHit": 0.52,
+  "Tags": {
+    "Type": [ "Weapon" ],
+    "Family": [ "Longsword" ]
+  },
+  "Weapon": {
+    "StatModifiers": {
+      "SignatureEnergy": [
+        {
+          "Amount": 20,
+          "CalculationType": "Additive"
+        }
+      ]
+    },
+    "EntityStatsToClear": [ "SignatureEnergy" ]
+  },
+  "ItemSoundSetId": "ISS_Weapons_Blade_Large",
+  "SubCategory": "Flamberge",
+  "Trails": [],
+  "Particles": [
+    {
+      "SystemId": "Weapon_Heat_System",
+      "TargetEntityPart": "PrimaryItem",
+      "TargetNodeName": "SwordTip",
+      "Scale": 1,
+      "PositionOffset": {
+        "Y": 0.2441
+      },
+      "RotationOffset": {
+        "Pitch": 0,
+        "Roll": 90
+      },
+      "Color": "#ff4000"
+    }
+  ],
+  "ResourceTypes": [
+    {
+      "Id": "Resource_Iron_Flamberge"
+    }
+  ],
+  "ItemAppearanceConditions": {
+    "SignatureEnergy": [
+      {
+        "Condition": [ 100, 100 ],
+        "ConditionValueType": "Percent",
+        "Particles": [
+          {
+            "SystemId": "Armory_Sword_Signature_Ready",
+            "TargetNodeName": "Handle",
+            "PositionOffset": {
+              "X": 0.8
+            },
+            "TargetEntityPart": "PrimaryItem",
+            "Color": "#ff4000"
+          },
+          {
+            "SystemId": "Sword_Signature_Status_Spawn",
+            "TargetNodeName": "Handle",
+            "PositionOffset": {
+              "X": 0.5
+            },
+            "TargetEntityPart": "PrimaryItem",
+            "Color": "#ff7300"
+          },
+          {
+            "SystemId": "Weapon_Heat_Signature_Ready",
+            "TargetNodeName": "Handle",
+            "PositionOffset": {
+              "X": 0.55
+            },
+            "TargetEntityPart": "PrimaryItem",
+            "Scale": 1.3,
+            "Color": "#ff7300"
+          }
+        ],
+        "FirstPersonParticles": [
+          {
+            "SystemId": "Armory_Sword_Signature_Ready",
+            "TargetNodeName": "Handle",
+            "PositionOffset": {
+              "X": 0.8
+            },
+            "TargetEntityPart": "PrimaryItem",
+            "Color": "#ff3300"
+          },
+          {
+            "SystemId": "Sword_Signature_Status_Spawn",
+            "TargetNodeName": "Handle",
+            "TargetEntityPart": "PrimaryItem",
+            "PositionOffset": {
+              "Y": -100
+            },
+            "Color": "#ff7300"
+          },
+          {
+            "SystemId": "Weapon_Heat_Signature_Ready",
+            "TargetNodeName": "Handle",
+            "PositionOffset": {
+              "X": 0.5
+            },
+            "TargetEntityPart": "PrimaryItem",
+            "Color": "#ff7300"
+          }
+        ]
+      }
+    ]
+  }
+}

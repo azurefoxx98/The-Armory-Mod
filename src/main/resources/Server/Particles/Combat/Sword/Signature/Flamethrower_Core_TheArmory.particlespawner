@@ -1,0 +1,117 @@
+{
+  "RenderMode": "Erosion",
+  "ParticleRotationInfluence": "BillboardVelocity",
+  "LinearFiltering": true,
+  "LightInfluence": 0.0,
+  "ParticleRotateWithSpawner": true,
+  "MaxConcurrentParticles": 10,
+  "ParticleLifeSpan": {
+    "Min": 0.1,
+    "Max": 0.5
+  },
+  "SpawnRate": {
+    "Min": 250.0,
+    "Max": 300.0
+  },
+  "Particle": {
+    "Texture": "Particles/Textures/Fire/Fire_Small.png",
+    "FrameSize": {
+      "Width": 32,
+      "Height": 32
+    },
+    "ScaleRatioConstraint": "None",
+    "SoftParticles": "Require",
+    "Animation": {
+      "0": {
+        "FrameIndex": {
+          "Min": 0,
+          "Max": 3
+        },
+        "Scale": {
+          "X": {
+            "Min": 0.2,
+            "Max": 0.2
+          },
+          "Y": {
+            "Min": 0.2,
+            "Max": 0.2
+          }
+        },
+        "Opacity": 0.0
+      },
+      "20": {
+        "Opacity": 1.0
+      },
+      "80": {
+        "Opacity": 0.7
+      },
+      "98": {
+        "Color": "#feb07c"
+      },
+      "100": {
+        "Opacity": 0.0,
+        "Scale": {
+          "X": {
+            "Min": 1.0,
+            "Max": 1.0
+          },
+          "Y": {
+            "Min": 1.2,
+            "Max": 1.5
+          }
+        }
+      }
+    },
+    "InitialAnimationFrame": {
+      "Opacity": 0.892,
+      "FrameIndex": {
+        "Min": 0,
+        "Max": 3
+      },
+      "Scale": {
+        "X": {
+          "Min": 0.25,
+          "Max": 0.4
+        },
+        "Y": {
+          "Min": 0.25,
+          "Max": 0.4
+        }
+      },
+      "Rotation": {
+        "Z": {
+          "Min": -180.0,
+          "Max": -180.0
+        }
+      }
+    }
+  },
+  "SpawnBurst": false,
+  "InitialVelocity": {
+    "Speed": {
+      "Min": 0.5,
+      "Max": 3
+    },
+    "Pitch": {
+      "Min": 0,
+      "Max": 10
+    },
+    "Yaw": {
+      "Min": -100,
+      "Max": -75
+    }
+  },
+  "EmitOffset": {
+    "X": {
+      "Min": 0.3,
+      "Max": 0.3
+    },
+    "Y": {
+      "Max": 0
+    },
+    "Z": {
+      "Max": 0
+    }
+  },
+  "UseEmitDirection": false
+}

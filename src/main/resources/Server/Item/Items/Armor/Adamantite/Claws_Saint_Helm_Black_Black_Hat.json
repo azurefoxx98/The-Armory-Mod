@@ -1,0 +1,32 @@
+{
+  "Parent": "Claws_Saint_Helm",
+  "Quality": "Legendary",
+  "Icon": "Icons/ItemsGenerated/Claws_Saint_Helm_Black_Black_Hat.png",
+  "Model": "Items/Armors/Saint of Claws/Helmet_Hat.blockymodel",
+  "Texture": "Items/Armors/Saint of Claws/Black_Black.png",
+  "Recipe": {
+    "Input": [
+      {
+        "Quantity": 1,
+        "ResourceTypeId": "Resource_Claws_Saint_Helm"
+      }
+    ],
+    "BenchRequirement": [
+      {
+        "Id": "ArmoryAlteration",
+        "Type": "StructuralCrafting",
+        "Categories": [
+          "ArmoryAlteration"
+        ]
+      }
+    ],
+    "KnowledgeRequired": false,
+    "TimeSeconds": 0
+  },
+  "Categories": [ "ArmoryCategory.ArmoryArmors", "Items.Armors" ],
+  "TranslationProperties": {
+    "Name": "server.items.Claws_Saint_Helm.name",
+    "Description": "server.items.Claws_Saint.description"
+  },
+  "SubCategory": "Saint of Claws"
+}

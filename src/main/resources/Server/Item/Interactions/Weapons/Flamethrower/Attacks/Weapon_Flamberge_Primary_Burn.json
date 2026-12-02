@@ -1,0 +1,105 @@
+{
+  "Type": "StatsCondition",
+  "Costs": {
+    "SignatureEnergy": 100
+  },
+  "ValueType": "Percent",
+  "Next": {
+    "Type": "Serial",
+    "Interactions": [
+      {
+        "Type": "Parallel",
+        "Interactions": [
+          {
+            "Interactions": [
+              {
+                "Type": "ApplyEffect",
+                "EffectId": "Goblin_Flamethrower_Source"
+              },
+              {
+                "Type": "Simple",
+                "RunTime": 0.4,
+                "Effects": {
+                  "ClearAnimationOnFinish": true,
+                  "Particles": [
+                    {
+                      "PositionOffset": {
+                        "X": 0,
+                        "Y": 3.1384,
+                        "Z": 0.0637
+                      },
+                      "RotationOffset": {
+                        "Pitch": 90,
+                        "Roll": 0,
+                        "Yaw": 190
+                      },
+                      "SystemId": "Flamethrower"
+                    }
+                  ],
+                  "ItemAnimationId": "StabCharged"
+                }
+              }
+            ]
+          },
+          {
+            "Interactions": [
+              {
+                "Type": "Repeat",
+                "Repeat": 2,
+                "ForkInteractions": {
+                  "Interactions": [
+                    {
+                      "Type": "Selector",
+                      "RunTime": 0.2,
+                      "Selector": {
+                        "Id": "Stab",
+                        "TestLineOfSight": false,
+                        "ExtendTop": 0.4,
+                        "ExtendLeft": 0.4,
+                        "ExtendRight": 0.4,
+                        "ExtendBottom": 0.4,
+                        "StartDistance": 0.25,
+                        "EndDistance": 7
+                      },
+                      "HitEntity": {
+                        "Interactions": [
+                          {
+                            "Type": "Replace",
+                            "Var": "Burn_Damage",
+                            "DefaultOk": true,
+                            "DefaultValue": {
+                              "Interactions": [ "Weapon_Flamberge_Primary_Burn_Damage" ]
+                            }
+                          }
+                        ]
+                      },
+                      "HitBlock": {
+                        "Interactions": [
+                          {
+                            "Type": "PlaceFluid",
+                            "FluidToPlace": "Fire_Slow",
+                            "RemoveItemInHand": false,
+                            "Effects": {
+                              "WorldSoundEventId": "SFX_Flame_Build"
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "Type": "ChangeStat",
+        "StatModifiers": {
+          "SignatureEnergy": -100
+        },
+        "ValueType": "Percent"
+      }
+    ]
+  }
+}

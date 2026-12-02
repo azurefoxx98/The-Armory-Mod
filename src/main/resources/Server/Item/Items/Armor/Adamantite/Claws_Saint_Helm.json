@@ -1,0 +1,118 @@
+{
+  "TranslationProperties": {
+    "Name": "server.items.Claws_Saint_Helm.name",
+    "Description": "server.items.Claws_Saint.description"
+  },
+  "Parent": "Armor_Iron_Head",
+  "Quality": "Legendary",
+  "ItemLevel": 40,
+  "Icon": "Icons/ItemsGenerated/Claws_Saint_Helm.png",
+  "IconProperties": {
+    "Scale": 0.26,
+    "Translation": [ 0, -26 ],
+    "Rotation": [ 23.1, 43.3, 23.1 ]
+  },
+  "Model": "Items/Armors/Saint of Claws/Helmet.blockymodel",
+  "Texture": "Items/Armors/Saint of Claws/Red.png",
+  "Recipe": {
+    "Input": [
+      {
+        "ItemId": "Ingredient_Bar_Cobalt",
+        "Quantity": 20
+      },
+      {
+        "ItemId": "Ingredient_Ice_Essence",
+        "Quantity": 50
+      },
+      {
+        "ItemId": "Ingredient_Fabric_Scrap_Cindercloth",
+        "Quantity": 45
+      },
+      {
+        "ItemId": "Ingredient_Fabric_Scrap_Wool",
+        "Quantity": 4
+      }
+    ],
+    "BenchRequirement": [
+      {
+        "Id": "Armor_Bench",
+        "Type": "Crafting",
+        "Categories": [ "Armor_Chest" ],
+        "RequiredTierLevel": 3
+      }
+    ],
+    "KnowledgeRequired": false,
+    "TimeSeconds": 3
+  },
+  "Armor": {
+    "ArmorSlot": "Head",
+    "BaseDamageResistance": 0,
+    "CosmeticsToHide": [ "EarAccessory", "Ear", "Haircut", "HeadAccessory" ],
+    "DamageResistance": {
+      "Physical": [
+        {
+          "Amount": 0.08,
+          "CalculationType": "Percent"
+        }
+      ],
+      "Projectile": [
+        {
+          "Amount": 0.08,
+          "CalculationType": "Percent"
+        }
+      ],
+      "Ice": [
+        {
+          "CalculationType": "Percent",
+          "Amount": 0.4
+        }
+      ]
+    },
+    "StatModifiers": {
+      "Health": [
+        {
+          "Amount": 14,
+          "CalculationType": "Additive"
+        }
+      ],
+      "Mana": [
+        {
+          "CalculationType": "Additive",
+          "Amount": 40
+        }
+      ]
+    },
+    "DamageClassEnhancement": {
+      "Light": [
+        {
+          "Amount": 0.03,
+          "CalculationType": "Multiplicative"
+        }
+      ]
+    },
+    "DamageEnhancement": {
+      "Ice": [
+        {
+          "Target": "Max",
+          "CalculationType": "Multiplicative",
+          "Amount": 0.5
+        }
+      ]
+    }
+  },
+  "MaxDurability": 150,
+  "Tags": {
+    "Type": [ "Armor" ],
+    "Family": [ "Adamantite" ]
+  },
+  "ItemSoundSetId": "ISS_Armor_Heavy",
+  "DurabilityLossOnHit": 0,
+  "DurabilityLossOnDeath": false,
+  "ResourceTypes": [
+    {
+      "Id": "Resource_Claws_Saint_Helm"
+    }
+  ],
+  "Categories": [ "ArmoryCategory.ArmoryArmors", "Items.Armors" ],
+  "SubCategory": "Saint of Claws"
+}

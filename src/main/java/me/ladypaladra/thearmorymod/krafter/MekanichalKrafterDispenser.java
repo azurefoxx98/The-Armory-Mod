@@ -28,6 +28,10 @@ public class MekanichalKrafterDispenser implements Component<ChunkStore> {
 
     public static final String STATE_DISPENSE = "Dispense";
 
+    // Held while the top is free and the next block is on its way. The working sound lives on this state,
+    // so the krafter falls silent while its last block still sits on top.
+    public static final String STATE_WORKING = "Working";
+
     public enum Step {
         NONE,
         DUE,
@@ -71,6 +75,14 @@ public class MekanichalKrafterDispenser implements Component<ChunkStore> {
 
         remainingMillis = INTERVAL_MILLIS;
         return Step.DUE;
+    }
+
+    /**
+     * Starts a whole interval from now. Called when the top becomes free, so the working sound, which lasts
+     * one interval, ends as the block comes out.
+     */
+    public void restartInterval() {
+        remainingMillis = INTERVAL_MILLIS;
     }
 
     public void beginDispense() {

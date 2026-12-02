@@ -1,0 +1,39 @@
+{
+  "Type": "DamageEntity",
+  "DamageCalculator": {
+    "BaseDamage": {
+      "Fire": 20
+    }
+  },
+  "DamageEffects": {
+    "Knockback": {
+      "Type": "Force",
+      "VelocityConfig": {
+        "GroundResistance": 0.804,
+        "GroundResistanceMax": 0.0,
+        "AirResistance": 0.972,
+        "AirResistanceMax": 0.028,
+        "Threshold": 1.0,
+        "Style": "Exp"
+      },
+      "Direction": {
+        "X": 0,
+        "Y": 2.0,
+        "Z": -1.0
+      },
+      "Force": 2.0,
+      "VelocityType": "Add"
+    },
+    "WorldSoundEventId": "SFX_Staff_Flame_Flamethrower_Impact",
+    "WorldParticles": [
+      {
+        "SystemId": "Impact_Explosion"
+      }
+    ]
+  },
+  "Next": {
+    "Type": "ApplyEffect",
+    "EffectId": "Flame_Staff_Burn",
+    "Entity": "Target"
+  }
+}

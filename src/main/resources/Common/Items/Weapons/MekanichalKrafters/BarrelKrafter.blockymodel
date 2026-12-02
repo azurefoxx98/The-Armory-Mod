@@ -2395,7 +2395,7 @@
     {
       "id": "50",
       "name": "Barrel",
-      "position": {"x": -1.00786, "y": 3.94501, "z": 0.99493},
+      "position": {"x": 0, "y": 10.75, "z": 0},
       "orientation": {"x": 0, "y": 0, "z": 0, "w": 1},
       "shape": {
         "type": "none",
@@ -2413,264 +2413,196 @@
       "children": [
         {
           "id": "51",
-          "name": "Cork",
-          "position": {"x": -3.02359, "y": 29.33502, "z": 2.9848},
-          "orientation": {"x": -0.71124, "y": 0.06537, "z": 0.08594, "w": 0.69461},
-          "shape": {
-            "type": "box",
-            "offset": {"x": 0, "y": 0, "z": 0.5},
-            "stretch": {"x": 1, "y": 1, "z": 1},
-            "settings": {
-              "isPiece": false,
-              "size": {"x": 5, "y": 5, "z": 4}
-            },
-            "textureLayout": {
-              "right": {
-                "offset": {"x": 125, "y": 69},
-                "mirror": {"x": true, "y": true},
-                "angle": 270
-              },
-              "front": {
-                "offset": {"x": 120, "y": 64},
-                "mirror": {"x": false, "y": false},
-                "angle": 0
-              },
-              "left": {
-                "offset": {"x": 125, "y": 73},
-                "mirror": {"x": true, "y": false},
-                "angle": 90
-              },
-              "top": {
-                "offset": {"x": 120, "y": 73},
-                "mirror": {"x": false, "y": true},
-                "angle": 0
-              },
-              "bottom": {
-                "offset": {"x": 120, "y": 69},
-                "mirror": {"x": false, "y": false},
-                "angle": 0
-              }
-            },
-            "unwrapMode": "custom",
-            "visible": true,
-            "doubleSided": false,
-            "shadingMode": "standard"
-          }
-        },
-        {
-          "id": "52",
-          "name": "R-Attachment",
-          "position": {"x": 1.00786, "y": 5.05499, "z": -0.99493},
+          "name": "Explosive",
+          "position": {"x": 0, "y": 3.75, "z": 0},
           "orientation": {"x": 0, "y": 0, "z": 0, "w": 1},
           "shape": {
             "type": "none",
-            "offset": {"x": -14, "y": 23, "z": 0},
+            "offset": {"x": 0, "y": 0, "z": 0},
             "stretch": {"x": 1, "y": 1, "z": 1},
             "settings": {
-              "isPiece": true
+              "isPiece": false
             },
             "textureLayout": {},
             "unwrapMode": "custom",
             "visible": true,
             "doubleSided": false,
             "shadingMode": "flat"
-          }
-        },
-        {
-          "id": "53",
-          "name": "Middle",
-          "position": {"x": 1.00786, "y": 13.05499, "z": -0.99493},
-          "orientation": {"x": 0, "y": 0, "z": 0, "w": 1},
-          "shape": {
-            "type": "box",
-            "offset": {"x": 0, "y": 1, "z": 0},
-            "stretch": {"x": 0.9, "y": 1, "z": 0.9},
-            "settings": {
-              "isPiece": false,
-              "size": {"x": 24, "y": 30, "z": 24}
-            },
-            "textureLayout": {
-              "back": {
-                "offset": {"x": 94, "y": 92},
-                "mirror": {"x": false, "y": false},
-                "angle": 0
-              },
-              "right": {
-                "offset": {"x": 66, "y": 92},
-                "mirror": {"x": false, "y": false},
-                "angle": 0
-              },
-              "front": {
-                "offset": {"x": 94, "y": 92},
-                "mirror": {"x": false, "y": false},
-                "angle": 0
-              },
-              "left": {
-                "offset": {"x": 66, "y": 92},
-                "mirror": {"x": false, "y": false},
-                "angle": 0
-              },
-              "top": {
-                "offset": {"x": 66, "y": 66},
-                "mirror": {"x": false, "y": false},
-                "angle": 0
-              },
-              "bottom": {
-                "offset": {"x": 94, "y": 66},
-                "mirror": {"x": false, "y": false},
-                "angle": 0
-              }
-            },
-            "unwrapMode": "custom",
-            "visible": true,
-            "doubleSided": false,
-            "shadingMode": "standard"
-          }
-        },
-        {
-          "id": "54",
-          "name": "Base",
-          "position": {"x": 1.00786, "y": 12.55499, "z": -0.99493},
-          "orientation": {"x": 0, "y": 0, "z": 0, "w": 1},
-          "shape": {
-            "type": "box",
-            "offset": {"x": 0, "y": 0, "z": 0},
-            "stretch": {"x": 0.9, "y": 1, "z": 0.9},
-            "settings": {
-              "isPiece": false,
-              "size": {"x": 28, "y": 23, "z": 28}
-            },
-            "textureLayout": {
-              "back": {
-                "offset": {"x": 92, "y": 97},
-                "mirror": {"x": false, "y": false},
-                "angle": 0
-              },
-              "right": {
-                "offset": {"x": 64, "y": 97},
-                "mirror": {"x": false, "y": false},
-                "angle": 0
-              },
-              "front": {
-                "offset": {"x": 92, "y": 97},
-                "mirror": {"x": false, "y": false},
-                "angle": 0
-              },
-              "left": {
-                "offset": {"x": 64, "y": 97},
-                "mirror": {"x": false, "y": false},
-                "angle": 0
-              },
-              "top": {
-                "offset": {"x": 64, "y": 92},
-                "mirror": {"x": false, "y": false},
-                "angle": 270
-              },
-              "bottom": {
-                "offset": {"x": 92, "y": 64},
-                "mirror": {"x": false, "y": false},
-                "angle": 0
-              }
-            },
-            "unwrapMode": "custom",
-            "visible": true,
-            "doubleSided": false,
-            "shadingMode": "standard"
           },
           "children": [
             {
-              "id": "55",
-              "name": "Nail",
-              "position": {"x": 12.33333, "y": 10, "z": -14},
-              "orientation": {"x": 0.25613, "y": 0.38666, "z": 0.1127, "w": 0.87874},
+              "id": "52",
+              "name": "Base",
+              "position": {"x": 0, "y": 0, "z": 0},
+              "orientation": {"x": 0, "y": 0, "z": 0, "w": 1},
               "shape": {
-                "type": "quad",
-                "offset": {"x": -0.83333, "y": 0, "z": 0},
-                "stretch": {"x": 1, "y": 1, "z": 1},
+                "type": "box",
+                "offset": {"x": 0, "y": 0, "z": 0},
+                "stretch": {"x": 0.68125, "y": 0.78125, "z": 0.68125},
                 "settings": {
                   "isPiece": false,
-                  "size": {"x": 5, "y": 2},
-                  "normal": "+Z"
+                  "size": {"x": 28, "y": 23, "z": 28}
                 },
                 "textureLayout": {
+                  "back": {
+                    "offset": {"x": 92, "y": 97},
+                    "mirror": {"x": false, "y": false},
+                    "angle": 0
+                  },
+                  "right": {
+                    "offset": {"x": 64, "y": 97},
+                    "mirror": {"x": false, "y": false},
+                    "angle": 0
+                  },
                   "front": {
-                    "offset": {"x": 122, "y": 98},
+                    "offset": {"x": 92, "y": 97},
+                    "mirror": {"x": false, "y": false},
+                    "angle": 0
+                  },
+                  "left": {
+                    "offset": {"x": 64, "y": 97},
+                    "mirror": {"x": false, "y": false},
+                    "angle": 0
+                  },
+                  "top": {
+                    "offset": {"x": 64, "y": 92},
+                    "mirror": {"x": true, "y": true},
+                    "angle": 90
+                  },
+                  "bottom": {
+                    "offset": {"x": 92, "y": 64},
                     "mirror": {"x": false, "y": false},
                     "angle": 0
                   }
                 },
                 "unwrapMode": "custom",
                 "visible": true,
-                "doubleSided": true,
-                "shadingMode": "flat"
+                "doubleSided": false,
+                "shadingMode": "standard"
               },
               "children": [
+                {
+                  "id": "53",
+                  "name": "Nail",
+                  "position": {"x": 8.27982, "y": 7.62315, "z": -10.26909},
+                  "orientation": {"x": 0.25613, "y": 0.38666, "z": 0.1127, "w": 0.87874},
+                  "shape": {
+                    "type": "quad",
+                    "offset": {"x": -0.83333, "y": 0, "z": 0},
+                    "stretch": {"x": 0.78125, "y": 0.78125, "z": 0.78125},
+                    "settings": {
+                      "isPiece": false,
+                      "size": {"x": 5, "y": 2},
+                      "normal": "+Z"
+                    },
+                    "textureLayout": {
+                      "front": {
+                        "offset": {"x": 122, "y": 98},
+                        "mirror": {"x": false, "y": false},
+                        "angle": 0
+                      }
+                    },
+                    "unwrapMode": "custom",
+                    "visible": true,
+                    "doubleSided": true,
+                    "shadingMode": "flat"
+                  },
+                  "children": [
+                    {
+                      "id": "54",
+                      "name": "cube--C1",
+                      "position": {"x": 3.5, "y": -4.5, "z": -0.5},
+                      "orientation": {"x": 0, "y": -0.70711, "z": 0, "w": 0.70711},
+                      "shape": {
+                        "type": "box",
+                        "offset": {"x": 0.5, "y": 4.5, "z": 1},
+                        "stretch": {"x": 0.78125, "y": 0.78125, "z": 0.78125},
+                        "settings": {
+                          "isPiece": false,
+                          "size": {"x": 5, "y": 5, "z": 2},
+                          "isStaticBox": true
+                        },
+                        "textureLayout": {
+                          "back": {
+                            "offset": {"x": 122, "y": 93},
+                            "mirror": {"x": false, "y": false},
+                            "angle": 0
+                          },
+                          "right": {
+                            "offset": {"x": 120, "y": 93},
+                            "mirror": {"x": false, "y": false},
+                            "angle": 0
+                          },
+                          "front": {
+                            "offset": {"x": 122, "y": 100},
+                            "mirror": {"x": false, "y": false},
+                            "angle": 0
+                          },
+                          "left": {
+                            "offset": {"x": 122, "y": 93},
+                            "mirror": {"x": true, "y": false},
+                            "angle": 0
+                          },
+                          "top": {
+                            "offset": {"x": 122, "y": 93},
+                            "mirror": {"x": false, "y": true},
+                            "angle": 0
+                          },
+                          "bottom": {
+                            "offset": {"x": 122, "y": 91},
+                            "mirror": {"x": false, "y": false},
+                            "angle": 0
+                          }
+                        },
+                        "unwrapMode": "custom",
+                        "visible": true,
+                        "doubleSided": true,
+                        "shadingMode": "flat"
+                      }
+                    },
+                    {
+                      "id": "55",
+                      "name": "cube--C2",
+                      "position": {"x": 0, "y": 0, "z": 0},
+                      "orientation": {"x": 0.70711, "y": 0, "z": 0, "w": 0.70711},
+                      "shape": {
+                        "type": "quad",
+                        "offset": {"x": 0, "y": 0, "z": 0},
+                        "stretch": {"x": 0.78125, "y": 0.78125, "z": 0.78125},
+                        "settings": {
+                          "isPiece": false,
+                          "size": {"x": 5, "y": 2},
+                          "normal": "+Z",
+                          "isStaticBox": true
+                        },
+                        "textureLayout": {
+                          "front": {
+                            "offset": {"x": 122, "y": 98},
+                            "mirror": {"x": false, "y": false},
+                            "angle": 0
+                          }
+                        },
+                        "unwrapMode": "custom",
+                        "visible": true,
+                        "doubleSided": true,
+                        "shadingMode": "flat"
+                      }
+                    }
+                  ]
+                },
                 {
                   "id": "56",
-                  "name": "cube--C1",
-                  "position": {"x": 3.5, "y": -4.5, "z": -0.5},
-                  "orientation": {"x": 0, "y": -0.70711, "z": 0, "w": 0.70711},
-                  "shape": {
-                    "type": "box",
-                    "offset": {"x": 0.5, "y": 4.5, "z": 1},
-                    "stretch": {"x": 1, "y": 1, "z": 1},
-                    "settings": {
-                      "isPiece": false,
-                      "size": {"x": 5, "y": 5, "z": 2},
-                      "isStaticBox": true
-                    },
-                    "textureLayout": {
-                      "back": {
-                        "offset": {"x": 122, "y": 93},
-                        "mirror": {"x": false, "y": false},
-                        "angle": 0
-                      },
-                      "right": {
-                        "offset": {"x": 120, "y": 93},
-                        "mirror": {"x": false, "y": false},
-                        "angle": 0
-                      },
-                      "front": {
-                        "offset": {"x": 122, "y": 100},
-                        "mirror": {"x": false, "y": false},
-                        "angle": 0
-                      },
-                      "left": {
-                        "offset": {"x": 122, "y": 93},
-                        "mirror": {"x": true, "y": false},
-                        "angle": 0
-                      },
-                      "top": {
-                        "offset": {"x": 122, "y": 93},
-                        "mirror": {"x": false, "y": true},
-                        "angle": 0
-                      },
-                      "bottom": {
-                        "offset": {"x": 122, "y": 91},
-                        "mirror": {"x": false, "y": false},
-                        "angle": 0
-                      }
-                    },
-                    "unwrapMode": "custom",
-                    "visible": true,
-                    "doubleSided": true,
-                    "shadingMode": "flat"
-                  }
-                },
-                {
-                  "id": "57",
-                  "name": "cube--C2",
-                  "position": {"x": 0, "y": 0, "z": 0},
-                  "orientation": {"x": 0.70711, "y": 0, "z": 0, "w": 0.70711},
+                  "name": "Nail",
+                  "position": {"x": -10.91226, "y": -4.70894, "z": -7.48741},
+                  "orientation": {"x": -0.17393, "y": 0.95633, "z": -0.23396, "w": -0.02116},
                   "shape": {
                     "type": "quad",
-                    "offset": {"x": 0, "y": 0, "z": 0},
-                    "stretch": {"x": 1, "y": 1, "z": 1},
+                    "offset": {"x": -0.83333, "y": 0, "z": 0},
+                    "stretch": {"x": 0.78125, "y": 0.78125, "z": 0.78125},
                     "settings": {
                       "isPiece": false,
                       "size": {"x": 5, "y": 2},
-                      "normal": "+Z",
-                      "isStaticBox": true
+                      "normal": "+Z"
                     },
                     "textureLayout": {
                       "front": {
@@ -2683,103 +2615,103 @@
                     "visible": true,
                     "doubleSided": true,
                     "shadingMode": "flat"
-                  }
-                }
-              ]
-            },
-            {
-              "id": "58",
-              "name": "Nail",
-              "position": {"x": -14.66667, "y": -6, "z": -7},
-              "orientation": {"x": -0.17393, "y": 0.95633, "z": -0.23396, "w": -0.02116},
-              "shape": {
-                "type": "quad",
-                "offset": {"x": -0.83333, "y": 0, "z": 0},
-                "stretch": {"x": 1, "y": 1, "z": 1},
-                "settings": {
-                  "isPiece": false,
-                  "size": {"x": 5, "y": 2},
-                  "normal": "+Z"
+                  },
+                  "children": [
+                    {
+                      "id": "57",
+                      "name": "cube--C1",
+                      "position": {"x": 2.5, "y": -4.5, "z": -0.5},
+                      "orientation": {"x": 0, "y": -0.70711, "z": 0, "w": 0.70711},
+                      "shape": {
+                        "type": "box",
+                        "offset": {"x": 0.5, "y": 4.5, "z": 1},
+                        "stretch": {"x": 0.78125, "y": 0.78125, "z": 0.78125},
+                        "settings": {
+                          "isPiece": false,
+                          "size": {"x": 5, "y": 5, "z": 2},
+                          "isStaticBox": true
+                        },
+                        "textureLayout": {
+                          "back": {
+                            "offset": {"x": 122, "y": 93},
+                            "mirror": {"x": false, "y": false},
+                            "angle": 0
+                          },
+                          "right": {
+                            "offset": {"x": 120, "y": 93},
+                            "mirror": {"x": false, "y": false},
+                            "angle": 0
+                          },
+                          "front": {
+                            "offset": {"x": 122, "y": 100},
+                            "mirror": {"x": false, "y": false},
+                            "angle": 0
+                          },
+                          "left": {
+                            "offset": {"x": 122, "y": 98},
+                            "mirror": {"x": true, "y": true},
+                            "angle": 0
+                          },
+                          "top": {
+                            "offset": {"x": 122, "y": 91},
+                            "mirror": {"x": false, "y": false},
+                            "angle": 0
+                          },
+                          "bottom": {
+                            "offset": {"x": 122, "y": 91},
+                            "mirror": {"x": false, "y": false},
+                            "angle": 0
+                          }
+                        },
+                        "unwrapMode": "custom",
+                        "visible": true,
+                        "doubleSided": true,
+                        "shadingMode": "flat"
+                      }
+                    },
+                    {
+                      "id": "58",
+                      "name": "cube--C2",
+                      "position": {"x": 0, "y": 0, "z": 0},
+                      "orientation": {"x": 0.70711, "y": 0, "z": 0, "w": 0.70711},
+                      "shape": {
+                        "type": "quad",
+                        "offset": {"x": 0, "y": 0, "z": 0},
+                        "stretch": {"x": 0.78125, "y": 0.78125, "z": 0.78125},
+                        "settings": {
+                          "isPiece": false,
+                          "size": {"x": 5, "y": 2},
+                          "normal": "+Z",
+                          "isStaticBox": true
+                        },
+                        "textureLayout": {
+                          "front": {
+                            "offset": {"x": 122, "y": 98},
+                            "mirror": {"x": false, "y": false},
+                            "angle": 0
+                          }
+                        },
+                        "unwrapMode": "custom",
+                        "visible": true,
+                        "doubleSided": true,
+                        "shadingMode": "flat"
+                      }
+                    }
+                  ]
                 },
-                "textureLayout": {
-                  "front": {
-                    "offset": {"x": 122, "y": 98},
-                    "mirror": {"x": false, "y": false},
-                    "angle": 0
-                  }
-                },
-                "unwrapMode": "custom",
-                "visible": true,
-                "doubleSided": true,
-                "shadingMode": "flat"
-              },
-              "children": [
                 {
                   "id": "59",
-                  "name": "cube--C1",
-                  "position": {"x": 2.5, "y": -4.5, "z": -0.5},
-                  "orientation": {"x": 0, "y": -0.70711, "z": 0, "w": 0.70711},
-                  "shape": {
-                    "type": "box",
-                    "offset": {"x": 0.5, "y": 4.5, "z": 1},
-                    "stretch": {"x": 1, "y": 1, "z": 1},
-                    "settings": {
-                      "isPiece": false,
-                      "size": {"x": 5, "y": 5, "z": 2},
-                      "isStaticBox": true
-                    },
-                    "textureLayout": {
-                      "back": {
-                        "offset": {"x": 122, "y": 93},
-                        "mirror": {"x": false, "y": false},
-                        "angle": 0
-                      },
-                      "right": {
-                        "offset": {"x": 120, "y": 93},
-                        "mirror": {"x": false, "y": false},
-                        "angle": 0
-                      },
-                      "front": {
-                        "offset": {"x": 122, "y": 100},
-                        "mirror": {"x": false, "y": false},
-                        "angle": 0
-                      },
-                      "left": {
-                        "offset": {"x": 122, "y": 98},
-                        "mirror": {"x": true, "y": true},
-                        "angle": 0
-                      },
-                      "top": {
-                        "offset": {"x": 122, "y": 91},
-                        "mirror": {"x": false, "y": false},
-                        "angle": 0
-                      },
-                      "bottom": {
-                        "offset": {"x": 122, "y": 91},
-                        "mirror": {"x": false, "y": false},
-                        "angle": 0
-                      }
-                    },
-                    "unwrapMode": "custom",
-                    "visible": true,
-                    "doubleSided": true,
-                    "shadingMode": "flat"
-                  }
-                },
-                {
-                  "id": "60",
-                  "name": "cube--C2",
-                  "position": {"x": 0, "y": 0, "z": 0},
-                  "orientation": {"x": 0.70711, "y": 0, "z": 0, "w": 0.70711},
+                  "name": "Nail",
+                  "position": {"x": 9.13714, "y": -10.13184, "z": 1.32545},
+                  "orientation": {"x": -0.23054, "y": -0.04516, "z": -0.10063, "w": 0.96679},
                   "shape": {
                     "type": "quad",
-                    "offset": {"x": 0, "y": 0, "z": 0},
-                    "stretch": {"x": 1, "y": 1, "z": 1},
+                    "offset": {"x": -0.83333, "y": 0, "z": 0},
+                    "stretch": {"x": 0.78125, "y": 0.78125, "z": 0.78125},
                     "settings": {
                       "isPiece": false,
                       "size": {"x": 5, "y": 2},
-                      "normal": "+Z",
-                      "isStaticBox": true
+                      "normal": "+Z"
                     },
                     "textureLayout": {
                       "front": {
@@ -2792,103 +2724,103 @@
                     "visible": true,
                     "doubleSided": true,
                     "shadingMode": "flat"
-                  }
-                }
-              ]
-            },
-            {
-              "id": "61",
-              "name": "Nail",
-              "position": {"x": 11.63333, "y": -12.4, "z": 2.6},
-              "orientation": {"x": -0.23054, "y": -0.04516, "z": -0.10063, "w": 0.96679},
-              "shape": {
-                "type": "quad",
-                "offset": {"x": -0.83333, "y": 0, "z": 0},
-                "stretch": {"x": 1, "y": 1, "z": 1},
-                "settings": {
-                  "isPiece": false,
-                  "size": {"x": 5, "y": 2},
-                  "normal": "+Z"
+                  },
+                  "children": [
+                    {
+                      "id": "60",
+                      "name": "cube--C1",
+                      "position": {"x": 2.5, "y": -4.5, "z": -0.5},
+                      "orientation": {"x": 0, "y": -0.70711, "z": 0, "w": 0.70711},
+                      "shape": {
+                        "type": "box",
+                        "offset": {"x": 0.5, "y": 4.5, "z": -1},
+                        "stretch": {"x": 0.78125, "y": 0.78125, "z": 0.78125},
+                        "settings": {
+                          "isPiece": false,
+                          "size": {"x": 5, "y": 5, "z": 2},
+                          "isStaticBox": true
+                        },
+                        "textureLayout": {
+                          "back": {
+                            "offset": {"x": 122, "y": 93},
+                            "mirror": {"x": false, "y": false},
+                            "angle": 0
+                          },
+                          "right": {
+                            "offset": {"x": 120, "y": 93},
+                            "mirror": {"x": false, "y": false},
+                            "angle": 0
+                          },
+                          "front": {
+                            "offset": {"x": 122, "y": 100},
+                            "mirror": {"x": false, "y": false},
+                            "angle": 0
+                          },
+                          "left": {
+                            "offset": {"x": 122, "y": 98},
+                            "mirror": {"x": true, "y": true},
+                            "angle": 0
+                          },
+                          "top": {
+                            "offset": {"x": 122, "y": 91},
+                            "mirror": {"x": false, "y": false},
+                            "angle": 0
+                          },
+                          "bottom": {
+                            "offset": {"x": 122, "y": 91},
+                            "mirror": {"x": false, "y": false},
+                            "angle": 0
+                          }
+                        },
+                        "unwrapMode": "custom",
+                        "visible": true,
+                        "doubleSided": true,
+                        "shadingMode": "flat"
+                      }
+                    },
+                    {
+                      "id": "61",
+                      "name": "cube--C2",
+                      "position": {"x": 0, "y": 0, "z": 0},
+                      "orientation": {"x": 0.70711, "y": 0, "z": 0, "w": 0.70711},
+                      "shape": {
+                        "type": "quad",
+                        "offset": {"x": 0, "y": 0, "z": 0},
+                        "stretch": {"x": 0.78125, "y": 0.78125, "z": 0.78125},
+                        "settings": {
+                          "isPiece": false,
+                          "size": {"x": 5, "y": 2},
+                          "normal": "+Z",
+                          "isStaticBox": true
+                        },
+                        "textureLayout": {
+                          "front": {
+                            "offset": {"x": 122, "y": 98},
+                            "mirror": {"x": false, "y": false},
+                            "angle": 0
+                          }
+                        },
+                        "unwrapMode": "custom",
+                        "visible": true,
+                        "doubleSided": true,
+                        "shadingMode": "flat"
+                      }
+                    }
+                  ]
                 },
-                "textureLayout": {
-                  "front": {
-                    "offset": {"x": 122, "y": 98},
-                    "mirror": {"x": false, "y": false},
-                    "angle": 0
-                  }
-                },
-                "unwrapMode": "custom",
-                "visible": true,
-                "doubleSided": true,
-                "shadingMode": "flat"
-              },
-              "children": [
                 {
                   "id": "62",
-                  "name": "cube--C1",
-                  "position": {"x": 2.5, "y": -4.5, "z": -0.5},
-                  "orientation": {"x": 0, "y": -0.70711, "z": 0, "w": 0.70711},
-                  "shape": {
-                    "type": "box",
-                    "offset": {"x": 0.5, "y": 4.5, "z": -1},
-                    "stretch": {"x": 1, "y": 1, "z": 1},
-                    "settings": {
-                      "isPiece": false,
-                      "size": {"x": 5, "y": 5, "z": 2},
-                      "isStaticBox": true
-                    },
-                    "textureLayout": {
-                      "back": {
-                        "offset": {"x": 122, "y": 93},
-                        "mirror": {"x": false, "y": false},
-                        "angle": 0
-                      },
-                      "right": {
-                        "offset": {"x": 120, "y": 93},
-                        "mirror": {"x": false, "y": false},
-                        "angle": 0
-                      },
-                      "front": {
-                        "offset": {"x": 122, "y": 100},
-                        "mirror": {"x": false, "y": false},
-                        "angle": 0
-                      },
-                      "left": {
-                        "offset": {"x": 122, "y": 98},
-                        "mirror": {"x": true, "y": true},
-                        "angle": 0
-                      },
-                      "top": {
-                        "offset": {"x": 122, "y": 91},
-                        "mirror": {"x": false, "y": false},
-                        "angle": 0
-                      },
-                      "bottom": {
-                        "offset": {"x": 122, "y": 91},
-                        "mirror": {"x": false, "y": false},
-                        "angle": 0
-                      }
-                    },
-                    "unwrapMode": "custom",
-                    "visible": true,
-                    "doubleSided": true,
-                    "shadingMode": "flat"
-                  }
-                },
-                {
-                  "id": "63",
-                  "name": "cube--C2",
-                  "position": {"x": 0, "y": 0, "z": 0},
-                  "orientation": {"x": 0.70711, "y": 0, "z": 0, "w": 0.70711},
+                  "name": "Nail",
+                  "position": {"x": 5.63545, "y": 10.2752, "z": 8.61331},
+                  "orientation": {"x": -0.12106, "y": -0.50975, "z": 0.31411, "w": 0.79173},
                   "shape": {
                     "type": "quad",
-                    "offset": {"x": 0, "y": 0, "z": 0},
-                    "stretch": {"x": 1, "y": 1, "z": 1},
+                    "offset": {"x": -0.83333, "y": 0, "z": 0},
+                    "stretch": {"x": 0.78125, "y": 0.78125, "z": 0.78125},
                     "settings": {
                       "isPiece": false,
                       "size": {"x": 5, "y": 2},
-                      "normal": "+Z",
-                      "isStaticBox": true
+                      "normal": "+Z"
                     },
                     "textureLayout": {
                       "front": {
@@ -2901,103 +2833,103 @@
                     "visible": true,
                     "doubleSided": true,
                     "shadingMode": "flat"
-                  }
-                }
-              ]
-            },
-            {
-              "id": "64",
-              "name": "Nail",
-              "position": {"x": 7.33333, "y": 14, "z": 13},
-              "orientation": {"x": -0.12106, "y": -0.50975, "z": 0.31411, "w": 0.79173},
-              "shape": {
-                "type": "quad",
-                "offset": {"x": -0.83333, "y": 0, "z": 0},
-                "stretch": {"x": 1, "y": 1, "z": 1},
-                "settings": {
-                  "isPiece": false,
-                  "size": {"x": 5, "y": 2},
-                  "normal": "+Z"
+                  },
+                  "children": [
+                    {
+                      "id": "63",
+                      "name": "cube--C1",
+                      "position": {"x": 3.39178, "y": 0, "z": -0.98815},
+                      "orientation": {"x": 0.5393, "y": 0.56336, "z": 0.43283, "w": 0.45215},
+                      "shape": {
+                        "type": "box",
+                        "offset": {"x": 0, "y": 0, "z": -1},
+                        "stretch": {"x": 0.78125, "y": 0.78125, "z": 0.78125},
+                        "settings": {
+                          "isPiece": false,
+                          "size": {"x": 5, "y": 5, "z": 2},
+                          "isStaticBox": true
+                        },
+                        "textureLayout": {
+                          "back": {
+                            "offset": {"x": 122, "y": 100},
+                            "mirror": {"x": false, "y": false},
+                            "angle": 0
+                          },
+                          "right": {
+                            "offset": {"x": 122, "y": 93},
+                            "mirror": {"x": true, "y": false},
+                            "angle": 0
+                          },
+                          "front": {
+                            "offset": {"x": 122, "y": 93},
+                            "mirror": {"x": false, "y": false},
+                            "angle": 0
+                          },
+                          "left": {
+                            "offset": {"x": 120, "y": 93},
+                            "mirror": {"x": false, "y": false},
+                            "angle": 0
+                          },
+                          "top": {
+                            "offset": {"x": 122, "y": 91},
+                            "mirror": {"x": false, "y": false},
+                            "angle": 0
+                          },
+                          "bottom": {
+                            "offset": {"x": 127, "y": 93},
+                            "mirror": {"x": true, "y": true},
+                            "angle": 0
+                          }
+                        },
+                        "unwrapMode": "custom",
+                        "visible": true,
+                        "doubleSided": true,
+                        "shadingMode": "flat"
+                      }
+                    },
+                    {
+                      "id": "64",
+                      "name": "cube--C2",
+                      "position": {"x": 0, "y": 0, "z": 0},
+                      "orientation": {"x": 0.70711, "y": 0, "z": 0, "w": 0.70711},
+                      "shape": {
+                        "type": "quad",
+                        "offset": {"x": 0, "y": 0, "z": 0},
+                        "stretch": {"x": 0.78125, "y": 0.78125, "z": 0.78125},
+                        "settings": {
+                          "isPiece": false,
+                          "size": {"x": 5, "y": 2},
+                          "normal": "+Z",
+                          "isStaticBox": true
+                        },
+                        "textureLayout": {
+                          "front": {
+                            "offset": {"x": 122, "y": 98},
+                            "mirror": {"x": false, "y": false},
+                            "angle": 0
+                          }
+                        },
+                        "unwrapMode": "custom",
+                        "visible": true,
+                        "doubleSided": true,
+                        "shadingMode": "flat"
+                      }
+                    }
+                  ]
                 },
-                "textureLayout": {
-                  "front": {
-                    "offset": {"x": 122, "y": 98},
-                    "mirror": {"x": false, "y": false},
-                    "angle": 0
-                  }
-                },
-                "unwrapMode": "custom",
-                "visible": true,
-                "doubleSided": true,
-                "shadingMode": "flat"
-              },
-              "children": [
                 {
                   "id": "65",
-                  "name": "cube--C1",
-                  "position": {"x": 3.39178, "y": 0, "z": -0.98815},
-                  "orientation": {"x": 0.5393, "y": 0.56336, "z": 0.43283, "w": 0.45215},
-                  "shape": {
-                    "type": "box",
-                    "offset": {"x": 0, "y": 0, "z": -1},
-                    "stretch": {"x": 1, "y": 1, "z": 1},
-                    "settings": {
-                      "isPiece": false,
-                      "size": {"x": 5, "y": 5, "z": 2},
-                      "isStaticBox": true
-                    },
-                    "textureLayout": {
-                      "back": {
-                        "offset": {"x": 122, "y": 100},
-                        "mirror": {"x": false, "y": false},
-                        "angle": 0
-                      },
-                      "right": {
-                        "offset": {"x": 122, "y": 93},
-                        "mirror": {"x": true, "y": false},
-                        "angle": 0
-                      },
-                      "front": {
-                        "offset": {"x": 122, "y": 93},
-                        "mirror": {"x": false, "y": false},
-                        "angle": 0
-                      },
-                      "left": {
-                        "offset": {"x": 120, "y": 93},
-                        "mirror": {"x": false, "y": false},
-                        "angle": 0
-                      },
-                      "top": {
-                        "offset": {"x": 122, "y": 91},
-                        "mirror": {"x": false, "y": false},
-                        "angle": 0
-                      },
-                      "bottom": {
-                        "offset": {"x": 127, "y": 93},
-                        "mirror": {"x": true, "y": true},
-                        "angle": 0
-                      }
-                    },
-                    "unwrapMode": "custom",
-                    "visible": true,
-                    "doubleSided": true,
-                    "shadingMode": "flat"
-                  }
-                },
-                {
-                  "id": "66",
-                  "name": "cube--C2",
-                  "position": {"x": 0, "y": 0, "z": 0},
-                  "orientation": {"x": 0.70711, "y": 0, "z": 0, "w": 0.70711},
+                  "name": "Nail",
+                  "position": {"x": -9.53183, "y": -1.07932, "z": 9.98111},
+                  "orientation": {"x": -0.32532, "y": 0.72411, "z": -0.33805, "w": -0.50552},
                   "shape": {
                     "type": "quad",
-                    "offset": {"x": 0, "y": 0, "z": 0},
-                    "stretch": {"x": 1, "y": 1, "z": 1},
+                    "offset": {"x": -0.83333, "y": 0, "z": 0},
+                    "stretch": {"x": 0.78125, "y": 0.78125, "z": 0.78125},
                     "settings": {
                       "isPiece": false,
                       "size": {"x": 5, "y": 2},
-                      "normal": "+Z",
-                      "isStaticBox": true
+                      "normal": "+Z"
                     },
                     "textureLayout": {
                       "front": {
@@ -3010,118 +2942,207 @@
                     "visible": true,
                     "doubleSided": true,
                     "shadingMode": "flat"
-                  }
+                  },
+                  "children": [
+                    {
+                      "id": "66",
+                      "name": "cube--C1",
+                      "position": {"x": 3.39178, "y": 0, "z": -0.48815},
+                      "orientation": {"x": 0.48687, "y": 0.51289, "z": 0.49159, "w": 0.50817},
+                      "shape": {
+                        "type": "box",
+                        "offset": {"x": 0, "y": 0, "z": -1},
+                        "stretch": {"x": 0.78125, "y": 0.78125, "z": 0.78125},
+                        "settings": {
+                          "isPiece": false,
+                          "size": {"x": 5, "y": 5, "z": 2},
+                          "isStaticBox": true
+                        },
+                        "textureLayout": {
+                          "back": {
+                            "offset": {"x": 122, "y": 100},
+                            "mirror": {"x": false, "y": false},
+                            "angle": 0
+                          },
+                          "right": {
+                            "offset": {"x": 122, "y": 93},
+                            "mirror": {"x": true, "y": false},
+                            "angle": 0
+                          },
+                          "front": {
+                            "offset": {"x": 122, "y": 98},
+                            "mirror": {"x": false, "y": true},
+                            "angle": 0
+                          },
+                          "left": {
+                            "offset": {"x": 120, "y": 93},
+                            "mirror": {"x": false, "y": false},
+                            "angle": 0
+                          },
+                          "top": {
+                            "offset": {"x": 122, "y": 98},
+                            "mirror": {"x": false, "y": false},
+                            "angle": 0
+                          },
+                          "bottom": {
+                            "offset": {"x": 122, "y": 91},
+                            "mirror": {"x": false, "y": false},
+                            "angle": 0
+                          }
+                        },
+                        "unwrapMode": "custom",
+                        "visible": true,
+                        "doubleSided": true,
+                        "shadingMode": "flat"
+                      }
+                    },
+                    {
+                      "id": "67",
+                      "name": "cube--C2",
+                      "position": {"x": 0, "y": 0, "z": 0},
+                      "orientation": {"x": 0.70711, "y": 0, "z": 0, "w": 0.70711},
+                      "shape": {
+                        "type": "quad",
+                        "offset": {"x": 0, "y": 0, "z": 0},
+                        "stretch": {"x": 0.78125, "y": 0.78125, "z": 0.78125},
+                        "settings": {
+                          "isPiece": false,
+                          "size": {"x": 5, "y": 2},
+                          "normal": "+Z",
+                          "isStaticBox": true
+                        },
+                        "textureLayout": {
+                          "front": {
+                            "offset": {"x": 122, "y": 98},
+                            "mirror": {"x": false, "y": false},
+                            "angle": 0
+                          }
+                        },
+                        "unwrapMode": "custom",
+                        "visible": true,
+                        "doubleSided": true,
+                        "shadingMode": "flat"
+                      }
+                    }
+                  ]
                 }
               ]
             },
             {
-              "id": "67",
-              "name": "Nail",
-              "position": {"x": -12.96667, "y": -5, "z": 13.7},
-              "orientation": {"x": -0.32532, "y": 0.72411, "z": -0.33805, "w": -0.50552},
+              "id": "68",
+              "name": "Middle",
+              "position": {"x": 0, "y": 0.5, "z": 0},
+              "orientation": {"x": 0, "y": 0, "z": 0, "w": 1},
               "shape": {
-                "type": "quad",
-                "offset": {"x": -0.83333, "y": 0, "z": 0},
-                "stretch": {"x": 1, "y": 1, "z": 1},
+                "type": "box",
+                "offset": {"x": 0, "y": 1, "z": 0},
+                "stretch": {"x": 0.68125, "y": 0.78125, "z": 0.68125},
                 "settings": {
                   "isPiece": false,
-                  "size": {"x": 5, "y": 2},
-                  "normal": "+Z"
+                  "size": {"x": 24, "y": 30, "z": 24}
                 },
                 "textureLayout": {
+                  "back": {
+                    "offset": {"x": 94, "y": 92},
+                    "mirror": {"x": false, "y": false},
+                    "angle": 0
+                  },
+                  "right": {
+                    "offset": {"x": 66, "y": 92},
+                    "mirror": {"x": false, "y": false},
+                    "angle": 0
+                  },
                   "front": {
-                    "offset": {"x": 122, "y": 98},
+                    "offset": {"x": 94, "y": 92},
+                    "mirror": {"x": false, "y": false},
+                    "angle": 0
+                  },
+                  "left": {
+                    "offset": {"x": 66, "y": 92},
+                    "mirror": {"x": false, "y": false},
+                    "angle": 0
+                  },
+                  "top": {
+                    "offset": {"x": 66, "y": 66},
+                    "mirror": {"x": false, "y": false},
+                    "angle": 0
+                  },
+                  "bottom": {
+                    "offset": {"x": 94, "y": 66},
                     "mirror": {"x": false, "y": false},
                     "angle": 0
                   }
                 },
                 "unwrapMode": "custom",
                 "visible": true,
-                "doubleSided": true,
+                "doubleSided": false,
+                "shadingMode": "standard"
+              }
+            },
+            {
+              "id": "69",
+              "name": "R-Attachment",
+              "position": {"x": 0, "y": -7.5, "z": 0},
+              "orientation": {"x": 0, "y": 0, "z": 0, "w": 1},
+              "shape": {
+                "type": "none",
+                "offset": {"x": -14, "y": 23, "z": 0},
+                "stretch": {"x": 1, "y": 1, "z": 1},
+                "settings": {
+                  "isPiece": true
+                },
+                "textureLayout": {},
+                "unwrapMode": "custom",
+                "visible": true,
+                "doubleSided": false,
                 "shadingMode": "flat"
-              },
-              "children": [
-                {
-                  "id": "68",
-                  "name": "cube--C1",
-                  "position": {"x": 3.39178, "y": 0, "z": -0.48815},
-                  "orientation": {"x": 0.48687, "y": 0.51289, "z": 0.49159, "w": 0.50817},
-                  "shape": {
-                    "type": "box",
-                    "offset": {"x": 0, "y": 0, "z": -1},
-                    "stretch": {"x": 1, "y": 1, "z": 1},
-                    "settings": {
-                      "isPiece": false,
-                      "size": {"x": 5, "y": 5, "z": 2},
-                      "isStaticBox": true
-                    },
-                    "textureLayout": {
-                      "back": {
-                        "offset": {"x": 122, "y": 100},
-                        "mirror": {"x": false, "y": false},
-                        "angle": 0
-                      },
-                      "right": {
-                        "offset": {"x": 122, "y": 93},
-                        "mirror": {"x": true, "y": false},
-                        "angle": 0
-                      },
-                      "front": {
-                        "offset": {"x": 122, "y": 98},
-                        "mirror": {"x": false, "y": true},
-                        "angle": 0
-                      },
-                      "left": {
-                        "offset": {"x": 120, "y": 93},
-                        "mirror": {"x": false, "y": false},
-                        "angle": 0
-                      },
-                      "top": {
-                        "offset": {"x": 122, "y": 98},
-                        "mirror": {"x": false, "y": false},
-                        "angle": 0
-                      },
-                      "bottom": {
-                        "offset": {"x": 122, "y": 91},
-                        "mirror": {"x": false, "y": false},
-                        "angle": 0
-                      }
-                    },
-                    "unwrapMode": "custom",
-                    "visible": true,
-                    "doubleSided": true,
-                    "shadingMode": "flat"
+              }
+            },
+            {
+              "id": "70",
+              "name": "Cork",
+              "position": {"x": -4.03145, "y": 16.78003, "z": 3.97973},
+              "orientation": {"x": -0.71124, "y": 0.06537, "z": 0.08594, "w": 0.69461},
+              "shape": {
+                "type": "box",
+                "offset": {"x": 0, "y": 0, "z": -3.5},
+                "stretch": {"x": 0.78125, "y": 0.78125, "z": 0.78125},
+                "settings": {
+                  "isPiece": false,
+                  "size": {"x": 5, "y": 5, "z": 4}
+                },
+                "textureLayout": {
+                  "right": {
+                    "offset": {"x": 125, "y": 69},
+                    "mirror": {"x": false, "y": false},
+                    "angle": 90
+                  },
+                  "front": {
+                    "offset": {"x": 120, "y": 64},
+                    "mirror": {"x": false, "y": false},
+                    "angle": 0
+                  },
+                  "left": {
+                    "offset": {"x": 125, "y": 73},
+                    "mirror": {"x": true, "y": false},
+                    "angle": 90
+                  },
+                  "top": {
+                    "offset": {"x": 120, "y": 73},
+                    "mirror": {"x": false, "y": true},
+                    "angle": 0
+                  },
+                  "bottom": {
+                    "offset": {"x": 120, "y": 69},
+                    "mirror": {"x": false, "y": false},
+                    "angle": 0
                   }
                 },
-                {
-                  "id": "69",
-                  "name": "cube--C2",
-                  "position": {"x": 0, "y": 0, "z": 0},
-                  "orientation": {"x": 0.70711, "y": 0, "z": 0, "w": 0.70711},
-                  "shape": {
-                    "type": "quad",
-                    "offset": {"x": 0, "y": 0, "z": 0},
-                    "stretch": {"x": 1, "y": 1, "z": 1},
-                    "settings": {
-                      "isPiece": false,
-                      "size": {"x": 5, "y": 2},
-                      "normal": "+Z",
-                      "isStaticBox": true
-                    },
-                    "textureLayout": {
-                      "front": {
-                        "offset": {"x": 122, "y": 98},
-                        "mirror": {"x": false, "y": false},
-                        "angle": 0
-                      }
-                    },
-                    "unwrapMode": "custom",
-                    "visible": true,
-                    "doubleSided": true,
-                    "shadingMode": "flat"
-                  }
-                }
-              ]
+                "unwrapMode": "custom",
+                "visible": true,
+                "doubleSided": false,
+                "shadingMode": "standard"
+              }
             }
           ]
         }

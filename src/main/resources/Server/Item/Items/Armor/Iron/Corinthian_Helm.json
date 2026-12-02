@@ -1,0 +1,105 @@
+{
+  "TranslationProperties": {
+    "Name": "server.items.Corinthian_Helm.name",
+    "Description": "server.items.Corinthian_Helm.description"
+  },
+  "Quality": "Uncommon",
+  "ItemLevel": 20,
+  "PlayerAnimationsId": "Block",
+  "ItemSoundSetId": "ISS_Armor_Heavy",
+  "Categories": [ "Items.Armors", "ArmoryCategory.ArmoryArmors" ],
+  "Icon": "Icons/ItemsGenerated/Corinthian_Helm.png",
+  "IconProperties": {
+    "Scale": 0.36,
+    "Translation": [ 0, -27 ],
+    "Rotation": [ 22.5, 45, 22.5 ]
+  },
+  "Model": "Items/Armors/Spartan_Helm/Corinthian_Helm.blockymodel",
+  "Texture": "Items/Armors/Spartan_Helm/Red_Gray.png",
+  "Recipe": {
+    "Input": [
+      {
+        "ItemId": "Ingredient_Bar_Iron",
+        "Quantity": 9
+      },
+      {
+        "ItemId": "Ingredient_Leather_Light",
+        "Quantity": 4
+      },
+      {
+        "ItemId": "Ingredient_Fabric_Scrap_Cindercloth",
+        "Quantity": 20
+      }
+    ],
+    "BenchRequirement": [
+      {
+        "Id": "Armor_Bench",
+        "Type": "Crafting",
+        "Categories": [ "Armor_Head" ]
+      }
+    ],
+    "KnowledgeRequired": false,
+    "TimeSeconds": 3
+  },
+  "Interactions": {
+    "Primary": {
+      "Interactions": [
+        {
+          "Type": "EquipItem"
+        }
+      ]
+    },
+    "Secondary": {
+      "Interactions": [
+        {
+          "Type": "EquipItem"
+        }
+      ]
+    }
+  },
+  "Armor": {
+    "ArmorSlot": "Head",
+    "BaseDamageResistance": 0,
+    "CosmeticsToHide": [ "EarAccessory", "Ear", "Haircut", "HeadAccessory" ],
+    "DamageResistance": {
+      "Physical": [
+        {
+          "Amount": 0.05,
+          "CalculationType": "Percent"
+        }
+      ],
+      "Projectile": [
+        {
+          "Amount": 0.05,
+          "CalculationType": "Percent"
+        }
+      ]
+    },
+    "StatModifiers": {
+      "Health": [
+        {
+          "Amount": 15,
+          "CalculationType": "Additive"
+        }
+      ],
+      "Stamina": [
+        {
+          "CalculationType": "Additive",
+          "Amount": 10
+        }
+      ]
+    }
+  },
+  "MaxDurability": 100,
+  "DurabilityLossOnHit": 0.5,
+  "Tags": {
+    "Type": [ "Armor" ],
+    "Family": [ "Iron" ]
+  },
+  "ResourceTypes": [
+    {
+      "Id": "Resource_Corinthian_Helm"
+    }
+  ],
+  "SubCategory": "Corinthian Helm"
+}

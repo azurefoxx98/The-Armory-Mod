@@ -1,0 +1,134 @@
+{
+  "Parent": "Iron_Flamberge_Standard",
+  "Quality": "Uncommon",
+  "Icon": "Icons/ItemsGenerated/Iron_Flamberge_Standard_Green.png",
+  "Texture": "Items/Weapons/Flamberge/Green.png",
+  "Recipe": {
+    "Input": [
+      {
+        "Quantity": 1,
+        "ResourceTypeId": "Resource_Iron_Flamberge"
+      }
+    ],
+    "BenchRequirement": [
+      {
+        "Id": "ArmoryAlteration",
+        "Type": "StructuralCrafting",
+        "Categories": [
+          "ArmoryAlteration"
+        ]
+      }
+    ],
+    "KnowledgeRequired": false,
+    "TimeSeconds": 0
+  },
+  "IconProperties": {
+    "Scale": 0.21,
+    "Translation": [ -56, -44 ],
+    "Rotation": [ 45, 90, 0 ]
+  },
+  "Categories": [ "ArmoryCategory.ArmoryWeapons", "Items.Weapons" ],
+  "Weapon": {
+    "StatModifiers": {
+      "SignatureEnergy": [
+        {
+          "Amount": 20,
+          "CalculationType": "Additive"
+        }
+      ]
+    },
+    "EntityStatsToClear": [ "SignatureEnergy" ]
+  },
+  "Particles": [
+    {
+      "SystemId": "Weapon_Heat_System",
+      "TargetEntityPart": "PrimaryItem",
+      "TargetNodeName": "SwordTip",
+      "Scale": 1,
+      "PositionOffset": {
+        "Y": 0.2
+      },
+      "RotationOffset": {
+        "Pitch": 0,
+        "Roll": 90
+      },
+      "Color": "#e6fe6c"
+    }
+  ],
+  "ResourceTypes": [
+    {
+      "Id": "Resource_Iron_Flamberge"
+    }
+  ],
+  "Interactions": {
+    "Primary": "Longsword_Attack",
+    "Secondary": "Longsword_Block"
+  },
+  "ItemAppearanceConditions": {
+    "SignatureEnergy": [
+      {
+        "Condition": [ 100, 100 ],
+        "ConditionValueType": "Percent",
+        "Particles": [
+          {
+            "SystemId": "Armory_Sword_Signature_Ready",
+            "TargetNodeName": "Handle",
+            "PositionOffset": {
+              "X": 0.8
+            },
+            "TargetEntityPart": "PrimaryItem",
+            "Color": "#aeff00"
+          },
+          {
+            "SystemId": "Sword_Signature_Status_Spawn",
+            "TargetNodeName": "Handle",
+            "PositionOffset": {
+              "X": 0.5
+            },
+            "TargetEntityPart": "PrimaryItem",
+            "Color": "#aeff00"
+          },
+          {
+            "SystemId": "Weapon_Heat_Signature_Ready",
+            "TargetNodeName": "Handle",
+            "PositionOffset": {
+              "X": 0.55
+            },
+            "TargetEntityPart": "PrimaryItem",
+            "Scale": 1.3,
+            "Color": "#aeff00"
+          }
+        ],
+        "FirstPersonParticles": [
+          {
+            "SystemId": "Armory_Sword_Signature_Ready",
+            "TargetNodeName": "Handle",
+            "PositionOffset": {
+              "X": 0.8
+            },
+            "TargetEntityPart": "PrimaryItem",
+            "Color": "#aeff00"
+          },
+          {
+            "SystemId": "Sword_Signature_Status_Spawn",
+            "TargetNodeName": "Handle",
+            "TargetEntityPart": "PrimaryItem",
+            "PositionOffset": {
+              "Y": -100
+            },
+            "Color": "#aeff00"
+          },
+          {
+            "SystemId": "Weapon_Heat_Signature_Ready",
+            "TargetNodeName": "Handle",
+            "PositionOffset": {
+              "X": 0.5
+            },
+            "TargetEntityPart": "PrimaryItem",
+            "Color": "#aeff00"
+          }
+        ]
+      }
+    ]
+  }
+}

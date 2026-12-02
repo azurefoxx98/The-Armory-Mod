@@ -1,0 +1,108 @@
+{
+  "TranslationProperties": {
+    "Name": "server.items.Claws_Saint_Gauntlets.name",
+    "Description": "server.items.Claws_Saint.description"
+  },
+  "Parent": "Armor_Iron_Hands",
+  "Quality": "Legendary",
+  "ItemLevel": 40,
+  "Icon": "Icons/ItemsGenerated/Claws_Saint_Gauntlets.png",
+  "IconProperties": {
+    "Scale": 0.48,
+    "Translation": [ 0.7, 5 ],
+    "Rotation": [ 21.9, 45.6, 22.5 ]
+  },
+  "Model": "Items/Armors/Saint of Claws/Gauntlets.blockymodel",
+  "Texture": "Items/Armors/Saint of Claws/Red.png",
+  "Recipe": {
+    "Input": [
+      {
+        "ItemId": "Ingredient_Bar_Cobalt",
+        "Quantity": 20
+      },
+      {
+        "ItemId": "Ingredient_Ice_Essence",
+        "Quantity": 15
+      },
+      {
+        "ItemId": "Ingredient_Fabric_Scrap_Cindercloth",
+        "Quantity": 5
+      },
+      {
+        "ItemId": "Ingredient_Fabric_Scrap_Wool",
+        "Quantity": 2
+      }
+    ],
+    "BenchRequirement": [
+      {
+        "Id": "Armor_Bench",
+        "Type": "Crafting",
+        "Categories": [ "Armor_Chest" ],
+        "RequiredTierLevel": 3
+      }
+    ],
+    "KnowledgeRequired": false,
+    "TimeSeconds": 3
+  },
+  "Armor": {
+    "ArmorSlot": "Hands",
+    "BaseDamageResistance": 0,
+    "DamageResistance": {
+      "Physical": [
+        {
+          "Amount": 0.064,
+          "CalculationType": "Percent"
+        }
+      ],
+      "Projectile": [
+        {
+          "Amount": 0.064,
+          "CalculationType": "Percent"
+        }
+      ],
+      "Ice": [
+        {
+          "CalculationType": "Percent",
+          "Amount": 0.08
+        }
+      ]
+    },
+    "StatModifiers": {
+      "Health": [
+        {
+          "Amount": 11,
+          "CalculationType": "Additive"
+        }
+      ],
+      "TA_Unarmed_Damage": [
+        {
+          "CalculationType": "Multiplicative",
+          "Amount": 12
+        }
+      ]
+    },
+    "DamageClassEnhancement": {
+      "Light": [
+        {
+          "Amount": 0.2,
+          "CalculationType": "Multiplicative"
+        }
+      ]
+    }
+  },
+  "MaxDurability": 150,
+  "Tags": {
+    "Type": [ "Armor" ],
+    "Family": [ "Adamantite" ]
+  },
+  "ItemSoundSetId": "ISS_Armor_Heavy",
+  "DurabilityLossOnHit": 0,
+  "DurabilityLossOnDeath": false,
+  "ResourceTypes": [
+    {
+      "Id": "Resource_Claws_Saint_Gauntlets"
+    }
+  ],
+  "Categories": [ "ArmoryCategory.ArmoryArmors", "Items.Armors" ],
+  "SubCategory": "Saint of Claws"
+}

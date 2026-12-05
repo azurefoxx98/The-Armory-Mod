@@ -160,6 +160,47 @@ const readJson = rel => JSON.parse(fs.readFileSync(path.join(resources, 'Server'
   check('Mithril chest: opening a made colour finds the same set', !fromColour.error && fromColour.set.defaultId === 'Armor_Mithril_Chest', fromColour.error || fromColour.set.defaultId);
 }
 
+// 2e. Several sets sharing one model, each with a folder of pictures beside it: the Dragon armour
+// keeps its Wood pictures loose beside the models and its Iron, Thorium and Cobalt pictures in a
+// subfolder each. A new Thorium chest, planted in memory as Lady makes it, offers its own folder's
+// pictures and never the Wood ones, which once came ticked. The Iron chest stops offering the
+// Wood pictures too, and the Wood chest keeps its own.
+{
+  const overlay = new Map();
+  const knight = '../Common/Items/Armors/DragonKnight/';
+  for (const name of ['ThoriumGreen.png', 'ThoriumBlue.png', 'ThoriumRed.png']) overlay.set(knight + 'Thorium/' + name, '');
+  const sets = 'Item/Items/Dragon Cult Sets/';
+  const thorium = sets + 'Thorium/ThoriumDragonChestplate.json';
+  const doc = readJson(sets + 'Iron/IronDragonChestplate.json');
+  doc.Texture = 'Items/Armors/DragonKnight/Thorium/ThoriumGreen.png';
+  doc.ResourceTypes = [{ Id: 'ThoriumDragonChestplate' }, { Id: 'ThoriumDragonSet' }];
+  doc.Recipe.Input[0].ResourceTypeId = 'IronDragonChestplate';
+  overlay.set(thorium, JSON.stringify(doc));
+  const wood = /\/DragonKnight\/Wood[A-Za-z]+\.png$/;
+  const a = await analyse(makeReader(io(overlay)), thorium);
+  check('Thorium dragon chest: its default is itself', !a.error && a.set.defaultId === 'ThoriumDragonChestplate', a.error || a.set.defaultId);
+  check('Thorium dragon chest: it reads its own folder of pictures', a.set.sheetFolders.includes('Items/Armors/DragonKnight/Thorium/'), a.set.sheetFolders.join(', '));
+  check('Thorium dragon chest: its three pictures, never the Wood ones', a.set.sheets.length === 3 && a.set.sheets.every(s => s.includes('/Thorium/')), a.set.sheets.join(', '));
+  const p = plan(a, defaultChoice(a));
+  const made = p.create.filter(c => c.rel.startsWith(sets));
+  const versions = made.map(c => JSON.parse(c.text));
+  check('Thorium dragon chest: the button makes its two colours, each wearing a Thorium picture', versions.length === 2 && versions.every(v => v.Texture.includes('/Thorium/') && v.Parent === 'ThoriumDragonChestplate'),
+    made.map(c => c.rel.slice(sets.length) + ' wears ' + JSON.parse(c.text).Texture.split('/').pop()).join(', '));
+  // A loose picture one of the set's own versions already wears stays one of its colours.
+  const worn = new Map(overlay);
+  worn.set(sets + 'Thorium/ThoriumDragonChestplateWoodBlue.json', JSON.stringify({ Parent: 'ThoriumDragonChestplate', Texture: 'Items/Armors/DragonKnight/WoodBlue.png',
+    Recipe: { Input: [{ ResourceTypeId: 'ThoriumDragonChestplate', Quantity: 1 }], BenchRequirement: [{ Id: 'ArmoryAlteration', Type: 'StructuralCrafting', Categories: ['ArmoryAlteration'] }] } }));
+  const b = await analyse(makeReader(io(worn)), thorium);
+  check('Thorium dragon chest: a loose picture its own version wears stays, the other Wood ones do not', b.set && b.set.sheets.filter(s => wood.test(s)).join() === 'Items/Armors/DragonKnight/WoodBlue.png' && b.memberCount === 1,
+    b.error || b.set.sheets.join(', '));
+  const iron = await analyse(makeReader(io()), sets + 'Iron/IronDragonChestplate.json');
+  check('Iron dragon chest: its seven Iron pictures and no Wood one', !iron.error && iron.set.sheets.length === 7 && !iron.set.sheets.some(s => wood.test(s)), iron.error || iron.set.sheets.join(', '));
+  const gauntlets = await analyse(makeReader(io()), sets + 'Iron/IronDragonGauntlets.json');
+  check('Iron dragon gauntlets: they now see the Iron folder', !gauntlets.error && gauntlets.set.sheets.length === 7 && gauntlets.set.sheets.every(s => s.includes('/Iron/')), gauntlets.error || gauntlets.set.sheets.join(', '));
+  const antique = await analyse(makeReader(io()), sets + 'Wood/AntiqueDragonChestplate.json');
+  check('Wood dragon chest (control): its pictures sit beside the model, all seven kept', !antique.error && antique.set.sheets.length === 7 && antique.set.sheets.every(s => wood.test(s)), antique.error || antique.set.sheets.join(', '));
+}
+
 // 3. The October faults, planted back in memory.
 {
   const overlay = new Map();
@@ -471,6 +512,9 @@ if (process.argv.includes('--sweep')) {
     const a = await analyse(reader, rel);
     if (a.error || seen.has(a.set.pieceFamily)) continue;
     seen.add(a.set.pieceFamily);
+    // Every set's textures, with or without versions, so a change to where the page looks can be
+    // compared set by set before and after.
+    lines.push(a.set.defaultId + '  SHEETS  ' + a.set.sheets.join(' | '));
     if (a.memberCount === 0) continue;
     sets++;
     lines.push(a.set.defaultId + '  SET  ' + a.memberCount + ' versions, model ' + a.set.baseShape);

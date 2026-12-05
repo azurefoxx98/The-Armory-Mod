@@ -467,7 +467,18 @@ export async function analyse(reader, openRel, options = {}) {
   // already take their pictures from, the folder the mod uses by convention for a game piece, and
   // any folder typed on the page. A picture named for another piece (Hands_Texture beside a chest)
   // or for another model of its folder is that piece's, never a colour of this one.
+  //
+  // Several sets can share one model and keep their pictures in a folder each beside it: the
+  // Dragon armour's Iron, Thorium and Cobalt pictures sit in subfolders of the model's folder, and
+  // the Wood pictures loose beside the model. A default of the mod wearing a picture from such a
+  // folder takes its colours from that folder, and the loose pictures beside the model are
+  // another set's, unless one of this set's versions already wears it. Only a folder inside the
+  // model's counts: the Praetorian helm wears a picture from the game's skeleton folder, and its
+  // colours are the ones beside its model.
+  const defaultSheetFolder = folder(def.eff.Texture);
+  const ownFolder = !gameDefault && defaultSheetFolder !== modelFolder && defaultSheetFolder.startsWith(modelFolder);
   const sheetFolders = [modelFolder];
+  if (ownFolder) sheetFolders.push(defaultSheetFolder);
   for (const m of shapeMates) {
     if (typeof m.eff.Texture !== 'string' || folder(m.eff.Texture) === modelFolder) continue;
     if (consumes(m) === family || families(m.eff).includes(family)) sheetFolders.push(folder(m.eff.Texture));
@@ -484,7 +495,9 @@ export async function analyse(reader, openRel, options = {}) {
   // Wizened sleeves wear the robe's chest_*.png sheets. The name only judges pictures nothing
   // of this shape wears yet.
   const worn = new Set(shapeMates.map(m => m.eff.Texture));
+  const wornBySet = new Set(shapeMates.filter(m => consumes(m) === family || families(m.eff).includes(family)).map(m => m.eff.Texture));
   const ownSheet = sheet => {
+    if (ownFolder && folder(sheet) === modelFolder) return wornBySet.has(sheet);
     if (worn.has(sheet)) return true;
     const piece = pieceSlot(sheet);
     if (slot && piece && piece !== slot) return false;

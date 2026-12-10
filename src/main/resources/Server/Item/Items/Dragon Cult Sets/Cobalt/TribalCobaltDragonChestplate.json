@@ -1,0 +1,114 @@
+{
+  "TranslationProperties": {
+    "Name": "server.items.CobaltDragonChestplate.name",
+    "Description": "server.items.AntiqueDragonSet.description"
+  },
+  "Parent": "Armor_Iron_Chest",
+  "Quality": "Epic",
+  "ItemLevel": 35,
+  "Icon": "Icons/ItemsGenerated/TribalCobaltDragonChestplate.png",
+  "IconProperties": {
+    "Scale": 0.3,
+    "Rotation": [
+      22.5,
+      45,
+      22.5
+    ],
+    "Translation": [
+      0,
+      -10
+    ]
+  },
+  "Model": "Items/Armors/DragonKnight/Chest.blockymodel",
+  "Texture": "Items/Armors/DragonKnight/Tribal/TribalBlue.png",
+  "Armor": {
+    "ArmorSlot": "Chest",
+    "BaseDamageResistance": 5,
+    "DamageResistance": {
+      "Physical": [
+        {
+          "Amount": 0.13,
+          "CalculationType": "Percent"
+        }
+      ],
+      "Projectile": [
+        {
+          "Amount": 0.13,
+          "CalculationType": "Percent"
+        }
+      ],
+      "Ice": [
+        {
+          "CalculationType": "Percent",
+          "Amount": 0.05
+        }
+      ],
+      "Poison": [
+        {
+          "CalculationType": "Percent",
+          "Amount": 0.06
+        }
+      ]
+    },
+    "StatModifiers": {
+      "Health": [
+        {
+          "Amount": 25,
+          "CalculationType": "Additive"
+        }
+      ],
+      "Mana": [
+        {
+          "CalculationType": "Additive",
+          "Amount": 5
+        }
+      ]
+    },
+    "DamageClassEnhancement": {
+      "Light": [
+        {
+          "CalculationType": "Multiplicative",
+          "Amount": 0.1
+        }
+      ],
+      "Signature": [
+        {
+          "Amount": 0.06,
+          "CalculationType": "Multiplicative"
+        }
+      ]
+    },
+    "CosmeticsToHide": [
+      "Overtop",
+      "Undertop"
+    ]
+  },
+  "MaxDurability": 120,
+  "Tags": {
+    "Type": [
+      "Armor"
+    ]
+  },
+  "ResourceTypes": [
+    {
+      "Id": "TribalDragonChest"
+    }
+  ],
+  "Categories": [
+    "ArmoryCategory.ArmoryArmors",
+"Items.Armors"
+  ],
+  "Container": {
+    "Capacity": 1
+  },
+  "Interactions": {
+    "Secondary": {
+      "Interactions": [
+        {
+          "Type": "OpenItemStackContainer"
+        }
+      ]
+    }
+  },
+  "SubCategory": "Cobalt Dragon Set"
+}

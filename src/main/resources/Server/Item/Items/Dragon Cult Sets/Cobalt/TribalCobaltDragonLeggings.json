@@ -1,0 +1,103 @@
+{
+  "TranslationProperties": {
+    "Name": "server.items.CobaltDragonLeggings.name",
+    "Description": "server.items.AntiqueDragonArmor.description"
+  },
+  "Parent": "Armor_Iron_Legs",
+  "Quality": "Epic",
+  "ItemLevel": 35,
+  "Icon": "Icons/ItemsGenerated/TribalCobaltDragonLeggings.png",
+  "IconProperties": {
+    "Scale": 0.3,
+    "Rotation": [
+      22.5,
+      45,
+      22.5
+    ],
+    "Translation": [
+      -1,
+      -27
+    ]
+  },
+  "Model": "Items/Armors/DragonKnight/Legs.blockymodel",
+  "Texture": "Items/Armors/DragonKnight/Tribal/TribalBlue.png",
+  "Armor": {
+    "ArmorSlot": "Legs",
+    "BaseDamageResistance": 5,
+    "DamageResistance": {
+      "Physical": [
+        {
+          "Amount": 0.13,
+          "CalculationType": "Percent"
+        }
+      ],
+      "Projectile": [
+        {
+          "Amount": 0.13,
+          "CalculationType": "Percent"
+        }
+      ],
+      "Ice": [
+        {
+          "CalculationType": "Percent",
+          "Amount": 0.05
+        }
+      ],
+      "Poison": [
+        {
+          "CalculationType": "Percent",
+          "Amount": 0.06
+        }
+      ]
+    },
+    "StatModifiers": {
+      "Health": [
+        {
+          "Amount": 25,
+          "CalculationType": "Additive"
+        }
+      ],
+      "Mana": [
+        {
+          "CalculationType": "Additive",
+          "Amount": 5
+        }
+      ]
+    },
+    "DamageClassEnhancement": {
+      "Light": [
+        {
+          "CalculationType": "Multiplicative",
+          "Amount": 0.1
+        }
+      ],
+      "Signature": [
+        {
+          "Amount": 0.06,
+          "CalculationType": "Multiplicative"
+        }
+      ]
+    },
+    "CosmeticsToHide": [
+      "Pants",
+      "Overpants",
+      "Shoes"
+    ]
+  },
+  "MaxDurability": 120,
+  "Tags": {
+    "Type": [
+      "Armor"
+    ]
+  },
+  "ResourceTypes": [
+    {
+      "Id": "TribalDragonLegs"
+    }
+  ],
+  "Categories": [
+    "ArmoryCategory.ArmoryArmors",
+"Items.Armors"
+  ],
+  "SubCategory": "Cobalt Dragon Set"
+}

@@ -71,6 +71,12 @@
           "CalculationType": "Percent",
           "Amount": 0.05
         }
+      ],
+      "Poison": [
+        {
+          "CalculationType": "Percent",
+          "Amount": 0.06
+        }
       ]
     },
     "StatModifiers": {
@@ -84,8 +90,8 @@
     "DamageClassEnhancement": {
       "Light": [
         {
-          "CalculationType": "Additive",
-          "Amount": 10
+          "CalculationType": "Multiplicative",
+          "Amount": 0.1
         }
       ],
       "Signature": [

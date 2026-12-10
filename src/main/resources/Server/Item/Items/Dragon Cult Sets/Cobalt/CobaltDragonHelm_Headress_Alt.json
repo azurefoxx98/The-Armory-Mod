@@ -1,0 +1,33 @@
+{
+  "Parent": "CobaltDragonHelm",
+  "Quality": "Rare",
+  "Icon": "Icons/ItemsGenerated/CobaltDragonHelm_Headress_Alt.png",
+  "Model": "Items/Armors/DragonKnight/Helm_Headress_Alt.blockymodel",
+  "Recipe": {
+    "Input": [
+      {
+        "Quantity": 1,
+        "ResourceTypeId": "CobaltDragonHead"
+      }
+    ],
+    "BenchRequirement": [
+      {
+        "Id": "ArmoryAlteration",
+        "Type": "StructuralCrafting",
+        "Categories": [
+          "ArmoryAlteration"
+        ]
+      }
+    ],
+    "KnowledgeRequired": false,
+    "TimeSeconds": 0
+  },
+  "Armor": {
+    "CosmeticsToHide": [ "HeadAccessory" ]
+  },
+  "IconProperties": {
+    "Scale": 0.3,
+    "Translation": [ 9, -30 ],
+    "Rotation": [ 22.5, 45, 22.5 ]
+  }
+}

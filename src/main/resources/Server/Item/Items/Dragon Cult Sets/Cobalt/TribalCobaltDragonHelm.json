@@ -1,0 +1,106 @@
+{
+  "TranslationProperties": {
+    "Name": "server.items.CobaltDragonHelm.name",
+    "Description": "server.items.AntiqueDragonArmor.description"
+  },
+  "Parent": "Armor_Iron_Head",
+  "Quality": "Epic",
+  "ItemLevel": 35,
+  "Icon": "Icons/ItemsGenerated/TribalCobaltDragonHelm.png",
+  "IconProperties": {
+    "Scale": 0.3,
+    "Translation": [
+      5,
+      -22
+    ],
+    "Rotation": [
+      22.5,
+      45,
+      22.5
+    ]
+  },
+  "Model": "Items/Armors/DragonKnight/Helm.blockymodel",
+  "Texture": "Items/Armors/DragonKnight/Tribal/TribalBlue.png",
+  "Armor": {
+    "ArmorSlot": "Head",
+    "BaseDamageResistance": 5,
+    "DamageResistance": {
+      "Physical": [
+        {
+          "Amount": 0.13,
+          "CalculationType": "Percent"
+        }
+      ],
+      "Projectile": [
+        {
+          "Amount": 0.13,
+          "CalculationType": "Percent"
+        }
+      ],
+      "Ice": [
+        {
+          "CalculationType": "Percent",
+          "Amount": 0.05
+        }
+      ],
+      "Poison": [
+        {
+          "CalculationType": "Percent",
+          "Amount": 0.06
+        }
+      ]
+    },
+    "StatModifiers": {
+      "Health": [
+        {
+          "Amount": 25,
+          "CalculationType": "Additive"
+        }
+      ],
+      "Mana": [
+        {
+          "CalculationType": "Additive",
+          "Amount": 5
+        }
+      ]
+    },
+    "DamageClassEnhancement": {
+      "Light": [
+        {
+          "CalculationType": "Multiplicative",
+          "Amount": 0.1
+        }
+      ],
+      "Signature": [
+        {
+          "Amount": 0.06,
+          "CalculationType": "Multiplicative"
+        }
+      ]
+    },
+    "CosmeticsToHide": [
+      "Haircut",
+      "FacialHair",
+      "HeadAccessory",
+      "FaceAccessory",
+      "EarAccessory",
+      "Ear"
+    ]
+  },
+  "MaxDurability": 120,
+  "Tags": {
+    "Type": [
+      "Armor"
+    ]
+  },
+  "ResourceTypes": [
+    {
+      "Id": "TribalDragonHead"
+    }
+  ],
+  "Categories": [
+    "ArmoryCategory.ArmoryArmors",
+"Items.Armors"
+  ],
+  "SubCategory": "Cobalt Dragon Set"
+}

@@ -1,0 +1,94 @@
+{
+  "TranslationProperties": {
+    "Name": "server.items.ScrapArmorHelm.name"
+  },
+  "Icon": "Icons/ItemsGenerated/ScrapArmorCorinthianHelm.png",
+  "Categories": [
+    "ArmoryCategory.ArmoryProps"
+  ],
+  "Interactions": {
+    "Secondary": {
+      "Interactions": [
+        {
+          "Type": "Condition",
+          "RequiredGameMode": "Adventure",
+          "Crouching": false,
+          "Next": "Item_Throw",
+          "Failed": "Block_Secondary"
+        }
+      ]
+    }
+  },
+  "InteractionVars": {
+    "Item_Throw_Projectile": {
+      "Interactions": [
+        {
+          "Parent": "Item_Throw_Projectile",
+          "ProjectileId": "Rubble_Stone"
+        }
+      ]
+    }
+  },
+  "BlockType": {
+    "Material": "Solid",
+    "DrawType": "Model",
+    "Opacity": "Transparent",
+    "CustomModel": "Items/Blocks/Armor Scraps/Helms/Corinthian.blockymodel",
+    "CustomModelTexture": [
+      {
+        "Texture": "Items/Armors/Spartan_Helm/Rusty.png",
+        "Weight": 1
+      }
+    ],
+    "HitboxType": "Block_Quarter",
+    "Flags": {},
+    "RandomRotation": "None",
+    "Gathering": {
+      "UseDefaultDropWhenPlaced": false,
+      "Breaking": {
+        "DropList": "ScrapArmorDrops",
+        "GatherType": "Rocks"
+      }
+    },
+    "BlockParticleSetId": "Dust",
+    "Support": {
+      "Down": [
+        {
+          "FaceType": "Full"
+        }
+      ]
+    },
+    "ParticleColor": "#75755b",
+    "BlockSoundSetId": "Metal",
+    "CustomModelScale": 0.75,
+    "VariantRotation": "NESW"
+  },
+  "ResourceTypes": [
+    {
+      "Id": "Rubble"
+    }
+  ],
+  "PlayerAnimationsId": "Item",
+  "Tags": {
+    "Type": [
+      "Rubble",
+      "Flint"
+    ]
+  },
+  "MaxStack": 100,
+  "ItemSoundSetId": "ISS_Armor_Heavy",
+  "DropOnDeath": true,
+  "IconProperties": {
+    "Scale": 0.3,
+    "Translation": [
+      -3,
+      -13
+    ],
+    "Rotation": [
+      0,
+      42,
+      22.5
+    ]
+  },
+  "SubCategory": "Battlegrounds"
+}

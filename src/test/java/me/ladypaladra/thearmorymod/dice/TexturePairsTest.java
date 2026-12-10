@@ -14,9 +14,11 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.TreeSet;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -131,8 +133,8 @@ class TexturePairsTest {
     /**
      * The sets as comparable values, so the file's layout and the order of its entries never matter.
      */
-    private static List<Map<String, Object>> sets(JsonObject root) {
-        List<Map<String, Object>> out = new ArrayList<>();
+    private static Set<Map<String, Object>> sets(JsonObject root) {
+        Set<Map<String, Object>> out = new HashSet<>();
         JsonArray sets = root.getAsJsonArray("sets");
         if (sets == null) {
             return out;

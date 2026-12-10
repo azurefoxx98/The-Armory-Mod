@@ -110,7 +110,7 @@ public final class StunUtil {
 
         CombatActionEvaluator cae = commandBuffer.getComponent(entityRef, CombatActionEvaluator.getComponentType());
         if (cae != null) {
-            cae.completeCurrentAction(true, true);
+            cae.completeCurrentAction(commandBuffer, true, true);
             cae.clearPrimaryTarget();
         }
     }

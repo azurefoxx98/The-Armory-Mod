@@ -51,6 +51,15 @@ public final class ArmoryTelemetry {
 
         try {
             handle = EmbeddedTelemetryBootstrap.bootstrap(plugin);
+        } catch (LinkageError linkage) {
+            // The telemetry runtime schedules on HytaleServer.SCHEDULED_EXECUTOR, which game version 0.8
+            // removed, so on 0.8 this is expected rather than a fault. One plain line instead of a stack
+            // trace keeps a server owner's log from looking broken. It clears once the runtime ships a
+            // client for 0.8.
+            LOGGER.atInfo().log(
+                    "Telemetry has no client for this game version yet, so The Armory runs without it: %s",
+                    linkage.getMessage()
+            );
         } catch (Throwable throwable) {
             LOGGER.atWarning().withCause(throwable).log(
                     "Telemetry bootstrap failed. The Armory continues with telemetry disabled."

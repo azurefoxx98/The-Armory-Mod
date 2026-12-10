@@ -10,7 +10,7 @@ import com.hypixel.hytale.component.query.Query;
 import com.hypixel.hytale.component.system.RefSystem;
 import com.hypixel.hytale.logger.HytaleLogger;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import java.util.concurrent.atomic.AtomicLong;
 import javax.annotation.Nonnull;
 
@@ -29,7 +29,7 @@ public final class ArmorStandLegacyMannequinSystem extends RefSystem<EntityStore
       // The engine marks this lookup as possibly null, and whether it is populated this early
       // depends on load order, so fall back to watching everything rather than failing. The
       // fallback is correct, just slower, and the plugin reports which one is in use.
-      ComponentType<EntityStore, NPCEntity> npcType = NPCEntity.getComponentType();
+      ComponentType<EntityStore, NPCComponent> npcType = NPCComponent.getComponentType();
       this.narrowed = npcType != null;
       this.query = this.narrowed ? Query.and(npcType) : Query.any();
    }

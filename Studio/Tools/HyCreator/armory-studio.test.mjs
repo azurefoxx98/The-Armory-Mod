@@ -9,7 +9,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { makeReader, analyse, plan, defaultChoice, isAlterationRecipe, colourKey, guideMarkdown, checkView, noticeFor, fileIn, ladyGroups, ladyItems, sortItems, matchesFilter, ITEM_ORDERS, hyCreatorTooOld, NEEDS_HYCREATOR, withMark, withoutMark, sheetColour,
+import { makeReader, analyse, plan, defaultChoice, isAlterationRecipe, colourKey, guideMarkdown, checkView, noticeFor, fileIn, ladyGroups, ladyItems, sortItems, matchesFilter, ITEM_ORDERS, hyCreatorTooOld, NEEDS_HYCREATOR, withMark, withoutMark, sheetColour, modelInMod,
   parseGitConfig, setupState, runView, releaseProblem, compareVersions, taskLaunch, checkLaunch, languageChanges, GET_SCRIPT, ARMORY_SOURCE, RUNS, statusLine, hiddenStyle, HIDDEN_TITLES } from './armory-studio.js';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -72,6 +72,7 @@ function check(label, ok, detail = '') {
 }
 const faultsOf = a => a.cells.flatMap(c => c.items.flatMap(i => i.faults.map(f => ({ id: i.id, ...f }))));
 const canonicalText = text => JSON.stringify(JSON.parse(text));
+const stemOf = rel => rel.slice(rel.lastIndexOf('/') + 1, -'.json'.length);
 const chest = 'Item/Items/AtlanteanSet/Atlantean_Chest_Default.json';
 const red = 'Item/Items/AtlanteanSet/Atlantean_Chest_Red.json';
 const readJson = rel => JSON.parse(fs.readFileSync(path.join(resources, 'Server', ...rel.split('/')), 'utf8'));
@@ -199,6 +200,63 @@ const readJson = rel => JSON.parse(fs.readFileSync(path.join(resources, 'Server'
   check('Iron dragon gauntlets: they now see the Iron folder', !gauntlets.error && gauntlets.set.sheets.length === 7 && gauntlets.set.sheets.every(s => s.includes('/Iron/')), gauntlets.error || gauntlets.set.sheets.join(', '));
   const antique = await analyse(makeReader(io()), sets + 'Wood/AntiqueDragonChestplate.json');
   check('Wood dragon chest (control): its pictures sit beside the model, all seven kept', !antique.error && antique.set.sheets.length === 7 && antique.set.sheets.every(s => wood.test(s)), antique.error || antique.set.sheets.join(', '));
+}
+
+// 2f. Styles she chooses. Lady's Thorium Dragon helm, planted in memory as she made it: a base on
+// a new model, Helm_Headress, with Helm_Headress_Alt beside it and the Dragon helms Helm, HelmOpen,
+// HelmHorned and HelmHornedForward. The page once listed only the two Headress models, since only
+// they share the base model's name. Every model of the folder is now offered, the ones it cannot
+// know are hers to tick, and the names of new colours are hers to type.
+{
+  const overlay = new Map();
+  const knight = '../Common/Items/Armors/DragonKnight/';
+  for (const name of ['Helm_Headress.blockymodel', 'Helm_Headress_Alt.blockymodel']) overlay.set(knight + name, '');
+  for (const name of ['ThoriumBlue.png', 'ThoriumGreen.png', 'ThoriumRed.png']) overlay.set(knight + 'Thorium/' + name, '');
+  const sets = 'Item/Items/Dragon Cult Sets/';
+  const helm = sets + 'Thorium/ThoriumDragonHelm.json';
+  const doc = readJson(sets + 'Iron/IronDragonHelm.json');
+  doc.Model = 'Items/Armors/DragonKnight/Helm_Headress.blockymodel';
+  doc.Texture = 'Items/Armors/DragonKnight/Thorium/ThoriumBlue.png';
+  delete doc.ResourceTypes;
+  doc.Recipe = { Input: [{ ItemId: 'Ingredient_Bar_Thorium', Quantity: 8 }], BenchRequirement: [{ Id: 'Armor_Bench', Type: 'Crafting', Categories: ['Armor_Head'] }] };
+  overlay.set(helm, JSON.stringify(doc));
+  const dk = name => 'Items/Armors/DragonKnight/' + name + '.blockymodel';
+  const helms = ['Helm_Headress', 'Helm_Headress_Alt', 'Helm', 'HelmHorned', 'HelmHornedForward', 'HelmOpen'].map(dk);
+  const a = await analyse(makeReader(io(overlay)), helm);
+  const offered = a.set ? a.set.styleChoices.map(c => c.model) : [];
+  check('styles: every helm model of the folder is offered', !a.error && helms.every(m => offered.includes(m)), a.error || offered.join(', '));
+  check('styles: what the page cannot know is left for her to tick', a.set.styleChoices.filter(c => c.ticked).map(c => c.model).join() === helms.slice(0, 2).join(),
+    a.set.styleChoices.filter(c => c.ticked).map(c => c.model).join(', '));
+  const b = await analyse(makeReader(io(overlay)), helm, { styles: helms,
+    colourNames: { 'Items/Armors/DragonKnight/Thorium/ThoriumGreen.png': 'Green', 'Items/Armors/DragonKnight/Thorium/ThoriumRed.png': 'Red' },
+    endings: { [dk('HelmOpen')]: 'Open', [dk('Helm')]: 'Plain' } });
+  check('styles: her six ticked helms are the six styles', b.set.shapes.length === 6 && helms.every(m => b.set.shapes.includes(m)), b.set.shapes.join(', '));
+  const p = plan(b, defaultChoice(b));
+  const made = new Map(p.create.filter(c => c.rel.startsWith(sets)).map(c => [stemOf(c.rel), JSON.parse(c.text)]));
+  check('styles: 17 new colours, three textures in six styles less the base', made.size === 17, [...made.keys()].join(', '));
+  check('styles: a name she typed is used', made.has('ThoriumDragonHelmGreenOpen') && made.get('ThoriumDragonHelmGreenOpen').Model === dk('HelmOpen')
+    && made.get('ThoriumDragonHelmGreenOpen').Texture.endsWith('/Thorium/ThoriumGreen.png'), [...made.keys()].join(', '));
+  check('styles: the plain helm takes the ending she typed', made.has('ThoriumDragonHelmPlain') && made.get('ThoriumDragonHelmPlain').Model === dk('Helm'));
+  check('styles: an ending she left keeps the page\'s guess', made.has('ThoriumDragonHelmRed_Horned') && made.has('ThoriumDragonHelmRed_HornedForward') && made.has('ThoriumDragonHelmRed_Alt'), [...made.keys()].join(', '));
+  // The word every texture starts with names the set: ThoriumGreen.png is the colour Green.
+  const c = await analyse(makeReader(io(overlay)), helm, { styles: helms });
+  check('names: the word all the textures share is left out of the colour', c.set.colourNames['Items/Armors/DragonKnight/Thorium/ThoriumGreen.png'] === '_Green', c.set.colourNames['Items/Armors/DragonKnight/Thorium/ThoriumGreen.png']);
+  // Two styles given the same ending would make one file twice: neither is made.
+  const d = await analyse(makeReader(io(overlay)), helm, { styles: helms, endings: { [dk('HelmOpen')]: 'X', [dk('HelmHorned')]: 'X' } });
+  const twice = plan(d, defaultChoice(d)).create.filter(f => /X\.json$/.test(f.rel));
+  check('names: two colours named alike are both held back', twice.length === 0 && d.cells.some(x => x.clash === 'Another color of this set gets the same name.'), twice.map(f => f.rel).join(', '));
+  // A model picked from another folder of the mod joins the styles, ticked. One outside the mod is no model of it.
+  const e = await analyse(makeReader(io(overlay)), helm, { pickedModels: ['ITEMS/Armors/Jester/QuadHat.blockymodel'] });
+  check('pick: a model from another folder joins the styles, ticked', e.set.shapes.includes('Items/Armors/Jester/QuadHat.blockymodel'), e.set.shapes.join(', '));
+  check('pick: a path inside the mod is read as its model', modelInMod('C:\\M\\src\\main\\resources\\Common\\Items\\A\\Helm.blockymodel', 'C:/M/src/main/resources') === 'Items/A/Helm.blockymodel');
+  check('pick: a file outside the mod is no model of it', modelInMod('C:\\Users\\L\\Desktop\\Helm.blockymodel', 'C:/M/src/main/resources') === null
+    && modelInMod('C:/M/src/main/resources/Common/Items/A/Helm.png', 'C:/M/src/main/resources') === null);
+  // The Iron Dragon helm, as it ships: its seven open helms were invisible to the page, and are now its colours.
+  const iron = await analyse(makeReader(io()), sets + 'Iron/IronDragonHelm.json');
+  check('styles: the Iron Dragon helm finds its open helms', !iron.error && iron.set.shapes.includes(dk('HelmOpen')) && iron.memberCount >= 13, iron.error || iron.memberCount + ' ' + iron.set.shapes.join(', '));
+  check('styles: and calls its open style what it already calls it', iron.set.endings[dk('HelmOpen')] === 'Open', iron.set.endings[dk('HelmOpen')]);
+  const ironPlan = plan(iron, defaultChoice(iron));
+  check('styles: the Iron Dragon helm, as it ships, is offered no new file', ironPlan.create.length === 0, ironPlan.create.map(c => c.rel).join(', '));
 }
 
 // 3. The October faults, planted back in memory.

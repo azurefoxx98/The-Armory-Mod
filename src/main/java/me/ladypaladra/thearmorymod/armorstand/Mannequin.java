@@ -16,7 +16,7 @@ import com.hypixel.hytale.server.core.modules.entity.component.ModelComponent;
 import com.hypixel.hytale.server.core.modules.entity.component.PersistentModel;
 import com.hypixel.hytale.server.core.modules.interaction.InteractionModule;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
@@ -62,7 +62,7 @@ public final class Mannequin {
    // The block's container survives a restart, and the figure is rebuilt from it. Both components go on here because the engine calls
    // this immediately before adding the entity to the store. The figure never exists, even for an instant, either savable or unprotected.
    // Adding protection after the spawn left a window and required a rollback that removed the entity again when protection failed.
-   static void prepareHolder(NPCEntity npc, Holder<EntityStore> holder, Store<EntityStore> store) {
+   static void prepareHolder(NPCComponent npc, Holder<EntityStore> holder, Store<EntityStore> store) {
       holder.addComponent(EntityStore.REGISTRY.getNonSerializedComponentType(), NonSerialized.get());
       holder.addComponent(MannequinShield.getComponentType(), new MannequinShield());
    }
@@ -92,11 +92,11 @@ public final class Mannequin {
    public static LegacyRemoval removeIfLegacy(Ref<EntityStore> ref, Store<EntityStore> store, CommandBuffer<EntityStore> commandBuffer) {
       if (ref != null && store != null && commandBuffer != null) {
          try {
-            ComponentType<EntityStore, NPCEntity> npcType = NPCEntity.getComponentType();
+            ComponentType<EntityStore, NPCComponent> npcType = NPCComponent.getComponentType();
             if (npcType == null) {
                return LegacyRemoval.FAILED;
             } else {
-               NPCEntity npc = store.getComponent(ref, npcType);
+               NPCComponent npc = store.getComponent(ref, npcType);
                if (npc != null && (isRole(npc.getRoleName()) || isRole(npc.getNPCTypeId()))) {
                   clearInteractionManager(ref, store);
                   setIdleMovementState(ref, store);
@@ -211,7 +211,7 @@ public final class Mannequin {
          return found;
       }
 
-      ComponentType<EntityStore, NPCEntity> npcType = NPCEntity.getComponentType();
+      ComponentType<EntityStore, NPCComponent> npcType = NPCComponent.getComponentType();
       if (npcType == null) {
          return found;
       }
@@ -239,9 +239,9 @@ public final class Mannequin {
 
    private static boolean matches(Store<EntityStore> store, Ref<EntityStore> ref, AtomicInteger probeFailures) {
       try {
-         ComponentType<EntityStore, NPCEntity> npcType = NPCEntity.getComponentType();
+         ComponentType<EntityStore, NPCComponent> npcType = NPCComponent.getComponentType();
          if (npcType != null) {
-            NPCEntity npc = store.getComponent(ref, npcType);
+            NPCComponent npc = store.getComponent(ref, npcType);
             if (npc != null && (isRole(npc.getRoleName()) || isRole(npc.getNPCTypeId()))) {
                return true;
             }

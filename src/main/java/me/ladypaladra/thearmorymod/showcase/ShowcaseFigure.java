@@ -18,7 +18,7 @@ import com.hypixel.hytale.server.core.modules.interaction.InteractionModule;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.hypixel.hytale.server.npc.NPCPlugin;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import com.hypixel.hytale.server.npc.role.RoleUtils;
 import com.hypixel.hytale.server.npc.util.InventoryHelper;
 import it.unimi.dsi.fastutil.Pair;
@@ -71,10 +71,10 @@ public final class ShowcaseFigure {
         Vector3d position = new Vector3d(x + 0.5, y, z + 0.5);
         Store<EntityStore> store = world.getEntityStore().getStore();
 
-        Pair<Ref<EntityStore>, NPCEntity> spawned = npcPlugin.spawnEntity(
+        Pair<Ref<EntityStore>, NPCComponent> spawned = npcPlugin.spawnEntity(
                 store, npcPlugin.getIndex(ROLE), position, rotation, null, ShowcaseFigure::prepareHolder, null);
         Ref<EntityStore> figureRef = spawned != null ? spawned.first() : null;
-        NPCEntity figure = figureRef != null && figureRef.isValid() ? spawned.second() : null;
+        NPCComponent figure = figureRef != null && figureRef.isValid() ? spawned.second() : null;
 
         if (figure == null) {
             TheArmoryMod.LOGGER.atWarning().log("Showcase figure could not be spawned at %d,%d,%d", x, y, z);
@@ -102,12 +102,12 @@ public final class ShowcaseFigure {
 
     // Called by the engine right before the entity joins the store, so the figure never exists for
     // an instant either savable or unprotected.
-    private static void prepareHolder(NPCEntity npc, Holder<EntityStore> holder, Store<EntityStore> store) {
+    private static void prepareHolder(NPCComponent npc, Holder<EntityStore> holder, Store<EntityStore> store) {
         holder.addComponent(EntityStore.REGISTRY.getNonSerializedComponentType(), NonSerialized.get());
         holder.addComponent(Shield.getComponentType(), new Shield());
     }
 
-    private static boolean dress(NPCEntity figure, Ref<EntityStore> figureRef, Store<EntityStore> store, ShowcaseFigureStand stand) {
+    private static boolean dress(NPCComponent figure, Ref<EntityStore> figureRef, Store<EntityStore> store, ShowcaseFigureStand stand) {
         try {
             for (String armor : stand.getArmor()) {
                 if (armor != null && !armor.isEmpty()) {

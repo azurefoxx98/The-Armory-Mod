@@ -80,6 +80,12 @@ tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
 }
 
+// The HStats client schedules its work on HytaleServer.SCHEDULED_EXECUTOR, which game version 0.8
+// removed, and its licence forbids changing the file. It stays in the tree unchanged, so the test
+// that compares it with upstream still holds, and is left out of the build until its author
+// publishes a client for 0.8. ArmoryMetrics reports nothing meanwhile.
+sourceSets.main.java.exclude 'me/ladypaladra/thearmorymod/metrics/HStats.java'
+
 shadowJar {
     // Patchly publishes one artifact that is both a droppable plugin and a shadeable library,
     // so its jar root carries a manifest.json and an icon-256.png of its own. Shadow merges

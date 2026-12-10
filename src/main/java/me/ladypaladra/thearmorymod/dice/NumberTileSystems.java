@@ -5,10 +5,6 @@ import com.hypixel.hytale.component.CommandBuffer;
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.RemoveReason;
 import com.hypixel.hytale.component.Store;
-import com.hypixel.hytale.component.SystemGroup;
-import com.hypixel.hytale.component.dependency.Dependency;
-import com.hypixel.hytale.component.dependency.Order;
-import com.hypixel.hytale.component.dependency.SystemDependency;
 import com.hypixel.hytale.component.query.Query;
 import com.hypixel.hytale.component.system.tick.EntityTickingSystem;
 import com.hypixel.hytale.protocol.ColorLight;
@@ -16,15 +12,13 @@ import com.hypixel.hytale.server.core.asset.type.model.config.Model;
 import com.hypixel.hytale.server.core.asset.type.model.config.ModelAsset;
 import com.hypixel.hytale.server.core.modules.entity.component.ModelComponent;
 import com.hypixel.hytale.server.core.modules.entity.component.TransformComponent;
-import com.hypixel.hytale.server.core.modules.entity.tracker.EntityTrackerSystems;
+import com.hypixel.hytale.server.core.modules.entity.tracker.EntityVisibilityFilter;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import org.joml.Vector3d;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
-import java.util.Collections;
-import java.util.Set;
 
 /**
  * The big number's tiles: how they rise, face their viewer and fade, and who may see them.
@@ -138,59 +132,29 @@ public final class NumberTileSystems {
     }
 
     /**
-     * Shows each player their own tiles only.
+     * Shows each player their own tiles only. The entity tracker asks this filter about number tiles alone, so a
+     * tick with no roll showing costs nothing.
      */
-    public static final class OnlyItsViewer extends EntityTickingSystem<EntityStore> {
-
-        private final Set<Dependency<EntityStore>> dependencies =
-                Collections.singleton(new SystemDependency<>(Order.AFTER, EntityTrackerSystems.CollectVisible.class));
-
-        @Nullable
-        @Override
-        public SystemGroup<EntityStore> getGroup() {
-            return EntityTrackerSystems.FIND_VISIBLE_ENTITIES_GROUP;
-        }
-
-        @Nonnull
-        @Override
-        public Set<Dependency<EntityStore>> getDependencies() {
-            return dependencies;
-        }
+    public static final class OnlyItsViewer extends EntityVisibilityFilter {
 
         @Nonnull
         @Override
         public Query<EntityStore> getQuery() {
-            return Query.and(EntityTrackerSystems.EntityViewer.getComponentType(), PlayerRef.getComponentType());
+            return DiceModule.tileType();
         }
 
         @Override
-        public void tick(float dt, int systemIndex, @Nonnull Store<EntityStore> store) {
-            // Most ticks no roll is showing: skip the walk over every viewer's visible set.
-            if (store.getEntityCountFor(DiceModule.tileType()) == 0) {
-                return;
-            }
-            super.tick(dt, systemIndex, store);
+        public boolean appliesTo(@Nonnull ArchetypeChunk<EntityStore> viewerChunk, int viewerIndex,
+                                 @Nonnull CommandBuffer<EntityStore> commandBuffer) {
+            return viewerChunk.getComponent(viewerIndex, PlayerRef.getComponentType()) != null;
         }
 
         @Override
-        public void tick(float dt, int index, @Nonnull ArchetypeChunk<EntityStore> chunk, @Nonnull Store<EntityStore> store,
-                         @Nonnull CommandBuffer<EntityStore> commandBuffer) {
-            EntityTrackerSystems.EntityViewer viewer = chunk.getComponent(index, EntityTrackerSystems.EntityViewer.getComponentType());
-            PlayerRef player = chunk.getComponent(index, PlayerRef.getComponentType());
-            if (viewer == null || player == null) {
-                return;
-            }
-            for (var iterator = viewer.visible.iterator(); iterator.hasNext(); ) {
-                Ref<EntityStore> ref = iterator.next();
-                if (!ref.isValid() || !commandBuffer.getArchetype(ref).contains(DiceModule.tileType())) {
-                    continue;
-                }
-                NumberTile tile = commandBuffer.getComponent(ref, DiceModule.tileType());
-                if (tile != null && !tile.viewer.equals(player.getUuid())) {
-                    viewer.hiddenCount++;
-                    iterator.remove();
-                }
-            }
+        public boolean isHidden(@Nonnull ArchetypeChunk<EntityStore> viewerChunk, int viewerIndex,
+                                @Nonnull Ref<EntityStore> targetRef, @Nonnull CommandBuffer<EntityStore> commandBuffer) {
+            PlayerRef player = viewerChunk.getComponent(viewerIndex, PlayerRef.getComponentType());
+            NumberTile tile = commandBuffer.getComponent(targetRef, DiceModule.tileType());
+            return player != null && tile != null && !tile.viewer.equals(player.getUuid());
         }
     }
 

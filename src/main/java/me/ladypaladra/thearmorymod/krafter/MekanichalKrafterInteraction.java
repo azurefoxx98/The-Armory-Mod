@@ -13,6 +13,7 @@ import com.hypixel.hytale.server.core.inventory.ItemStack;
 import com.hypixel.hytale.server.core.modules.interaction.interaction.CooldownHandler;
 import com.hypixel.hytale.server.core.modules.interaction.interaction.config.client.SimpleBlockInteraction;
 import com.hypixel.hytale.server.core.universe.world.World;
+import com.hypixel.hytale.server.core.universe.world.storage.ChunkGrid;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import me.ladypaladra.thearmorymod.blocks.BlockAccess;
 import org.joml.Vector3i;
@@ -35,9 +36,17 @@ public class MekanichalKrafterInteraction extends SimpleBlockInteraction {
             @Nonnull InteractionType type,
             @Nonnull InteractionContext context,
             @Nullable ItemStack itemInHand,
+            @Nonnull ChunkGrid chunkGrid,
             @Nonnull Vector3i targetBlock,
             @Nonnull CooldownHandler cooldownHandler
     ) {
+        // The Krafter's state is read and written through the world's own blocks, so one on any
+        // other block grid is refused rather than checked against the wrong block.
+        if (!chunkGrid.isMainChunkGrid()) {
+            fail(context);
+            return;
+        }
+
         BlockType blockType = BlockAccess.getType(world, targetBlock.x, targetBlock.y, targetBlock.z);
 
         if (blockType == null || !MekanichalKrafterUtil.isKrafterBlock(blockType)) {
@@ -96,6 +105,7 @@ public class MekanichalKrafterInteraction extends SimpleBlockInteraction {
             @Nonnull InteractionContext context,
             @Nullable ItemStack itemInHand,
             @Nonnull World world,
+            @Nonnull ChunkGrid chunkGrid,
             @Nonnull Vector3i targetBlock
     ) {
     }

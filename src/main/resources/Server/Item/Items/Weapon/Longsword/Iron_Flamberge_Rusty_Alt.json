@@ -8,33 +8,23 @@
   "Quality": "Uncommon",
   "ItemLevel": 20,
   "Recipe": {
-    "TimeSeconds": 3.5,
-    "KnowledgeRequired": false,
     "Input": [
       {
-        "ItemId": "Ingredient_Bar_Iron",
-        "Quantity": 6
-      },
-      {
-        "ItemId": "Ingredient_Fabric_Scrap_Linen",
-        "Quantity": 13
-      },
-      {
-        "ItemId": "Ingredient_Leather_Light",
-        "Quantity": 4
-      },
-      {
-        "ItemId": "Ingredient_Fire_Essence",
-        "Quantity": 1
+        "Quantity": 1,
+        "ResourceTypeId": "Resource_Iron_Flamberge"
       }
     ],
     "BenchRequirement": [
       {
-        "Type": "Crafting",
-        "Categories": [ "Weapon_Longsword" ],
-        "Id": "Weapon_Bench"
+        "Id": "ArmoryAlteration",
+        "Type": "StructuralCrafting",
+        "Categories": [
+          "ArmoryAlteration"
+        ]
       }
-    ]
+    ],
+    "KnowledgeRequired": false,
+    "TimeSeconds": 0
   },
   "Model": "Items/Weapons/Flamberge/Flamberge.blockymodel",
   "Texture": "Items/Weapons/Flamberge/Rusty_Alt.png",

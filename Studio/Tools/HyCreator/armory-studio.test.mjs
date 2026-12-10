@@ -9,7 +9,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { makeReader, analyse, plan, defaultChoice, isAlterationRecipe, colourKey, guideMarkdown, checkView, noticeFor, fileIn, ladyGroups, ladyItems, sortItems, matchesFilter, ITEM_ORDERS, hyCreatorTooOld, NEEDS_HYCREATOR, withMark, withoutMark, sheetColour,
+import { makeReader, analyse, plan, defaultChoice, isAlterationRecipe, colourKey, guideMarkdown, checkView, noticeFor, fileIn, ladyGroups, ladyItems, sortItems, matchesFilter, ITEM_ORDERS, hyCreatorTooOld, NEEDS_HYCREATOR, withMark, withoutMark, sheetColour, modelInMod,
   parseGitConfig, setupState, runView, releaseProblem, compareVersions, taskLaunch, checkLaunch, languageChanges, GET_SCRIPT, ARMORY_SOURCE, RUNS, statusLine, hiddenStyle, HIDDEN_TITLES } from './armory-studio.js';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -237,7 +237,20 @@ const readJson = rel => JSON.parse(fs.readFileSync(path.join(resources, 'Server'
   check('styles: a name she typed is used', made.has('ThoriumDragonHelmGreenOpen') && made.get('ThoriumDragonHelmGreenOpen').Model === dk('HelmOpen')
     && made.get('ThoriumDragonHelmGreenOpen').Texture.endsWith('/Thorium/ThoriumGreen.png'), [...made.keys()].join(', '));
   check('styles: the plain helm takes the ending she typed', made.has('ThoriumDragonHelmPlain') && made.get('ThoriumDragonHelmPlain').Model === dk('Helm'));
-  check('styles: an ending she left keeps the page\'s guess', made.has('ThoriumDragonHelmRedHorned') && made.has('ThoriumDragonHelmRedHornedForward') && made.has('ThoriumDragonHelmRed_Alt'));
+  check('styles: an ending she left keeps the page\'s guess', made.has('ThoriumDragonHelmRed_Horned') && made.has('ThoriumDragonHelmRed_HornedForward') && made.has('ThoriumDragonHelmRed_Alt'), [...made.keys()].join(', '));
+  // The word every texture starts with names the set: ThoriumGreen.png is the colour Green.
+  const c = await analyse(makeReader(io(overlay)), helm, { styles: helms });
+  check('names: the word all the textures share is left out of the colour', c.set.colourNames['Items/Armors/DragonKnight/Thorium/ThoriumGreen.png'] === '_Green', c.set.colourNames['Items/Armors/DragonKnight/Thorium/ThoriumGreen.png']);
+  // Two styles given the same ending would make one file twice: neither is made.
+  const d = await analyse(makeReader(io(overlay)), helm, { styles: helms, endings: { [dk('HelmOpen')]: 'X', [dk('HelmHorned')]: 'X' } });
+  const twice = plan(d, defaultChoice(d)).create.filter(f => /X\.json$/.test(f.rel));
+  check('names: two colours named alike are both held back', twice.length === 0 && d.cells.some(x => x.clash === 'Another color of this set gets the same name.'), twice.map(f => f.rel).join(', '));
+  // A model picked from another folder of the mod joins the styles, ticked. One outside the mod is no model of it.
+  const e = await analyse(makeReader(io(overlay)), helm, { pickedModels: ['ITEMS/Armors/Jester/QuadHat.blockymodel'] });
+  check('pick: a model from another folder joins the styles, ticked', e.set.shapes.includes('Items/Armors/Jester/QuadHat.blockymodel'), e.set.shapes.join(', '));
+  check('pick: a path inside the mod is read as its model', modelInMod('C:\\M\\src\\main\\resources\\Common\\Items\\A\\Helm.blockymodel', 'C:/M/src/main/resources') === 'Items/A/Helm.blockymodel');
+  check('pick: a file outside the mod is no model of it', modelInMod('C:\\Users\\L\\Desktop\\Helm.blockymodel', 'C:/M/src/main/resources') === null
+    && modelInMod('C:/M/src/main/resources/Common/Items/A/Helm.png', 'C:/M/src/main/resources') === null);
   // The Iron Dragon helm, as it ships: its seven open helms were invisible to the page, and are now its colours.
   const iron = await analyse(makeReader(io()), sets + 'Iron/IronDragonHelm.json');
   check('styles: the Iron Dragon helm finds its open helms', !iron.error && iron.set.shapes.includes(dk('HelmOpen')) && iron.memberCount >= 13, iron.error || iron.memberCount + ' ' + iron.set.shapes.join(', '));

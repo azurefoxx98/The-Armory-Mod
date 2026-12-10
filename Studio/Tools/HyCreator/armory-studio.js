@@ -275,16 +275,38 @@ function idFor(set, sheet, shape, order) {
   return set.base + (order === 'A' ? colour + ending : ending + colour);
 }
 
+// A model picked in the Windows file window, as the mod names it: its path inside the mod's Common
+// folder. A file outside that folder is no model the game can load from the mod, and gives null.
+export function modelInMod(path, root) {
+  const file = String(path || '').replace(/\\/g, '/');
+  const common = String(root || '').replace(/\\/g, '/').replace(/\/*$/, '/') + 'Common/';
+  if (!root || !file.toLowerCase().endsWith('.blockymodel') || !file.toLowerCase().startsWith(common.toLowerCase())) return null;
+  return file.slice(common.length);
+}
+
+// The Windows file window HyCreator opens for itself ("Open folder"). A page has no call of its own
+// for it, so it asks the window the same way HyCreator does. A HyCreator built differently has no
+// such window, and the page then shows no button for it.
+function windowsPicker() {
+  const t = typeof window !== 'undefined' && window.__TAURI_INTERNALS__;
+  if (!t || typeof t.invoke !== 'function') return null;
+  return async (title, defaultPath) => {
+    const picked = await t.invoke('plugin:dialog|open', { options: { title, multiple: true, defaultPath, filters: [{ name: 'Models', extensions: ['blockymodel'] }] } });
+    return picked == null ? [] : Array.isArray(picked) ? picked : [picked];
+  };
+}
+
 // The page's first guess at what a style adds to an id, before she changes it. A model named for
 // the base model and more keeps the rest of its name (Chest_Alt beside Chest is _Alt), and any
 // other model keeps what is left past the start it shares with the base model (HelmOpen beside
-// Helm is Open), or its whole name when nothing is left (Helm beside Helm_Headress).
+// Helm is _Open), or its whole name when nothing is left (Helm beside Helm_Headress is _Helm).
 function guessEnding(baseShape, shape) {
   const b = stem(baseShape), s = stem(shape);
   if (s.startsWith(b + '_')) return s.slice(b.length);
   let i = 0;
   while (i < b.length && i < s.length && b[i].toLowerCase() === s[i].toLowerCase()) i++;
-  return s.slice(i).replace(/^[\s_]+/, '') || s;
+  // Joined with an underscore, as the colour is: ThoriumDragonHelm_Black_Horned.
+  return '_' + (s.slice(i).replace(/^[\s_]+/, '') || s);
 }
 
 function isVersion(own) {
@@ -489,11 +511,15 @@ export async function analyse(reader, openRel, options = {}) {
     if (id === defaultId || !d.eff || typeof d.eff.Model !== 'string' || !isVersion(d.own)) continue;
     if (consumes(d) === family || families(d.eff).includes(family)) modelsWorn.set(d.eff.Model, (modelsWorn.get(d.eff.Model) || 0) + 1);
   }
-  const candidateModels = new Set([baseShape, ...folderModels, ...modelsWorn.keys()]);
+  // And the models she picked herself, from any folder of the mod.
+  // Windows names a file in any case, the mod's list in its own.
+  const allModels = new Map((await reader.list('../Common/', ['blockymodel'])).map(common).map(m => [m.toLowerCase(), m]));
+  const picked = (Array.isArray(options.pickedModels) ? options.pickedModels : []).map(m => allModels.get(String(m).toLowerCase())).filter(Boolean);
+  const candidateModels = new Set([baseShape, ...folderModels, ...modelsWorn.keys(), ...picked]);
   for (const dir of new Set([...modelsWorn.keys()].map(folder))) for (const m of await modelsIn(dir)) candidateModels.add(m);
   const ticked = new Set(Array.isArray(options.styles)
     ? options.styles.filter(s => candidateModels.has(s))
-    : [...namedShapes, ...modelsWorn.keys()]);
+    : [...namedShapes, ...modelsWorn.keys(), ...picked]);
   ticked.add(baseShape);
   orderedShapes = [baseShape, ...[...ticked].filter(s => s !== baseShape).sort()];
   shapeMates = matesOf(orderedShapes);
@@ -614,10 +640,20 @@ export async function analyse(reader, openRel, options = {}) {
   // style is IronDragonHelmOpen, so Open). Otherwise the page guesses from the file names, and
   // whatever she typed wins.
   const typed = (map, key) => map && typeof map[key] === 'string' ? map[key].trim() : undefined;
+  // A word every texture of the set starts with names the set, not a colour: ThoriumBlue.png,
+  // ThoriumGreen.png and ThoriumRed.png are the colours Blue, Green and Red.
+  const words = sheet => stem(sheet).split(/[\s_]+|(?<=[a-z0-9])(?=[A-Z])/).filter(Boolean);
+  const firsts = new Set(orderedSheets.map(s => (words(s)[0] || '').toLowerCase()));
+  const shared = orderedSheets.length > 1 && firsts.size === 1 && orderedSheets.every(s => words(s).length > 1) ? [...firsts][0] : null;
+  const guessColour = sheet => {
+    const w = words(sheet);
+    if (shared && w[0].toLowerCase() === shared) return sheetColour(w.slice(1).join('_'));
+    return sheetColour(sheet);
+  };
   set.colourNames = {};
   for (const sheet of orderedSheets) {
     const mine = typed(options.colourNames, sheet);
-    set.colourNames[sheet] = mine !== undefined ? mine || null : sheetColour(sheet) === null ? null : '_' + sheetColour(sheet);
+    set.colourNames[sheet] = mine !== undefined ? mine || null : guessColour(sheet) === null ? null : '_' + guessColour(sheet);
   }
   set.endings = {};
   for (const shape of orderedShapes) {
@@ -671,6 +707,10 @@ export async function analyse(reader, openRel, options = {}) {
     cell.unnamed = cell.id === null;
     cell.clash = cell.missing && cell.id && index.has(cell.id) ? index.get(cell.id) : null;
   }
+  // Two colours named alike by what she typed would write one file twice: neither is made.
+  const named = new Map();
+  for (const cell of cells.values()) if (cell.id) named.set(cell.id, (named.get(cell.id) || 0) + 1);
+  for (const cell of cells.values()) if (cell.missing && !cell.clash && named.get(cell.id) > 1) cell.clash = 'Another color of this set gets the same name.';
 
   // A light per colour: the one its versions already use, otherwise the default's.
   const lights = {};
@@ -1005,7 +1045,25 @@ function ColoursPage({ rel }) {
   const [styles, setStyles] = useState(null);
   const [colourNames, setColourNames] = useState({});
   const [endings, setEndings] = useState({});
-  useEffect(() => { setStyles(null); setColourNames({}); setEndings({}); }, [rel]);
+  const [picked, setPicked] = useState([]);
+  const [pickNote, setPickNote] = useState('');
+  useEffect(() => { setStyles(null); setColourNames({}); setEndings({}); setPicked([]); setPickNote(''); }, [rel]);
+  const picker = windowsPicker();
+  // Models picked in the Windows file window join the list ticked. A file outside the mod is named
+  // and left out: the game loads a model only from the mod's own folder.
+  const pickModels = async () => {
+    const root = (api.workspace.current() || {}).root;
+    const start = analysis && analysis.set ? (root + '/Common/' + folder(analysis.set.baseShape)).replace(/\//g, '\\') : undefined;
+    let files;
+    try { files = await picker('Pick the models this item comes in', start); } catch (e) { setPickNote(told('The file window could not open.')); return; }
+    const inMod = files.map(f => modelInMod(f, root)).filter(Boolean);
+    const outside = files.filter(f => !modelInMod(f, root)).map(f => f.replace(/\\/g, '/').split('/').pop());
+    setPickNote(outside.length ? outside.join(', ') + (outside.length > 1 ? ' are' : ' is') + ' not in the mod. Put the model in the mod first, then pick it there.' : '');
+    if (!inMod.length) return;
+    const ticked = analysis.set.styleChoices.filter(c => c.ticked).map(c => c.model);
+    setPicked([...new Set([...picked, ...inMod])]);
+    setStyles([...new Set([...ticked, ...inMod])]);
+  };
 
   const load = useCallback(async () => {
     setStatus('Reading the colors...');
@@ -1017,7 +1075,7 @@ function ColoursPage({ rel }) {
       return;
     }
     try {
-      const result = await analyse(hyCreatorReader(api), rel, { sheetFolder, styles, colourNames, endings });
+      const result = await analyse(hyCreatorReader(api), rel, { sheetFolder, styles, colourNames, endings, pickedModels: picked });
       setAnalysis(result);
       setChoice(result.error ? null : defaultChoice(result));
       setStatus(result.error || '');
@@ -1026,7 +1084,7 @@ function ColoursPage({ rel }) {
       setStatus(told('The colors could not be read.'));
       setDetail(String(e && e.message || e));
     }
-  }, [rel, sheetFolder, styles, colourNames, endings]);
+  }, [rel, sheetFolder, styles, colourNames, endings, picked]);
   useEffect(() => { load(); }, [load]);
 
   if (!analysis || analysis.error || !choice) {
@@ -1161,33 +1219,39 @@ function ColoursPage({ rel }) {
       })) : null,
 
     h('div', { style: cardStyle() },
-      h('div', { style: { fontWeight: 600, color: LOOK.strong, marginBottom: 4 } }, 'Styles. Tick every model this item comes in.'),
+      h('div', { style: { display: 'flex', alignItems: 'center', gap: 8, marginBottom: 4 } },
+        h('div', { style: { flex: 1, fontWeight: 600, color: LOOK.strong } }, 'Styles. Tick every model this item comes in.'),
+        picker ? h('button', { className: 'btn slim', onClick: pickModels, disabled: busy }, 'Pick models...') : null),
       h('div', { style: { display: 'flex', flexWrap: 'wrap', gap: '4px 14px' } }, set.styleChoices.map(c => h('label', {
         key: c.model, title: c.model, style: { cursor: c.base ? 'default' : 'pointer', whiteSpace: 'nowrap' } },
         h('input', { type: 'checkbox', checked: c.ticked, disabled: c.base || busy, style: { marginRight: 5, verticalAlign: 'middle' },
           onChange: () => setStyles(set.styleChoices.filter(o => o.model === c.model ? !o.ticked : o.ticked).map(o => o.model)) }),
         stem(c.model),
         c.base ? h('span', { style: tagStyle(LOOK.accent, { marginLeft: 5 }) }, 'base') : null,
-        c.worn ? h('span', { style: { color: LOOK.dim, fontSize: 12, marginLeft: 5 } }, plural(c.worn, 'color', 'colors')) : null)))),
+        c.worn ? h('span', { style: { color: LOOK.dim, fontSize: 12, marginLeft: 5 } }, plural(c.worn, 'color', 'colors')) : null))),
+      pickNote ? h('div', { style: { color: LOOK.warn, fontSize: 12, marginTop: 6 } }, pickNote) : null),
+
+    h('div', { style: cardStyle() },
+      h('div', { style: { fontWeight: 600, color: LOOK.strong, marginBottom: 2 } }, 'Names. Each new item takes the base name, a color and a style.'),
+      h('div', { style: { color: LOOK.dim, fontSize: 12, marginBottom: 6 } }, 'Change a name and press Enter. The table below shows every name before you press the button.'),
+      h('div', { style: { display: 'flex', flexWrap: 'wrap', gap: 24 } },
+        [['Colors', set.sheets.filter(s => s !== set.defaultSheet), s => set.colourNames[s] || '', (s, v) => setColourNames({ ...colourNames, [s]: v })],
+         ['Styles', set.shapes.filter(s => s !== set.baseShape), s => set.endings[s] || '', (s, v) => setEndings({ ...endings, [s]: v })]]
+          .filter(([, list]) => list.length).map(([title, list, valueOf, save]) => h('div', { key: title },
+            h('div', { style: { color: LOOK.dim, fontSize: 12, fontWeight: 600, marginBottom: 3 } }, title),
+            h('table', null, h('tbody', null, list.map(file => h('tr', { key: file },
+              h('td', { style: { paddingRight: 8, whiteSpace: 'nowrap' } }, stem(file)),
+              h('td', null, h('input', {
+                key: file + '|' + valueOf(file), className: 'tree-search', style: { width: 140, padding: '2px 8px', fontSize: 12 }, defaultValue: valueOf(file),
+                onBlur: e => { if (e.target.value !== valueOf(file)) save(file, e.target.value); },
+                onKeyDown: e => { if (e.key === 'Enter') e.target.blur(); },
+              })))))))))),
 
     h('div', { style: cardStyle({ padding: 0, overflow: 'auto' }) },
       h('table', { style: { borderCollapse: 'collapse', width: '100%' } },
-        h('thead', null, h('tr', null, th('Texture'), th('Light'), set.shapes.map(shape => h('th', { key: shape, style: { textAlign: 'left', padding: '6px 8px', color: LOOK.dim, fontWeight: 600, fontSize: 12, verticalAlign: 'top' } },
-          stem(shape),
-          shape === set.baseShape ? null : h('div', null, h('input', {
-            key: shape + '|' + set.endings[shape], className: 'tree-search', style: { width: 110, padding: '2px 8px', fontSize: 12, marginTop: 3 }, defaultValue: set.endings[shape],
-            title: 'The end of the name of every new item in this style.',
-            onBlur: e => { if (e.target.value !== set.endings[shape]) setEndings({ ...endings, [shape]: e.target.value }); },
-            onKeyDown: e => { if (e.key === 'Enter') e.target.blur(); },
-          })))))),
+        h('thead', null, h('tr', null, th('Texture'), th('Light'), set.shapes.map(shape => th(stem(shape))))),
         h('tbody', null, set.sheets.map((sheet, i) => h('tr', { key: sheet, style: { borderTop: '1px solid ' + LOOK.border, background: i % 2 ? tint(LOOK.strong, 3) : 'transparent' } },
-          h('td', { style: { padding: '6px 8px', whiteSpace: 'nowrap', color: LOOK.strong, verticalAlign: 'top' } }, stem(sheet),
-            sheet === set.defaultSheet ? null : h('div', null, h('input', {
-              key: sheet + '|' + set.colourNames[sheet], className: 'tree-search', style: { width: 110, padding: '2px 8px', fontSize: 12, marginTop: 3 }, defaultValue: set.colourNames[sheet] || '',
-              placeholder: 'color name', title: 'The part of the name of every new item in this color.',
-              onBlur: e => { if (e.target.value !== (set.colourNames[sheet] || '')) setColourNames({ ...colourNames, [sheet]: e.target.value }); },
-              onKeyDown: e => { if (e.key === 'Enter') e.target.blur(); },
-            }))),
+          h('td', { style: { padding: '6px 8px', whiteSpace: 'nowrap', color: LOOK.strong, verticalAlign: 'top' } }, stem(sheet)),
           h('td', { style: { padding: '5px 8px', verticalAlign: 'top' } }, h('input', {
             className: 'tree-search', style: { width: 96, padding: '2px 8px', fontSize: 12 }, value: (lightOf(sheet) && lightOf(sheet).Color) || '', placeholder: 'as base',
             title: 'The color of the light this color gives off, such as #300. Empty: the same light as the base.', onChange: e => setLight(sheet, e.target.value),

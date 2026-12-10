@@ -12,6 +12,7 @@ SCOPES = ('Item/Items', 'Item/Block/Blocks', 'Models')
 BIG = 4 * 1024 * 1024
 TOKEN = re.compile('[^\\"\'\\r\\n\\t:,\\[\\]{}()<>=|*?]*?\\.(?:png|blockymodel)\\b', re.I)
 BINARY = ('.png', '.jpg', '.jpeg', '.ogg', '.wav', '.bson', '.lpf', '.zip', '.jar', '.class', '.ttf', '.otf', '.webm')
+DECLARATION = 'texture-pairs.json'
 
 def norm(path):
     return path.replace('\\', '/').lower()
@@ -69,6 +70,17 @@ class Pack:
                 continue
             self.ids[scope_of(rel[7:]), os.path.basename(rel)[:-5]] = rel
         self._vdocs = {}
+        self.sets = []
+        self.declaration_errors = []
+        if DECLARATION in self.text_files:
+            try:
+                declared = json.loads(self.read_text(DECLARATION))
+                for s in declared['sets']:
+                    self.sets.append({'source': s.get('source'), 'models': sorted({norm(m) for m in s['models']}), 'pictures': sorted({norm(p) for p in s['pictures']})})
+            except (ValueError, KeyError, TypeError) as e:
+                self.declaration_errors.append(f'{DECLARATION} cannot be read: {e}')
+        self.pinned_models = {m for s in self.sets for m in s['models']}
+        self.pinned_pictures = {p for s in self.sets for p in s['pictures']}
 
     def read_text(self, rel):
         if rel in self.overrides:
@@ -174,9 +186,15 @@ class Pack:
                     for place in (mplace, tp):
                         if place and place[0][0] == 'pack':
                             explained.add((place[0][1], tuple(place[1])))
+        for s in self.sets:
+            for m in s['models']:
+                for p in s['pictures']:
+                    pairs[m, p].append({'file': DECLARATION, 'declared': True})
         mentions = collections.defaultdict(lambda: collections.Counter())
         exact = collections.defaultdict(lambda: collections.Counter())
         for rel in self.text_files:
+            if rel == DECLARATION:
+                continue
             try:
                 low = self.read_text(rel).lower()
             except (UnicodeDecodeError, OSError):
@@ -188,6 +206,11 @@ class Pack:
                     mentions[s.replace('\\', '/')][rel] += 1
         for rel, ptr in explained:
             exact[norm(self.node(('pack', rel), ptr))][rel] += 1
+        for s in self.sets:
+            if s['source']:
+                for path in s['models'] + s['pictures']:
+                    if mentions[path].get(s['source']):
+                        exact[path][s['source']] = mentions[path][s['source']]
         return (pairs, mentions, exact, undrawn)
 
     def components(self):
@@ -200,8 +223,11 @@ class Pack:
                 parent[x] = parent[parent[x]]
                 x = parent[x]
             return x
+
+        def picture_node(m, p):
+            return ('pp', p) if m in self.pinned_models else ('p', p)
         for m, p in pairs:
-            parent[find(('m', m))] = find(('p', p))
+            parent[find(('m', m))] = find(picture_node(m, p))
         groups = collections.defaultdict(lambda: {'models': set(), 'pictures': set(), 'pairs': []})
         for (m, p), where in pairs.items():
             g = groups[find(('m', m))]
@@ -209,8 +235,20 @@ class Pack:
             g['pictures'].add(p)
             g['pairs'].append((m, p))
         out = []
+        incomplete = {}
+        for s in self.sets:
+            if s['source']:
+                members = set(s['models']) | set(s['pictures'])
+                missing = sorted((path for path, by in mentions.items() if by.get(s['source']) and path not in members and (path in self.common)))
+                for m in s['models']:
+                    incomplete.setdefault(m, []).extend((f"{s['source']} names {path}, which {DECLARATION} leaves out of its set" for path in missing[:3]))
         for g in groups.values():
-            reasons = []
+            reasons = list(self.declaration_errors)
+            pinned = bool(g['models'] & self.pinned_models)
+            for m in sorted(g['models']):
+                for why in incomplete.get(m, []):
+                    if why not in reasons:
+                        reasons.append(why)
             members = [('model', m) for m in sorted(g['models'])] + [('picture', p) for p in sorted(g['pictures'])]
             for kind, path in members:
                 if re.search('[\\"\'\\r\\n\\t:,\\[\\]{}()<>=|*?]', path):
@@ -224,7 +262,7 @@ class Pack:
                     reasons.append(f'{kind} {path} is named {n} more time(s) in {rel} than this reader resolved')
             real = lambda path: self.common.get(path, path)
             pics = sorted((real(p) for p in g['pictures']))
-            out.append({'models': sorted((real(m) for m in g['models'])), 'pictures': pics, 'pairs': sorted(([real(m), real(p)] for m, p in g['pairs'])), 'roots': sorted({p.split('/', 1)[0] for p in pics}), 'optimisable': not reasons, 'reasons': reasons})
+            out.append({'models': sorted((real(m) for m in g['models'])), 'pictures': pics, 'pairs': sorted(([real(m), real(p)] for m, p in g['pairs'])), 'roots': sorted({p.split('/', 1)[0] for p in pics}), 'pinned': pinned, 'pinned_pictures': [] if pinned else sorted((real(p) for p in g['pictures'] & self.pinned_pictures)), 'optimisable': not reasons, 'reasons': reasons})
         out.sort(key=lambda c: c['pictures'][0])
         return (out, undrawn)
 

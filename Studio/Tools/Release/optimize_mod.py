@@ -72,7 +72,7 @@ def run(i, comp, mode):
 rows = [None] * len(comps)
 work = []
 for i, c in enumerate(comps):
-    in_pack = [p for p in c['pictures'] if p.lower() in pack.common]
+    in_pack = [p for p in c['pictures'] if p.lower() in pack.common and p not in (c.get('pinned_pictures') or ())]
     before = sum((texels(p) for p in in_pack))
     rows[i] = dict(group=i, family=c['pictures'][0], models=len(c['models']), pictures=len(c['pictures']), pairs=len(c['pairs']), before=before, best=before, chosen='kept')
     if not c['optimisable']:
@@ -80,7 +80,14 @@ for i, c in enumerate(comps):
         rows[i]['reasons'] = c['reasons'][:6]
         continue
     json.dump({'models': c['models'], 'pictures': c['pictures'], 'pairs': c['pairs']}, open(os.path.join(OUT, f'group_{i:03d}.json'), 'w', encoding='utf-8'), indent=1)
-    work += [(i, c, 'shared'), (i, c, 'pooled')]
+    if c.get('pinned'):
+        rows[i]['pinned'] = True
+        work.append((i, c, 'shared'))
+    elif c.get('pinned_pictures'):
+        rows[i]['pinned_pictures'] = c['pinned_pictures']
+        work.append((i, c, 'pooled'))
+    else:
+        work += [(i, c, 'shared'), (i, c, 'pooled')]
 with concurrent.futures.ThreadPoolExecutor(max_workers=jobs) as ex:
     results = list(ex.map(lambda w: (w[0],) + run(*w), work))
 for i, mode, r in results:
@@ -93,6 +100,12 @@ for i, mode, r in results:
             row['best'], row['chosen'] = (r['texels_after'], mode)
     else:
         row.setdefault('refused', {})[mode] = r['refused']
+pinned_rows = [r for r in rows if r.get('pinned') and r['chosen'] == 'shared']
+for pr in pinned_rows:
+    pics = set(comps[pr['group']]['pictures'])
+    readers = [r for r in rows if not r.get('pinned') and pics & set(r.get('pinned_pictures') or ())]
+    if any((r['chosen'] != 'pooled' for r in readers)):
+        pr['chosen'], pr['best'] = ('kept: an ordinary group reading its pictures is not pooled', pr['before'])
 json.dump(rows, open(os.path.join(OUT, 'mod_report.json'), 'w', encoding='utf-8'), indent=1)
 before = sum((r['before'] for r in rows))
 best = sum((r['best'] for r in rows))

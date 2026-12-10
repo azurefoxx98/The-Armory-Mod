@@ -6,7 +6,7 @@ import copy, hashlib, json, math, os, sys
 import numpy as np
 from PIL import Image
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from faces import FACES, face_corners_on_atlas, face_dims, sample, shapes
+from faces import FACES, face_corners_on_atlas, face_dims, sample, sample_at, sample_stack, shapes
 ROOT, OUT, MODE, SPEC = (sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4])
 BORDER = 1 if '--border' in sys.argv[5:] else 0
 spec = json.load(open(SPEC, encoding='utf-8'))
@@ -123,6 +123,18 @@ pair_set = set(pairs)
 if any((m not in models or p not in pics for m, p in pairs)):
     sys.exit("STOP: a pair names a model or picture outside the spec's lists")
 dressed = {m: [p for p in spec['pictures'] if (m, p) in pair_set] for m in spec['models']}
+_stacks = {}
+
+def read_faces(prels, fd, fw, fh):
+    key = tuple(prels)
+    if key not in _stacks:
+        _stacks[key] = np.stack([pics[p] for p in prels]) if len({pics[p].shape for p in prels}) == 1 else None
+    stack = _stacks[key]
+    if stack is None:
+        g = {p: sample(pics[p], fd, fw, fh) for p in prels}
+        return None if any((v is None for v in g.values())) else g
+    got = sample_stack(stack, fd, fw, fh)
+    return None if got is None else {p: got[i] for i, p in enumerate(prels)}
 if MODE == 'pooled' and len({p.split('/', 1)[0] for p in spec['pictures']}) > 1:
     sys.exit(f"STOP: pooled needs one sheet per root folder, and these pictures span several ({sorted({p.split('/', 1)[0] for p in spec['pictures']})})")
 if MODE == 'shared':
@@ -141,8 +153,8 @@ for u, (mrel, prels) in enumerate(units):
         grids = {}
         for f in faces:
             ua, va, fw, fh, _ = face_dims(sh, f)
-            g = {p: sample(pics[p], layout[f], fw, fh) for p in prels}
-            if any((v is None for v in g.values())):
+            g = read_faces(prels, layout[f], fw, fh)
+            if g is None:
                 sys.exit(f'STOP: {mrel} face {f} reads off its picture; this tool leaves such models alone')
             grids[f] = (ua, va, fw, fh, g)
         if not grids:
@@ -185,7 +197,9 @@ pos = [(x + BORDER, y + BORDER) for x, y in pos]
 def bordered(g):
     return np.pad(g, ((BORDER, BORDER), (BORDER, BORDER), (0, 0)), mode='edge')
 if MODE == 'shared':
-    sheets = {p: np.zeros((H, W, 4), np.uint8) for p in pics}
+    all_sheets = np.zeros((len(pics), H, W, 4), np.uint8)
+    sheet_index = {p: i for i, p in enumerate(pics)}
+    sheets = {p: all_sheets[i] for p, i in sheet_index.items()}
     for (r, rp), (x, y) in zip(regions, pos):
         for vi, p in enumerate(rp):
             sheets[p][y - BORDER:y + r.shape[1] + BORDER, x - BORDER:x + r.shape[2] + BORDER] = bordered(r[vi])
@@ -193,6 +207,18 @@ else:
     atlas = np.zeros((H, W, 4), np.uint8)
     for (r, _), (x, y) in zip(regions, pos):
         atlas[y - BORDER:y + r.shape[1] + BORDER, x - BORDER:x + r.shape[2] + BORDER] = bordered(r[0])
+_sheet_rows = {}
+
+def read_sheets(prels, fd, fw, fh):
+    at = sample_at(fd, fw, fh, H, W)
+    if at is None:
+        return None
+    if MODE != 'shared':
+        return atlas[at[0], at[1]][None]
+    key = tuple(prels)
+    if key not in _sheet_rows:
+        _sheet_rows[key] = np.array([sheet_index[p] for p in prels])[:, None, None]
+    return all_sheets[_sheet_rows[key], at[0][None], at[1][None]]
 for (u, sh, f, nfw, nfh, g, ng), ri in zip(records, region_of):
     prels = units[u][1]
     x, y = pos[ri]
@@ -203,13 +229,8 @@ for (u, sh, f, nfw, nfh, g, ng), ri in zip(records, region_of):
         if (w2, h2) != (regions[ri][0].shape[2], regions[ri][0].shape[1]):
             continue
         fd['offset'] = {'x': x - x0, 'y': y - y0}
-        good = True
-        for p in prels:
-            sheet = sheets[p] if MODE == 'shared' else atlas
-            got = sample(sheet, fd, nfw, nfh)
-            if got is None or not np.array_equal(got, ng[p]):
-                good = False
-                break
+        got = read_sheets(prels, fd, nfw, nfh)
+        good = got is not None and all((np.array_equal(got[i], ng[p]) for i, p in enumerate(prels)))
         if good:
             found = fd
             break
@@ -218,11 +239,11 @@ for (u, sh, f, nfw, nfh, g, ng), ri in zip(records, region_of):
     sh['textureLayout'][f] = found
 checked = 0
 for u, sh, f, nfw, nfh, g, ng in records:
-    for p in units[u][1]:
-        sheet = sheets[p] if MODE == 'shared' else atlas
-        got = sample(sheet, sh['textureLayout'][f], nfw, nfh)
+    read = read_sheets(units[u][1], sh['textureLayout'][f], nfw, nfh)
+    for i, p in enumerate(units[u][1]):
+        got = read[i] if read is not None else None
         want = g[p]
-        if not np.array_equal(np.broadcast_to(got, want.shape) if got.shape != want.shape else got, want):
+        if got is None or not np.array_equal(np.broadcast_to(got, want.shape) if got.shape != want.shape else got, want):
             sys.exit(f'STOP: proof failed on {units[u][0]} {f} for {p}')
         checked += 1
 outc = os.path.join(OUT, 'Common')

@@ -79,10 +79,14 @@ public final class ArmoryMetrics {
                 version = version.trim();
             }
 
-            // The client schedules its own repeating task on the engine executor and exposes no
-            // way to cancel it. We cannot add one because the third-party file may not be modified.
-            new HStats(key, version);
-            LOGGER.atInfo().log("HStats reporting is enabled for version %s.", version);
+            // The HStats client schedules its work on HytaleServer.SCHEDULED_EXECUTOR, which game
+            // version 0.8 removed, and its licence forbids changing the file. Until its author
+            // publishes a client for 0.8, this build carries none and reports nothing. To restore
+            // it, put the new HStats file in this package and construct it here again.
+            LOGGER.atInfo().log(
+                    "HStats has no client for this game version yet, so version %s reports nothing.",
+                    version
+            );
         } catch (Throwable throwable) {
             LOGGER.atWarning().withCause(throwable).log(
                     "HStats failed to start. The Armory continues without server metrics."

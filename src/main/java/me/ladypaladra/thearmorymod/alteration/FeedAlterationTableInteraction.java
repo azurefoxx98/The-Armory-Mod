@@ -13,6 +13,7 @@ import com.hypixel.hytale.server.core.inventory.ItemStack;
 import com.hypixel.hytale.server.core.modules.interaction.interaction.CooldownHandler;
 import com.hypixel.hytale.server.core.modules.interaction.interaction.config.client.SimpleBlockInteraction;
 import com.hypixel.hytale.server.core.universe.world.World;
+import com.hypixel.hytale.server.core.universe.world.storage.ChunkGrid;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import me.ladypaladra.thearmorymod.blocks.BlockAccess;
 import org.joml.Vector3i;
@@ -44,9 +45,17 @@ public final class FeedAlterationTableInteraction extends SimpleBlockInteraction
             @Nonnull InteractionType type,
             @Nonnull InteractionContext context,
             @Nullable ItemStack itemInHand,
+            @Nonnull ChunkGrid chunkGrid,
             @Nonnull Vector3i targetBlock,
             @Nonnull CooldownHandler cooldownHandler
     ) {
+        // The table's charges are read and written through the world's own blocks, so a table on
+        // any other block grid is refused rather than fed against the wrong block.
+        if (!chunkGrid.isMainChunkGrid()) {
+            context.getState().state = InteractionState.Failed;
+            return;
+        }
+
         BlockType blockType = BlockAccess.getType(world, targetBlock.x, targetBlock.y, targetBlock.z);
 
         // Only alteration tables accept a feed. Anything else fails the interaction so
@@ -74,12 +83,14 @@ public final class FeedAlterationTableInteraction extends SimpleBlockInteraction
             @Nonnull InteractionContext context,
             @Nullable ItemStack itemInHand,
             @Nonnull World world,
+            @Nonnull ChunkGrid chunkGrid,
             @Nonnull Vector3i targetBlock
     ) {
         // Mirror ChangeBlockInteraction, which fails the client prediction when the
         // target block has no entry to act on. Failing here means the client predicts
         // no use animation when the kit is aimed at anything but an alteration table.
-        if (!isAlterationTable(BlockAccess.getType(world, targetBlock.x, targetBlock.y, targetBlock.z))) {
+        if (!chunkGrid.isMainChunkGrid()
+                || !isAlterationTable(BlockAccess.getType(world, targetBlock.x, targetBlock.y, targetBlock.z))) {
             context.getState().state = InteractionState.Failed;
         }
     }

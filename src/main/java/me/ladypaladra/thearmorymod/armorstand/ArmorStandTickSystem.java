@@ -26,7 +26,7 @@ import com.hypixel.hytale.server.core.universe.world.chunk.section.BlockSection;
 import com.hypixel.hytale.server.core.universe.world.storage.ChunkStore;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.hypixel.hytale.server.npc.NPCPlugin;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import com.hypixel.hytale.server.npc.role.RoleUtils;
 import com.hypixel.hytale.server.npc.util.InventoryHelper;
 import it.unimi.dsi.fastutil.Pair;
@@ -198,7 +198,7 @@ public class ArmorStandTickSystem extends EntityTickingSystem<ChunkStore> {
    // idle slot does not stop it, because the client picks that slot's animation from the held item.
    // So the figure plays a pose that pins every bone at rest in the server action slot, the highest
    // one. The engine also records it, so a player who walks up later is shown the same pose.
-   private static void holdStill(NPCEntity figure, Ref<EntityStore> figureRef, Store<EntityStore> entityStore) {
+   private static void holdStill(NPCComponent figure, Ref<EntityStore> figureRef, Store<EntityStore> entityStore) {
       try {
          figure.playAnimation(figureRef, AnimationSlot.ServerAction, Mannequin.HOLD_ANIMATION, true, entityStore);
       } catch (Exception e) {
@@ -289,10 +289,10 @@ public class ArmorStandTickSystem extends EntityTickingSystem<ChunkStore> {
 
          Rotation3f rotation = new Rotation3f(0.0F, facing, 0.0F);
          Store<EntityStore> entityStore = world.getEntityStore().getStore();
-         Pair<Ref<EntityStore>, NPCEntity> spawned =
+         Pair<Ref<EntityStore>, NPCComponent> spawned =
             npcPlugin.spawnEntity(entityStore, npcPlugin.getIndex(role), spawnPosition, rotation, null, Mannequin::prepareHolder, null);
          Ref<EntityStore> figureRef = spawned != null ? (Ref<EntityStore>)spawned.first() : null;
-         NPCEntity figure = figureRef != null && figureRef.isValid() ? (NPCEntity)spawned.second() : null;
+         NPCComponent figure = figureRef != null && figureRef.isValid() ? (NPCComponent)spawned.second() : null;
          if (figure != null) {
             if (!Mannequin.neutralize(figureRef, entityStore)) {
                // Whether the figure actually went away decides what this can honestly claim. Saying
@@ -301,7 +301,7 @@ public class ArmorStandTickSystem extends EntityTickingSystem<ChunkStore> {
                boolean withdrawn = true;
 
                try {
-                  figure.remove();
+                  Mannequin.remove(figureRef);
                } catch (Exception e) {
                   withdrawn = false;
                }
@@ -317,7 +317,7 @@ public class ArmorStandTickSystem extends EntityTickingSystem<ChunkStore> {
                return;
             }
 
-            boolean equipped = this.equipFromContainer(figure, container);
+            boolean equipped = this.equipFromContainer(figure, figureRef, container);
             if (!equipped) {
                boolean withdrawn = true;
 
@@ -357,8 +357,7 @@ public class ArmorStandTickSystem extends EntityTickingSystem<ChunkStore> {
       }
    }
 
-   private boolean equipFromContainer(NPCEntity figure, SimpleItemContainer container) {
-      Ref<EntityStore> figureRef = figure.getReference();
+   private boolean equipFromContainer(NPCComponent figure, Ref<EntityStore> figureRef, SimpleItemContainer container) {
       if (figureRef != null && figureRef.isValid()) {
          Store<EntityStore> entityStore = figureRef.getStore();
          if (entityStore == null) {

@@ -81,7 +81,8 @@ def make_plan(root, opt, groups_arg, vanilla):
     by_group = {r['group']: r for r in rows}
     pack = pack_inventory.Pack(root, vanilla)
     comps, _ = pack.components()
-    now = {tuple(c['pictures']): c for c in comps}
+    now = {(tuple(c['pictures']), tuple(c['models'])): c for c in comps}
+    pinned_pictures = pack.pinned_pictures
     common = lambda rel: os.path.join(root, 'Common', rel)
     files = {}
     mapping = []
@@ -95,7 +96,7 @@ def make_plan(root, opt, groups_arg, vanilla):
         spec = json.load(open(os.path.join(opt, f'group_{g:03d}.json'), encoding='utf-8'))
         out = os.path.join(opt, f'group_{g:03d}_{mode}')
         rep = json.load(open(os.path.join(out, 'report.json'), encoding='utf-8'))
-        c = now.get(tuple(spec['pictures']))
+        c = now.get((tuple(spec['pictures']), tuple(spec['models'])))
         if c is None or not c['optimisable'] or c['pairs'] != sorted(spec['pairs']) or (c['models'] != sorted(spec['models'])):
             raise Refused(f"group {g} ({spec['pictures'][0]}) is no longer the same optimisable group in the mod: optimise again")
         for rel, h in rep['inputs'].items():
@@ -103,6 +104,8 @@ def make_plan(root, opt, groups_arg, vanilla):
                 raise Refused(f'group {g}: {rel} changed since the optimisation read it: optimise again')
         new_common = os.path.join(out, 'Common')
         if mode == 'shared':
+            if c.get('pinned_pictures'):
+                raise Refused(f"group {g} shares pictures the mod's code names; only pooled may apply to it")
             for rel in spec['models'] + spec['pictures']:
                 files['Common/' + rel] = {'action': 'replaced', 'new': open(os.path.join(new_common, rel), 'rb').read()}
             mapping.append({'group': g, 'mode': mode, 'pairs': [[m, p, m, p] for m, p in spec['pairs']]})
@@ -113,7 +116,11 @@ def make_plan(root, opt, groups_arg, vanilla):
                 if norm(rel) in pack.common:
                     raise Refused(f'group {g}: {rel} already exists in the mod')
                 files['Common/' + rel] = {'action': 'added', 'new': open(os.path.join(new_common, rel), 'rb').read()}
+            if c.get('pinned'):
+                raise Refused(f"group {g} holds pairs the mod's code draws by name; pooled would rename them")
             for rel in spec['models'] + spec['pictures']:
+                if norm(rel) in pinned_pictures:
+                    continue
                 files['Common/' + rel] = {'action': 'deleted', 'new': None}
                 deleted_norm.add(norm(rel))
             mapping.append({'group': g, 'mode': mode, 'pairs': [[m, p, cp, rep['atlas']] for m, p, cp in rep['copies']]})

@@ -432,11 +432,12 @@ public final class DiceShow {
      */
     @Nonnull
     static Model retextured(@Nonnull Model m, @Nonnull String texture, @Nullable ColorLight light) {
-        return new Model(m.getModelAssetId(), m.getScale(), m.getRandomAttachmentIds(), m.getAttachments(),
-                m.getBoundingBox(), m.getModel(), texture, m.getGradientSet(), m.getGradientId(), m.getEyeHeight(),
-                m.getCrouchOffset(), m.getSittingOffset(), m.getSleepingOffset(), m.getAnimationSetMap(),
-                m.getCamera(), light, m.getParticles(), m.getTrails(), m.getPhysicsValues(),
-                m.getDetailBoxes(), m.getPhobia(), m.getPhobiaModelAssetId());
+        return new Model(m.getModelAssetId(), m.getScale(), m.getRandomAttachmentIds(),
+                m.getConditionalAttachmentIds(), m.getAttachments(), m.getBoundingBox(), m.getModel(), texture,
+                m.getGradientSet(), m.getGradientId(), m.getEyeHeight(), m.getCrouchOffset(), m.getSittingOffset(),
+                m.getSleepingOffset(), m.getAnimationSetMap(), m.getCamera(), light, m.getParticles(), m.getTrails(),
+                m.getBlockCollisionEffects(), m.getPhysicsValues(), m.getDetailBoxes(), m.getPhobia(),
+                m.getPhobiaModelAssetId());
     }
 
     /**
@@ -464,11 +465,12 @@ public final class DiceShow {
             }
             swapped[i] = particle;
         }
-        return new Model(m.getModelAssetId(), m.getScale(), m.getRandomAttachmentIds(), m.getAttachments(),
-                m.getBoundingBox(), m.getModel(), m.getTexture(), m.getGradientSet(), m.getGradientId(),
-                m.getEyeHeight(), m.getCrouchOffset(), m.getSittingOffset(), m.getSleepingOffset(),
-                m.getAnimationSetMap(), m.getCamera(), m.getLight(), swapped, m.getTrails(), m.getPhysicsValues(),
-                m.getDetailBoxes(), m.getPhobia(), m.getPhobiaModelAssetId());
+        return new Model(m.getModelAssetId(), m.getScale(), m.getRandomAttachmentIds(),
+                m.getConditionalAttachmentIds(), m.getAttachments(), m.getBoundingBox(), m.getModel(), m.getTexture(),
+                m.getGradientSet(), m.getGradientId(), m.getEyeHeight(), m.getCrouchOffset(), m.getSittingOffset(),
+                m.getSleepingOffset(), m.getAnimationSetMap(), m.getCamera(), m.getLight(), swapped, m.getTrails(),
+                m.getBlockCollisionEffects(), m.getPhysicsValues(), m.getDetailBoxes(), m.getPhobia(),
+                m.getPhobiaModelAssetId());
     }
 
     private static final String TRAIL = "Armory_Dice_Trail_";

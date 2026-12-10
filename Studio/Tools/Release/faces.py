@@ -58,17 +58,24 @@ def layout_faces(sh):
     layout = sh.get('textureLayout') or {}
     return [f for f in layout if (f in FACES if sh['type'] == 'box' else f == 'front')]
 
-def sample(img, fd, fw, fh):
+def sample_at(fd, fw, fh, H, W):
     corners, _ = face_corners_on_atlas(fd, fw, fh)
     c00, c10, c01 = (corners[0], corners[1], corners[2])
-    H, W = img.shape[:2]
     jj, ii = np.meshgrid(np.arange(fh), np.arange(fw), indexing='ij')
     px = c00[0] + (ii + 0.5) / fw * (c10[0] - c00[0]) + (jj + 0.5) / fh * (c01[0] - c00[0])
     py = c00[1] + (ii + 0.5) / fw * (c10[1] - c00[1]) + (jj + 0.5) / fh * (c01[1] - c00[1])
     x, y = (np.floor(px).astype(int), np.floor(py).astype(int))
     if x.min() < 0 or y.min() < 0 or x.max() >= W or (y.max() >= H):
         return None
-    return img[y, x]
+    return (y, x)
+
+def sample(img, fd, fw, fh):
+    at = sample_at(fd, fw, fh, img.shape[0], img.shape[1])
+    return None if at is None else img[at[0], at[1]]
+
+def sample_stack(stack, fd, fw, fh):
+    at = sample_at(fd, fw, fh, stack.shape[1], stack.shape[2])
+    return None if at is None else stack[:, at[0], at[1]]
 
 def world_size(sh):
     size = (sh.get('settings') or {}).get('size') or {}

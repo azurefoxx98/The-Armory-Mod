@@ -6,8 +6,9 @@ import json, os, shutil, subprocess, sys, tempfile, time, zipfile
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import copy
+import pack_inventory
 import texopt_stamp
-STAMP_KEYS = ('applied_groups', 'pairs_proved', 'faces_identical', 'texels_before', 'texels_after', 'share', 'defects')
+STAMP_KEYS = ('applied_groups', 'pairs_proved', 'faces_identical', 'texels_before', 'texels_after', 'share', 'defects', 'declared_pairs_proved')
 args = sys.argv[1:]
 
 def copy_without_stamp(src, dst):
@@ -29,7 +30,7 @@ def take(flag, default=None):
 cache, vanilla, keep = (take('--cache'), take('--vanilla'), take('--keep'))
 flags = [a for a in args if a.startswith('--')]
 args = [a for a in args if not a.startswith('--')]
-border, strict = ('--border' in flags, '--strict' in flags)
+border, strict, prove_only = ('--border' in flags, '--strict' in flags, '--prove-only' in flags)
 if len(args) != 2:
     print(__doc__)
     print('EXIT=2')
@@ -51,17 +52,72 @@ def fail():
     print('EXIT=2')
     sys.exit(2)
 
+def read_entries(z):
+    return [n for n in z.namelist() if not n.endswith('/') and (not n.endswith('.class')) and (not n.startswith('META-INF/')) and (n != texopt_stamp.NAME)]
+
 def art_key():
     import hashlib
     h = hashlib.sha256()
     with zipfile.ZipFile(IN) as z:
-        for n in sorted((n for n in z.namelist() if n.startswith(('Common/', 'Server/')) and (not n.endswith('/')))):
+        for n in sorted(read_entries(z)):
             h.update(n.encode() + hashlib.sha256(z.read(n)).digest())
     for f in sorted(os.listdir(HERE)):
         if f.endswith('.py'):
             h.update(f.encode() + hashlib.sha256(open(os.path.join(HERE, f), 'rb').read()).digest())
     h.update(f'{border}|{vanilla}'.encode())
     return h.hexdigest()
+
+def prove_declared():
+    import numpy as np
+    from io import BytesIO
+    from PIL import Image
+    from faces import compare_pair
+    with zipfile.ZipFile(IN) as zi, zipfile.ZipFile(OUT) as zo:
+        if pack_inventory.DECLARATION not in zi.namelist():
+            return 0
+        sets = json.loads(zi.read(pack_inventory.DECLARATION).decode('utf-8-sig'))['sets']
+        names = {z: {n.lower(): n for n in z.namelist()} for z in (zi, zo)}
+        loaded = {}
+
+        def load(z, rel):
+            key = (id(z), rel.lower())
+            if key not in loaded:
+                n = names[z].get(('common/' + rel).lower())
+                if n is None:
+                    loaded[key] = None
+                elif rel.lower().endswith('.png'):
+                    loaded[key] = np.asarray(Image.open(BytesIO(z.read(n))).convert('RGBA'))
+                else:
+                    loaded[key] = json.loads(z.read(n).decode('utf-8-sig'))
+            return loaded[key]
+        problems, pairs = ([], 0)
+        for s in sets:
+            for m in s['models']:
+                for p in s['pictures']:
+                    pairs += 1
+                    before = (load(zi, m), load(zi, p))
+                    after = (load(zo, m), load(zo, p))
+                    if before[0] is None or before[1] is None:
+                        problems.append(f'{m} on {p}: the input jar lacks one of them (the declaration is wrong)')
+                    elif after[0] is None or after[1] is None:
+                        problems.append(f'{m} on {p}: the release jar lacks one of them')
+                    else:
+                        _, why = compare_pair(before[0], before[1], after[0], after[1])
+                        if why:
+                            problems.append(f'{m} on {p}: {why}')
+        if problems:
+            print(f'the pairs the code draws by name are broken in the release jar ({len(problems)} of {pairs}): ' + json.dumps(problems[:5]))
+            zo.close()
+            if not prove_only:
+                os.remove(OUT)
+            fail()
+        return pairs
+if prove_only:
+    if not keep:
+        shutil.rmtree(work, ignore_errors=True)
+    print(json.dumps({'declared_pairs_proved': prove_declared()}))
+    print('EXIT=0')
+    sys.exit(0)
 if cache:
     stored = os.path.join(os.path.abspath(cache), 'jar-' + art_key())
     if os.path.isfile(os.path.join(stored, 'summary.json')):
@@ -71,6 +127,7 @@ if cache:
             os.replace(OUT + '.tmp', OUT)
         else:
             copy_without_stamp(IN, OUT)
+        summary['declared_pairs_proved'] = prove_declared()
         stamp(summary)
         summary.update({'jar_bytes_before': os.path.getsize(IN), 'jar_bytes_after': os.path.getsize(OUT), 'art_unchanged_reused': True, 'seconds': round(time.time() - started, 1)})
         print(json.dumps(summary))
@@ -85,8 +142,7 @@ try:
     if os.path.exists(pack):
         shutil.rmtree(pack)
     with zipfile.ZipFile(IN) as z:
-        assets = [n for n in z.namelist() if n.startswith(('Common/', 'Server/')) and (not n.endswith('/'))]
-        for n in assets + [n for n in ('manifest.json',) if n in z.namelist()]:
+        for n in read_entries(z):
             z.extract(n, pack)
     opt = os.path.join(work, 'opt')
     if os.path.exists(opt):
@@ -113,6 +169,7 @@ try:
         os.replace(OUT + '.tmp', OUT)
         summary = {'applied_groups': len(chosen), 'pairs_proved': proof['pairs'], 'faces_identical': proof['faces_identical']}
     summary.update({'texels_before': before, 'texels_after': best, 'share': round(best / max(before, 1), 4), 'jar_bytes_before': os.path.getsize(IN), 'jar_bytes_after': os.path.getsize(OUT), 'groups_from_cache': sum((1 for r in rows if r.get('cached'))), 'defects': [f'{fam}: {why}' for fam, why in defects], 'seconds': round(time.time() - started, 1)})
+    summary['declared_pairs_proved'] = prove_declared()
     stamp(summary)
     summary['jar_bytes_after'] = os.path.getsize(OUT)
     if cache:

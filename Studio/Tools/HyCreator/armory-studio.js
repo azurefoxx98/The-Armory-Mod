@@ -266,12 +266,25 @@ export function makeReader(io) {
 // ---- the analysis -------------------------------------------------------------------------------
 
 // Two ways the mod spells a version's id. A: Atlantean_Chest_Red_Alt. B: Atlantean_Chest_Alt_Red.
+// The colour part and the style part are the set's own: what the page guessed, or what she typed.
 function idFor(set, sheet, shape, order) {
   if (sheet === set.defaultSheet && shape === set.baseShape) return set.defaultId;
-  if (sheet !== set.defaultSheet && sheetColour(sheet) === null) return null;
-  const colour = sheet === set.defaultSheet ? '' : '_' + sheetColour(sheet);
-  const suffix = shape === set.baseShape ? '' : stem(shape).slice(stem(set.baseShape).length);
-  return set.base + (order === 'A' ? colour + suffix : suffix + colour);
+  const colour = sheet === set.defaultSheet ? '' : set.colourNames[sheet];
+  if (colour === null || colour === undefined || (colour === '' && sheet !== set.defaultSheet)) return null;
+  const ending = shape === set.baseShape ? '' : set.endings[shape] || '';
+  return set.base + (order === 'A' ? colour + ending : ending + colour);
+}
+
+// The page's first guess at what a style adds to an id, before she changes it. A model named for
+// the base model and more keeps the rest of its name (Chest_Alt beside Chest is _Alt), and any
+// other model keeps what is left past the start it shares with the base model (HelmOpen beside
+// Helm is Open), or its whole name when nothing is left (Helm beside Helm_Headress).
+function guessEnding(baseShape, shape) {
+  const b = stem(baseShape), s = stem(shape);
+  if (s.startsWith(b + '_')) return s.slice(b.length);
+  let i = 0;
+  while (i < b.length && i < s.length && b[i].toLowerCase() === s[i].toLowerCase()) i++;
+  return s.slice(i).replace(/^[\s_]+/, '') || s;
 }
 
 function isVersion(own) {
@@ -427,10 +440,14 @@ export async function analyse(reader, openRel, options = {}) {
   const inside = dir => path => folder(path) === dir;
   const modelsIn = async dir => (await reader.list('../Common/' + dir, ['blockymodel'])).map(common).filter(inside(dir));
   const picturesIn = async dir => (await reader.list('../Common/' + dir, ['png'])).map(common).filter(inside(dir));
-  const shapes = (await modelsIn(modelFolder)).filter(path => stem(path) === stem(baseShape) || stem(path).startsWith(stem(baseShape) + '_'));
-  const orderedShapes = [baseShape, ...shapes.filter(s => s !== baseShape).sort()];
+  // Only a model named for the base model and more is taken for a style before the family is known:
+  // the family is read from the pieces wearing these.
+  const folderModels = await modelsIn(modelFolder);
+  const namedShapes = folderModels.filter(path => stem(path) === stem(baseShape) || stem(path).startsWith(stem(baseShape) + '_'));
+  let orderedShapes = [baseShape, ...namedShapes.filter(s => s !== baseShape).sort()];
   const consumes = m => alterationInput(m.own && m.own.Recipe);
-  const shapeMates = [...pool.entries()].filter(([id, d]) => id !== defaultId && d.eff && orderedShapes.includes(d.eff.Model)).map(([id, d]) => ({ id, ...d }));
+  const matesOf = shapes => [...pool.entries()].filter(([id, d]) => id !== defaultId && d.eff && shapes.includes(d.eff.Model)).map(([id, d]) => ({ id, ...d }));
+  let shapeMates = matesOf(orderedShapes);
 
   // The piece family: one of the default's own families, the one colour versions are made from,
   // and among equals the most specific. A default with no family takes it from the pieces wearing
@@ -461,6 +478,27 @@ export async function analyse(reader, openRel, options = {}) {
   }
   const familyIsNew = !pieceFamily;
   const family = pieceFamily || 'Resource_' + (defaultId.endsWith('_Default') ? defaultId.slice(0, -8) : defaultId);
+
+  // The styles she can choose from: every model beside the base model, and every model a colour of
+  // this set already wears wherever it sits (the Skull masks keep each style in a folder of its
+  // own). The names of Lady's models say nothing reliable about which go together (HelmOpen,
+  // ChestAlt, helmet_open, Skull_Bun), so the page ticks only what it knows: the base model, the
+  // models named for it, and the models a colour of the set already wears. She ticks the rest.
+  const modelsWorn = new Map();
+  for (const [id, d] of pool) {
+    if (id === defaultId || !d.eff || typeof d.eff.Model !== 'string' || !isVersion(d.own)) continue;
+    if (consumes(d) === family || families(d.eff).includes(family)) modelsWorn.set(d.eff.Model, (modelsWorn.get(d.eff.Model) || 0) + 1);
+  }
+  const candidateModels = new Set([baseShape, ...folderModels, ...modelsWorn.keys()]);
+  for (const dir of new Set([...modelsWorn.keys()].map(folder))) for (const m of await modelsIn(dir)) candidateModels.add(m);
+  const ticked = new Set(Array.isArray(options.styles)
+    ? options.styles.filter(s => candidateModels.has(s))
+    : [...namedShapes, ...modelsWorn.keys()]);
+  ticked.add(baseShape);
+  orderedShapes = [baseShape, ...[...ticked].filter(s => s !== baseShape).sort()];
+  shapeMates = matesOf(orderedShapes);
+  const styleChoices = [...candidateModels].sort((a, b) => (a === baseShape ? -1 : b === baseShape ? 1 : stem(a).localeCompare(stem(b))))
+    .map(model => ({ model, ticked: ticked.has(model), base: model === baseShape, worn: modelsWorn.get(model) || 0 }));
 
 
   // The colour sheets: the pictures beside the model in the mod, the folders the family's pieces
@@ -568,7 +606,26 @@ export async function analyse(reader, openRel, options = {}) {
     defaultCategories: def.eff.Categories || null,
     patch: gameDefault ? (await reader.patchOf(def.rel)) || { rel: def.rel.replace(/\.json$/, '.patch'), doc: null } : null,
     familyFileMissing: !familyFiles.has(family),
+    styleChoices,
   };
+
+  // What each colour and each style adds to a new version's id. A colour version of the base
+  // texture on a style shows what the set already calls that style (the Iron Dragon helm's open
+  // style is IronDragonHelmOpen, so Open). Otherwise the page guesses from the file names, and
+  // whatever she typed wins.
+  const typed = (map, key) => map && typeof map[key] === 'string' ? map[key].trim() : undefined;
+  set.colourNames = {};
+  for (const sheet of orderedSheets) {
+    const mine = typed(options.colourNames, sheet);
+    set.colourNames[sheet] = mine !== undefined ? mine || null : sheetColour(sheet) === null ? null : '_' + sheetColour(sheet);
+  }
+  set.endings = {};
+  for (const shape of orderedShapes) {
+    if (shape === baseShape) continue;
+    const mine = typed(options.endings, shape);
+    const known = members.find(m => m.eff.Model === shape && m.eff.Texture === defaultSheet && m.id.startsWith(base) && m.id.length > base.length);
+    set.endings[shape] = mine !== undefined ? mine : known ? known.id.slice(base.length) : guessEnding(baseShape, shape);
+  }
 
   // How this set spells its ids, read from the versions it already has.
   let a = 0, b = 0;
@@ -944,6 +1001,11 @@ function ColoursPage({ rel }) {
   const [report, setReport] = useState(null);
   const [sheetFolder, setSheetFolder] = useState('');
   const [typedFolder, setTypedFolder] = useState('');
+  // Her choices: the styles she ticked (null keeps the page's own ticks), and the names she typed.
+  const [styles, setStyles] = useState(null);
+  const [colourNames, setColourNames] = useState({});
+  const [endings, setEndings] = useState({});
+  useEffect(() => { setStyles(null); setColourNames({}); setEndings({}); }, [rel]);
 
   const load = useCallback(async () => {
     setStatus('Reading the colors...');
@@ -955,7 +1017,7 @@ function ColoursPage({ rel }) {
       return;
     }
     try {
-      const result = await analyse(hyCreatorReader(api), rel, { sheetFolder });
+      const result = await analyse(hyCreatorReader(api), rel, { sheetFolder, styles, colourNames, endings });
       setAnalysis(result);
       setChoice(result.error ? null : defaultChoice(result));
       setStatus(result.error || '');
@@ -964,7 +1026,7 @@ function ColoursPage({ rel }) {
       setStatus(told('The colors could not be read.'));
       setDetail(String(e && e.message || e));
     }
-  }, [rel, sheetFolder]);
+  }, [rel, sheetFolder, styles, colourNames, endings]);
   useEffect(() => { load(); }, [load]);
 
   if (!analysis || analysis.error || !choice) {
@@ -1042,7 +1104,7 @@ function ColoursPage({ rel }) {
   const cellView = cell => {
     if (!cell) return null;
     if (cell.missing) {
-      if (cell.unnamed) return h('span', { style: tagStyle(LOOK.dim) }, 'missing: rename this texture to its color to make it');
+      if (cell.unnamed) return h('span', { style: tagStyle(LOOK.dim) }, 'missing. Type a color name beside this texture to make it');
       if (cell.clash) return h('span', { title: cell.clash, style: tagStyle(LOOK.danger) }, 'missing, but the name ' + cell.id + ' is taken');
       const on = choice.make.has(cell.id);
       return h('label', { style: { cursor: 'pointer' } },
@@ -1098,11 +1160,34 @@ function ColoursPage({ rel }) {
           h('span', { style: { color: LOOK.dim, fontSize: 12 } }, ' (' + names(g.items) + ')'));
       })) : null,
 
+    h('div', { style: cardStyle() },
+      h('div', { style: { fontWeight: 600, color: LOOK.strong, marginBottom: 4 } }, 'Styles. Tick every model this item comes in.'),
+      h('div', { style: { display: 'flex', flexWrap: 'wrap', gap: '4px 14px' } }, set.styleChoices.map(c => h('label', {
+        key: c.model, title: c.model, style: { cursor: c.base ? 'default' : 'pointer', whiteSpace: 'nowrap' } },
+        h('input', { type: 'checkbox', checked: c.ticked, disabled: c.base || busy, style: { marginRight: 5, verticalAlign: 'middle' },
+          onChange: () => setStyles(set.styleChoices.filter(o => o.model === c.model ? !o.ticked : o.ticked).map(o => o.model)) }),
+        stem(c.model),
+        c.base ? h('span', { style: tagStyle(LOOK.accent, { marginLeft: 5 }) }, 'base') : null,
+        c.worn ? h('span', { style: { color: LOOK.dim, fontSize: 12, marginLeft: 5 } }, plural(c.worn, 'color', 'colors')) : null)))),
+
     h('div', { style: cardStyle({ padding: 0, overflow: 'auto' }) },
       h('table', { style: { borderCollapse: 'collapse', width: '100%' } },
-        h('thead', null, h('tr', null, th('Texture'), th('Light'), set.shapes.map(shape => th(stem(shape))))),
+        h('thead', null, h('tr', null, th('Texture'), th('Light'), set.shapes.map(shape => h('th', { key: shape, style: { textAlign: 'left', padding: '6px 8px', color: LOOK.dim, fontWeight: 600, fontSize: 12, verticalAlign: 'top' } },
+          stem(shape),
+          shape === set.baseShape ? null : h('div', null, h('input', {
+            key: shape + '|' + set.endings[shape], className: 'tree-search', style: { width: 110, padding: '2px 8px', fontSize: 12, marginTop: 3 }, defaultValue: set.endings[shape],
+            title: 'The end of the name of every new item in this style.',
+            onBlur: e => { if (e.target.value !== set.endings[shape]) setEndings({ ...endings, [shape]: e.target.value }); },
+            onKeyDown: e => { if (e.key === 'Enter') e.target.blur(); },
+          })))))),
         h('tbody', null, set.sheets.map((sheet, i) => h('tr', { key: sheet, style: { borderTop: '1px solid ' + LOOK.border, background: i % 2 ? tint(LOOK.strong, 3) : 'transparent' } },
-          h('td', { style: { padding: '6px 8px', whiteSpace: 'nowrap', color: LOOK.strong, verticalAlign: 'top' } }, stem(sheet)),
+          h('td', { style: { padding: '6px 8px', whiteSpace: 'nowrap', color: LOOK.strong, verticalAlign: 'top' } }, stem(sheet),
+            sheet === set.defaultSheet ? null : h('div', null, h('input', {
+              key: sheet + '|' + set.colourNames[sheet], className: 'tree-search', style: { width: 110, padding: '2px 8px', fontSize: 12, marginTop: 3 }, defaultValue: set.colourNames[sheet] || '',
+              placeholder: 'color name', title: 'The part of the name of every new item in this color.',
+              onBlur: e => { if (e.target.value !== (set.colourNames[sheet] || '')) setColourNames({ ...colourNames, [sheet]: e.target.value }); },
+              onKeyDown: e => { if (e.key === 'Enter') e.target.blur(); },
+            }))),
           h('td', { style: { padding: '5px 8px', verticalAlign: 'top' } }, h('input', {
             className: 'tree-search', style: { width: 96, padding: '2px 8px', fontSize: 12 }, value: (lightOf(sheet) && lightOf(sheet).Color) || '', placeholder: 'as base',
             title: 'The color of the light this color gives off, such as #300. Empty: the same light as the base.', onChange: e => setLight(sheet, e.target.value),

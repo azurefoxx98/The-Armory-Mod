@@ -1,0 +1,67 @@
+{
+  "TranslationProperties": {
+    "Name": "server.items.German_Hands.name"
+  },
+  "Quality": "Epic",
+  "ItemLevel": 20,
+  "PlayerAnimationsId": "Block",
+  "ItemSoundSetId": "ISS_Armor_Heavy",
+  "Categories": [ "Items.Armors", "ArmoryCategory.ArmoryArmors" ],
+  "Icon": "Icons/ItemsGenerated/German_Hands_Rose.png",
+  "IconProperties": {
+    "Scale": 0.63,
+    "Translation": [ 0, -3 ],
+    "Rotation": [ 22.5, 45, 22.5 ]
+  },
+  "Model": "Items/Armors/German/Arms.blockymodel",
+  "Texture": "Items/Armors/German/RoseV2.png",
+  "Interactions": {
+    "Primary": {
+      "Interactions": [
+        {
+          "Type": "EquipItem"
+        }
+      ]
+    },
+    "Secondary": {
+      "Interactions": [
+        {
+          "Type": "EquipItem"
+        }
+      ]
+    }
+  },
+  "Armor": {
+    "ArmorSlot": "Hands",
+    "BaseDamageResistance": 0,
+    "DamageResistance": {
+      "Physical": [
+        {
+          "Amount": 0.03,
+          "CalculationType": "Percent"
+        }
+      ],
+      "Projectile": [
+        {
+          "Amount": 0.06,
+          "CalculationType": "Percent"
+        }
+      ]
+    },
+    "StatModifiers": {
+      "Health": [
+        {
+          "Amount": 17,
+          "CalculationType": "Additive"
+        }
+      ]
+    }
+  },
+  "MaxDurability": 100,
+  "DurabilityLossOnHit": 0.5,
+  "Tags": {
+    "Type": [ "Armor" ],
+    "Family": [ "Iron" ]
+  },
+  "SubCategory": "German Rose Armor"
+}

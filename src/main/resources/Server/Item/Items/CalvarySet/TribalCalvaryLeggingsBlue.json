@@ -1,0 +1,107 @@
+{
+  "TranslationProperties": {
+    "Name": "server.items.CavalierLeggings.name",
+    "Description": "server.items.CavalierSet.description"
+  },
+  "Quality": "Epic",
+  "ItemLevel": 20,
+  "PlayerAnimationsId": "Block",
+  "ItemSoundSetId": "ISS_Armor_Heavy",
+  "Categories": [
+    "ArmoryCategory.ArmoryArmors",
+    "Items.Armors"
+  ],
+  "Icon": "Icons/ItemsGenerated/TribalCalvaryLeggingsBlue.png",
+  "Model": "Items/Armors/HorseKnight/Leggings.blockymodel",
+  "Texture": "Items/Armors/HorseKnight/Painted/PaintedBlue.png",
+  "Interactions": {
+    "Primary": {
+      "Interactions": [
+        {
+          "Type": "EquipItem"
+        }
+      ]
+    },
+    "Secondary": {
+      "Interactions": [
+        {
+          "Type": "EquipItem"
+        }
+      ]
+    }
+  },
+  "Armor": {
+    "ArmorSlot": "Legs",
+    "BaseDamageResistance": 3,
+    "CosmeticsToHide": [
+      "Pants",
+      "Shoes",
+      "Overpants"
+    ],
+    "DamageResistance": {
+      "Physical": [
+        {
+          "Amount": 0.07,
+          "CalculationType": "Percent"
+        }
+      ],
+      "Projectile": [
+        {
+          "Amount": 0.07,
+          "CalculationType": "Percent"
+        }
+      ]
+    },
+    "StatModifiers": {
+      "Health": [
+        {
+          "Amount": 13,
+          "CalculationType": "Additive"
+        }
+      ],
+      "Move_Speed": [
+        {
+          "CalculationType": "Multiplicative",
+          "Amount": 0.05
+        }
+      ]
+    },
+    "Regenerating": {
+      "SignatureEnergy": [
+        {
+          "Interval": 1,
+          "Amount": 0.005,
+          "RegenType": "Percentage"
+        }
+      ]
+    }
+  },
+  "MaxDurability": 100,
+  "DurabilityLossOnHit": 0.5,
+  "Tags": {
+    "Type": [
+      "Armor"
+    ],
+    "Family": [
+      "Iron"
+    ]
+  },
+  "IconProperties": {
+    "Scale": 0.4,
+    "Rotation": [
+      22.5,
+      45,
+      22.5
+    ],
+    "Translation": [
+      0,
+      -25.8
+    ]
+  },
+  "SubCategory": "Calvary Tribal Set",
+  "ResourceTypes": [
+    {
+      "Id": "Resource_Tribal_Calvary_Boots"
+    }
+  ]
+}

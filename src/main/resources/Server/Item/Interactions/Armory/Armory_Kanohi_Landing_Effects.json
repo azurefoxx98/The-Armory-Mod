@@ -1,0 +1,19 @@
+{
+  "Type": "Simple",
+  "RunTime": 0.2,
+  "Effects": {
+    "LocalSoundEventId": "SFX_Armory_Praetorian_Landing",
+    "CameraEffect": "Mace_Explode",
+    "Particles": [
+      {
+        "SystemId": "Praetorian_Ground_Slam",
+        "TargetEntityPart": "Entity",
+        "TargetNodeName": "Hip",
+        "PositionOffset": {
+          "Y": 0.1
+        },
+        "Color": "#ae00ff"
+      }
+    ]
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "TranslationProperties": {
+    "Name": "server.items.German_Chestplate.name"
+  },
+  "Quality": "Epic",
+  "ItemLevel": 20,
+  "PlayerAnimationsId": "Block",
+  "ItemSoundSetId": "ISS_Armor_Heavy",
+  "Categories": [ "Items.Armors", "ArmoryCategory.ArmoryArmors" ],
+  "Icon": "Icons/ItemsGenerated/German_Chest_Rose.png",
+  "IconProperties": {
+    "Rotation": [ 22.5, 45, 22.5 ],
+    "Scale": 0.45,
+    "Translation": [ 0, -13.2 ]
+  },
+  "Model": "Items/Armors/German/Chest.blockymodel",
+  "Texture": "Items/Armors/German/RoseV2.png",
+  "Interactions": {
+    "Primary": {
+      "Interactions": [
+        {
+          "Type": "EquipItem"
+        }
+      ]
+    },
+    "Secondary": {
+      "Interactions": [
+        {
+          "Type": "EquipItem"
+        }
+      ]
+    }
+  },
+  "Armor": {
+    "ArmorSlot": "Chest",
+    "BaseDamageResistance": 0,
+    "CosmeticsToHide": [ "Overtop", "Cape" ],
+    "DamageResistance": {
+      "Physical": [
+        {
+          "Amount": 0.07,
+          "CalculationType": "Percent"
+        }
+      ],
+      "Projectile": [
+        {
+          "Amount": 0.13,
+          "CalculationType": "Percent"
+        }
+      ]
+    },
+    "StatModifiers": {
+      "Health": [
+        {
+          "Amount": 27,
+          "CalculationType": "Additive"
+        }
+      ]
+    }
+  },
+  "MaxDurability": 100,
+  "DurabilityLossOnHit": 0.5,
+  "Tags": {
+    "Type": [ "Armor" ],
+    "Family": [ "Iron" ]
+  },
+  "SubCategory": "German Rose Armor"
+}

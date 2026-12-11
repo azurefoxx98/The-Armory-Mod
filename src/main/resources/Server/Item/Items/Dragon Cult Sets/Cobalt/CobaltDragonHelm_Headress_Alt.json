@@ -1,0 +1,85 @@
+{
+  "Parent": "CobaltDragonHelm",
+  "Quality": "Rare",
+  "Icon": "Icons/ItemsGenerated/CobaltDragonHelm_Headress_Alt.png",
+  "Model": "Items/Armors/DragonKnight/Helm_Headress_Alt.blockymodel",
+  "Recipe": {
+    "Input": [
+      {
+        "Quantity": 1,
+        "ResourceTypeId": "CobaltDragonHead"
+      }
+    ],
+    "BenchRequirement": [
+      {
+        "Id": "ArmoryAlteration",
+        "Type": "StructuralCrafting",
+        "Categories": [
+          "ArmoryAlteration"
+        ]
+      }
+    ],
+    "KnowledgeRequired": false,
+    "TimeSeconds": 0
+  },
+  "Armor": {
+    "ArmorSlot": "Head",
+    "BaseDamageResistance": 3,
+    "DamageResistance": {
+      "Physical": [
+        {
+          "Amount": 0.13,
+          "CalculationType": "Percent"
+        }
+      ],
+      "Projectile": [
+        {
+          "Amount": 0.13,
+          "CalculationType": "Percent"
+        }
+      ],
+      "Ice": [
+        {
+          "CalculationType": "Percent",
+          "Amount": 0.05
+        }
+      ],
+      "Poison": [
+        {
+          "CalculationType": "Percent",
+          "Amount": 0.06
+        }
+      ]
+    },
+    "StatModifiers": {
+      "Health": [
+        {
+          "Amount": 25,
+          "CalculationType": "Additive"
+        }
+      ]
+    },
+    "DamageClassEnhancement": {
+      "Light": [
+        {
+          "CalculationType": "Multiplicative",
+          "Amount": 0.1
+        }
+      ],
+      "Signature": [
+        {
+          "Amount": 0.06,
+          "CalculationType": "Multiplicative"
+        }
+      ]
+    },
+    "CosmeticsToHide": [
+      "HeadAccessory"
+    ]
+  },
+  "IconProperties": {
+    "Scale": 0.3,
+    "Translation": [ 9, -30 ],
+    "Rotation": [ 22.5, 45, 22.5 ]
+  }
+}

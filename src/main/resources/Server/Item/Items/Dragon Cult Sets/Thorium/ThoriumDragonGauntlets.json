@@ -1,0 +1,112 @@
+{
+  "TranslationProperties": {
+    "Name": "server.items.ThoriumDragonGauntlets.name",
+    "Description": "server.items.AntiqueDragonArmor.description"
+  },
+  "Parent": "Armor_Iron_Head",
+  "Quality": "Uncommon",
+  "ItemLevel": 5,
+  "Icon": "Icons/ItemsGenerated/ThoriumDragonGauntlets.png",
+  "IconProperties": {
+    "Scale": 0.4,
+    "Translation": [
+      0,
+      -2
+    ],
+    "Rotation": [
+      22.5,
+      45,
+      22.5
+    ]
+  },
+  "Model": "Items/Armors/DragonKnight/Arms.blockymodel",
+  "Texture": "Items/Armors/DragonKnight/Thorium/ThoriumBlue.png",
+  "Recipe": {
+    "Input": [
+      {
+        "ResourceTypeId": "IronDragonGauntlets",
+        "Quantity": 1
+      },
+      {
+        "ItemId": "Ingredient_Bar_Thorium",
+        "Quantity": 30
+      },
+      {
+        "ItemId": "Ingredient_Life_Essence",
+        "Quantity": 60
+      }
+    ],
+    "BenchRequirement": [
+      {
+        "Id": "Armor_Bench",
+        "Type": "Crafting",
+        "Categories": [
+          "Armor_Hands"
+        ],
+        "RequiredTierLevel": 1
+      }
+    ],
+    "KnowledgeRequired": false,
+    "TimeSeconds": 3,
+    "RequiredMemoriesLevel": 1
+  },
+  "Armor": {
+    "ArmorSlot": "Hands",
+    "BaseDamageResistance": 0,
+    "DamageResistance": {
+      "Physical": [
+        {
+          "Amount": 0.09,
+          "CalculationType": "Percent"
+        }
+      ],
+      "Projectile": [
+        {
+          "Amount": 0.15,
+          "CalculationType": "Percent"
+        }
+      ],
+      "Poison": [
+        {
+          "CalculationType": "Percent",
+          "Amount": 0.06
+        }
+      ]
+    },
+    "StatModifiers": {
+      "Health": [
+        {
+          "Amount": 22,
+          "CalculationType": "Additive"
+        }
+      ]
+    },
+    "DamageClassEnhancement": {
+      "Light": [
+        {
+          "CalculationType": "Multiplicative",
+          "Amount": 0.08
+        }
+      ]
+    },
+    "CosmeticsToHide": [
+      "Gloves"
+    ]
+  },
+  "MaxDurability": 120,
+  "Tags": {
+    "Type": [
+      "Armor"
+    ]
+  },
+  "ResourceTypes": [
+    {
+      "Id": "Resource_ThoriumDragonGauntlets"
+    }
+  ],
+  "Categories": [
+    "ArmoryCategory.ArmoryArmors",
+"Items.Armors"
+  ],
+  "SubCategory": "Thorium Dragon Set"
+}

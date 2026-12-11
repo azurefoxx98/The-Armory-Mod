@@ -1075,10 +1075,22 @@ def run_all() -> dict:
 
 
 def write_json(path: str, value: dict) -> None:
-    temp = path + ".tmp"
+    """Writes the file whole or not at all, even when two runs of these checks write it at the same moment.
+
+    Two commits a few seconds apart start two runs, and both make the same cache file. Each run writes its own
+    temporary file, so neither writes into the other's. Windows refuses to replace a file another process has open,
+    and the other run reads this one right after writing it, so the replace waits a moment and tries again.
+    """
+    temp = f"{path}.{os.getpid()}.tmp"
     with open(temp, "w", encoding="utf-8", newline="\n") as fh:
         json.dump(value, fh, indent=1, ensure_ascii=False)
         fh.write("\n")
+    for _ in range(40):
+        try:
+            os.replace(temp, path)
+            return
+        except PermissionError:
+            time.sleep(0.25)
     os.replace(temp, path)
 
 

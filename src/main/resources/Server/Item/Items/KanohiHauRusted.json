@@ -31,5 +31,28 @@
   },
   "SubCategory": "Kanohi",
   "Categories": [ "ArmoryCategory.ArmoryArmors", "Items.Armors" ],
-  "PlayerAnimationsId": "Block"
+  "PlayerAnimationsId": "Block",
+  "Recipe": {
+    "Input": [
+      {
+        "ItemId": "Ingredient_Bar_Protodermis",
+        "Quantity": 3
+      }
+    ],
+    "BenchRequirement": [
+      {
+        "Type": "Crafting",
+        "Id": "Armor_Bench",
+        "RequiredTierLevel": 3,
+        "Categories": [ "Armor_Head" ]
+      }
+    ],
+    "KnowledgeRequired": true
+  },
+  "ResourceTypes": [
+    {
+      "Id": "Resource_Kanohi"
+    }
+  ],
+  "Quality": "Legendary"
 }

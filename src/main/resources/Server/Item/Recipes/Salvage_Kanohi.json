@@ -1,0 +1,29 @@
+{
+  "Input": [
+    {
+      "Quantity": 1,
+      "ResourceTypeId": "Resource_Kanohi"
+    }
+  ],
+  "PrimaryOutput": {
+    "ItemId": "Ore_Protodermis",
+    "Quantity": 1
+  },
+  "Output": [
+    {
+      "ItemId": "Ore_Protodermis",
+      "Quantity": 1
+    },
+    {
+      "ItemId": "Kanohi_Recipe_Fragment",
+      "Quantity": 1
+    }
+  ],
+  "BenchRequirement": [
+    {
+      "Type": "Processing",
+      "Id": "Salvagebench"
+    }
+  ],
+  "TimeSeconds": 4
+}

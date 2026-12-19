@@ -1,0 +1,46 @@
+{
+  "TranslationProperties": {
+    "Name": "server.items.Ingredient_Bar_Gobliniron.name",
+    "Description": "server.items.Ingredient_Bar_Gobliniron.description"
+  },
+  "Categories": [ "Items" ],
+  "Model": "Resources/Ingot/New_Ingot.blockymodel",
+  "Texture": "Resources/Ingot/GoblinIngot.png",
+  "ResourceTypes": [
+    {
+      "Id": "Metal_Bars"
+    }
+  ],
+  "PlayerAnimationsId": "Item",
+  "IconProperties": {
+    "Scale": 1,
+    "Translation": [ 0, -3 ],
+    "Rotation": [ 22.5, 45, 22.5 ]
+  },
+  "Icon": "Icons/ItemsGenerated/Ingredient_Bar_Gobliniron.png",
+  "Tags": {
+    "Type": [ "Ingredient" ]
+  },
+  "ItemEntity": {
+    "ParticleSystemId": null
+  },
+  "ItemSoundSetId": "ISS_Items_Ingots",
+  "DropOnDeath": true,
+  "Quality": "Rare",
+  "Recipe": {
+    "Input": [
+      {
+        "ItemId": "Metal_Goblin_Iron",
+        "Quantity": 1
+      }
+    ],
+    "BenchRequirement": [
+      {
+        "Type": "Processing",
+        "Id": "Furnace"
+      }
+    ],
+    "OutputQuantity": 1,
+    "TimeSeconds": 20
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "TranslationProperties": {
+    "Name": "server.items.SlumberingRubble_Recipe.name"
+  },
+  "Icon": "Icons/ItemsGenerated/Recipe_SlumberingRubble.png",
+  "Quality": "Legendary",
+  "Categories": [ "Items.Recipes" ],
+  "PlayerAnimationsId": "Item",
+  "Model": "Items/Consumables/Recipes/Recipe.blockymodel",
+  "Texture": "Items/Ingredients/Recipes/SlumberingRubbleRecipe.png",
+  "IconProperties": {
+    "Scale": 0.76,
+    "Rotation": [ 135, 135, 0 ],
+    "Translation": [ -1, 5 ]
+  },
+  "Consumable": true,
+  "Interactions": {
+    "Primary": {
+      "Interactions": [
+        {
+          "ItemId": "SlumberingRubble",
+          "Type": "LearnRecipe",
+          "Next": {
+            "Type": "ModifyInventory",
+            "AdjustHeldItemQuantity": -1
+          }
+        }
+      ]
+    },
+    "Secondary": {
+      "Interactions": [
+        {
+          "ItemId": "Recipe_SlumberingRubble",
+          "Type": "LearnRecipe",
+          "Next": {
+            "Type": "ModifyInventory",
+            "AdjustHeldItemQuantity": -1
+          }
+        }
+      ]
+    }
+  },
+  "Tags": {
+    "Type": [ "Recipe" ]
+  },
+  "MaxStack": 10
+}

@@ -22,6 +22,10 @@
       {
         "ItemId": "Ingredient_Fire_Essence",
         "Quantity": 50
+      },
+      {
+        "ItemId": "Ingredient_Bar_Rosegold",
+        "Quantity": 3
       }
     ],
     "BenchRequirement": [
@@ -192,8 +196,8 @@
   "IconProperties": {
     "Scale": 0.13,
     "Translation": [
-      -98,
-      -93
+      -66,
+      -99
     ],
     "Rotation": [
       35,
@@ -204,15 +208,17 @@
   "Particles": [
     {
       "TargetNodeName": "Node",
-      "SystemId": "Flamethrower",
+      "SystemId": "Weapon_Heat_Signature_Ready",
       "PositionOffset": {
         "X": 0,
         "Y": 0
       },
       "RotationOffset": {
-        "Pitch": 90
+        "Pitch": 0,
+        "Yaw": 0,
+        "Roll": 90
       },
-      "Scale": 0.5
+      "Scale": 4
     }
   ],
   "SoundEventId": "SFX_Wand_Fire_Shoot",
@@ -222,7 +228,6 @@
   },
   "Trails": [
     {
-      "TrailId": "Fire_Trap_Trail2",
       "TargetNodeName": "Node",
       "FixedRotation": true,
       "TargetEntityPart": "PrimaryItem"

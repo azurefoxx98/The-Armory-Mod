@@ -1,0 +1,64 @@
+{
+  "Parent": "Template_Weapon_Shield",
+  "TranslationProperties": {
+    "Name": "server.items.Weapon_Shield_Crenulated.name"
+  },
+  "Model": "Items/Weapons/CrenulatedShield/CrenulatedShield.blockymodel",
+  "Texture": "Items/Weapons/CrenulatedShield/Standard.png",
+  "Icon": "Icons/ItemsGenerated/Weapon_Crenulated_Shield.png",
+  "Quality": "Uncommon",
+  "ItemLevel": 20,
+  "InteractionVars": {
+    "Guard_Wield": {
+      "Interactions": [
+        {
+          "Parent": "Weapon_Shield_Secondary_Guard_Wield",
+          "StaminaCost": {
+            "Value": 14,
+            "CostType": "Damage"
+          }
+        }
+      ]
+    }
+  },
+  "Recipe": {
+    "TimeSeconds": 3.5,
+    "KnowledgeRequired": false,
+    "Input": [
+      {
+        "ItemId": "Ingredient_Bar_Iron",
+        "Quantity": 4
+      },
+      {
+        "ItemId": "Ingredient_Leather_Light",
+        "Quantity": 3
+      },
+      {
+        "ItemId": "Ingredient_Fabric_Scrap_Linen",
+        "Quantity": 3
+      }
+    ],
+    "BenchRequirement": [
+      {
+        "Type": "Crafting",
+        "Categories": [
+          "Weapon_Shield"
+        ],
+        "Id": "Armor_Bench"
+      }
+    ]
+  },
+  "Scale": 1.5,
+  "IconProperties": {
+    "Scale": 0.59,
+    "Translation": [ -21, -19 ],
+    "Rotation": [ 315, 270, 0 ]
+  },
+  "ResourceTypes": [
+    {
+      "Id": "Resource_Weapon_Crenulated_Shield"
+    }
+  ],
+  "Categories": [ "ArmoryCategory.ArmoryShields" ],
+  "SubCategory": "Crenulated Shield"
+}

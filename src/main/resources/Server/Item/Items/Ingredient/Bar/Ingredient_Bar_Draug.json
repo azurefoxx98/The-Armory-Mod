@@ -1,0 +1,54 @@
+{
+  "TranslationProperties": {
+    "Name": "server.items.Ingredient_Bar_Draug.name",
+    "Description": "server.items.Ingredient_Bar_Draug.description"
+  },
+  "Categories": [ "Items" ],
+  "Model": "Resources/Ingot/New_Ingot_Glow.blockymodel",
+  "Texture": "Resources/Ingot/Draug.png",
+  "ResourceTypes": [
+    {
+      "Id": "Metal_Bars"
+    }
+  ],
+  "PlayerAnimationsId": "Item",
+  "IconProperties": {
+    "Scale": 1,
+    "Translation": [ 0, -3 ],
+    "Rotation": [ 22.5, 45, 22.5 ]
+  },
+  "Icon": "Icons/ItemsGenerated/Ingredient_Bar_Draug.png",
+  "Tags": {
+    "Type": [ "Ingredient" ]
+  },
+  "ItemEntity": {
+    "ParticleSystemId": null
+  },
+  "ItemSoundSetId": "ISS_Items_Ingots",
+  "DropOnDeath": true,
+  "Quality": "Legendary",
+  "Recipe": {
+    "Input": [
+      {
+        "ItemId": "Ingredient_Bar_Gobliniron",
+        "Quantity": 1
+      },
+      {
+        "ItemId": "Alchemy_Kit",
+        "Quantity": 1
+      },
+      {
+        "ItemId": "Ingredient_Bar_Adamantite",
+        "Quantity": 1
+      }
+    ],
+    "BenchRequirement": [
+      {
+        "Type": "Crafting",
+        "Id": "Alchemybench",
+        "Categories": [ "Alchemy_Alloys" ]
+      }
+    ],
+    "KnowledgeRequired": true
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "TranslationProperties": {
+    "Name": "server.items.Kanohi_Recipe.name"
+  },
+  "Icon": "Icons/ItemsGenerated/Kanohi_Recipe_Silver.png",
+  "Quality": "Legendary",
+  "Categories": [ "Items.Recipes" ],
+  "PlayerAnimationsId": "Item",
+  "Model": "Items/Consumables/Recipes/Recipe.blockymodel",
+  "Texture": "Items/Ingredients/Recipes/SilverKanohiRecipe.png",
+  "IconProperties": {
+    "Scale": 0.76,
+    "Rotation": [ 135, 135, 0 ],
+    "Translation": [ -1, 5 ]
+  },
+  "Consumable": true,
+  "Interactions": {
+    "Primary": {
+      "Interactions": [
+        {
+          "ItemId": "KanohiHauSilver",
+          "Type": "LearnRecipe",
+          "Next": {
+            "Type": "ModifyInventory",
+            "AdjustHeldItemQuantity": -1
+          }
+        }
+      ]
+    },
+    "Secondary": {
+      "Interactions": [
+        {
+          "ItemId": "KanohiHauSilver",
+          "Type": "LearnRecipe",
+          "Next": {
+            "Type": "ModifyInventory",
+            "AdjustHeldItemQuantity": -1
+          }
+        }
+      ]
+    }
+  },
+  "Tags": {
+    "Type": [ "Recipe" ]
+  },
+  "MaxStack": 10,
+  "Recipe": {
+    "Input": [
+      {
+        "ItemId": "Kanohi_Recipe_Fragment",
+        "Quantity": 3
+      }
+    ],
+    "TimeSeconds": 3,
+    "BenchRequirement": [
+      {
+        "Type": "Crafting",
+        "Id": "Arcanebench",
+        "Categories": [ "Arcane_Misc" ],
+        "RequiredTierLevel": 1
+      }
+    ]
+  }
+}

@@ -711,17 +711,34 @@ def main(argv: list[str]) -> int:
         rel_item = os.path.relpath(item, res).replace(os.sep, "/")
         # A sound set that exists nowhere, written twice at the end, where the game reads it.
         edit(item, lambda t: t.rstrip()[:-1].rstrip() + ',\n  "ItemSoundSetId": "ISS_Ghost",\n  "ItemSoundSetId": "ISS_Ghost"\n}\n')
-        # A language file saved from an older copy: its last name is lost. The last one at most one file uses, so the
+        # A language file saved from an older copy: its last name is lost. The last one at most one file reads, so the
         # planted fault stays one fault whatever her file ends with (a description shared by 13 items once made it 13).
         lang = os.path.join(res, "Server", "Languages", "en-US", "server.lang")
         lost = None
-        users: dict[str, int] = {}
+        # An item reads the names its Parent chain writes as well as its own: the Crenulated Shield's name, written
+        # once, is read by its 25 colours, and losing it made 27 new findings. Every reader counts. Counting too
+        # many only makes the choice fall on an earlier line.
+        keys_of: dict[str, set] = {}
+        parent_of: dict[str, str] = {}
         for dirpath, _dirs, files in os.walk(os.path.join(res, "Server")):
             for f in files:
                 if f.endswith(".json"):
                     with open(os.path.join(dirpath, f), encoding="utf-8-sig", errors="replace") as fh:
-                        for key in set(re.findall(r'"server\.([^"]+)"', fh.read())):
-                            users[key] = users.get(key, 0) + 1
+                        text = fh.read()
+                    stem = os.path.splitext(f)[0]
+                    keys_of.setdefault(stem, set()).update(re.findall(r'"server\.([^"]+)"', text))
+                    parent = re.search(r'"Parent"\s*:\s*"([^"]+)"', text)
+                    if parent:
+                        parent_of[stem] = parent.group(1)
+        users: dict[str, int] = {}
+        for stem, own in keys_of.items():
+            read, seen, at = set(own), {stem}, parent_of.get(stem)
+            while at and at not in seen:
+                seen.add(at)
+                read |= keys_of.get(at, set())
+                at = parent_of.get(at)
+            for key in read:
+                users[key] = users.get(key, 0) + 1
 
         def drop_last(text: str) -> str:
             nonlocal lost

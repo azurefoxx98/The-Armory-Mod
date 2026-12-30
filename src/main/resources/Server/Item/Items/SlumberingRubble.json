@@ -92,5 +92,29 @@
       -9
     ]
   },
-  "SubCategory": "Battlegrounds"
+  "SubCategory": "Battlegrounds",
+  "Recipe": {
+    "Input": [
+      {
+        "ItemId": "Ingredient_Bar_Draug",
+        "Quantity": 10
+      },
+      {
+        "ItemId": "Alchemy_Kit",
+        "Quantity": 1
+      },
+      {
+        "ItemId": "Ingredient_Rune_Shard",
+        "Quantity": 10
+      }
+    ],
+    "BenchRequirement": [
+      {
+        "Type": "Crafting",
+        "Id": "Alchemybench",
+        "Categories": [ "Alchemy_Alloys" ]
+      }
+    ],
+    "KnowledgeRequired": true
+  }
 }

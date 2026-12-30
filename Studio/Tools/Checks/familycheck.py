@@ -61,6 +61,17 @@ def overlay(base: dict, patch: dict, where: str='item patch') -> dict:
 def _has_marker(node) -> bool:
     return isinstance(node, dict) and any((k.startswith('$') for k in node))
 
+def _same(a, b) -> bool:
+    if isinstance(a, bool) or isinstance(b, bool):
+        return type(a) is type(b) and a == b
+    if isinstance(a, dict) and isinstance(b, dict):
+        return a.keys() == b.keys() and all((_same(a[k], b[k]) for k in a))
+    if isinstance(a, list) and isinstance(b, list):
+        return len(a) == len(b) and all((_same(x, y) for x, y in zip(a, b)))
+    if isinstance(a, (dict, list)) or isinstance(b, (dict, list)):
+        return False
+    return a == b
+
 def _resolved(element, where: str):
     if _has_marker(element):
         raise ValueError(f'{where}: a $ marker inside a list element is not modelled by this check')
@@ -105,7 +116,7 @@ def _merge_object(target: dict, patch: dict, where: str) -> None:
         additions = []
         for element in value:
             candidate = _resolved(element, where)
-            if op in ('+', '-') and candidate in boundary:
+            if op in ('+', '-') and any((_same(candidate, b) for b in boundary)):
                 continue
             additions.append(candidate)
         target[plain] = current + additions if op in ('+', '++') else additions + current

@@ -200,6 +200,31 @@ def taught_items(items: dict[str, dict], resources: str) -> set[str]:
         elif isinstance(node, list):
             pending.extend(node)
     return found
+CRAFTING_ICON_ROOT = 'Icons/CraftingCategories/'
+
+def bench_icon_problems(bench_map: dict[str, list[dict]]) -> list[str]:
+    problems = []
+    for bench_id, declared in sorted(bench_map.items()):
+        for bench in declared:
+            for cat in bench.get('Categories') or []:
+                if not isinstance(cat, dict):
+                    continue
+                rows = [cat] + [c for c in cat.get('ItemCategories') or [] if isinstance(c, dict)]
+                for row in rows:
+                    icon = row.get('Icon')
+                    if isinstance(icon, str) and (not icon.startswith(CRAFTING_ICON_ROOT)):
+                        problems.append(f"item {bench['_item']}: bench {bench_id} tab {row.get('Id')} has its icon {icon} outside {CRAFTING_ICON_ROOT}, and the server refuses to start")
+    return problems
+
+def resource_type_shape_problems(items: dict[str, dict], local: set[str]) -> list[str]:
+    problems = []
+    for stem in sorted(local):
+        value = items[stem].get('ResourceTypes')
+        if value is None:
+            continue
+        if not isinstance(value, list) or not all((isinstance(r, dict) and isinstance(r.get('Id'), str) for r in value)):
+            problems.append(f'item {stem}: ResourceTypes is not a list of {{"Id": ...}}, so the game cannot read the item and drops it')
+    return problems
 
 def check(resources: str) -> tuple[list[str], list[str], dict]:
     items, local, recipes, vanilla_recipes, type_files = load(resources)
@@ -209,6 +234,7 @@ def check(resources: str) -> tuple[list[str], list[str], dict]:
     members = resource_members(items)
     bench_map = benches(items)
     armor_of = resolve_armors(items)
+    load_failures = bench_icon_problems(bench_map) + resource_type_shape_problems(items, local)
 
     def slot(item_id: str):
         try:
@@ -223,7 +249,7 @@ def check(resources: str) -> tuple[list[str], list[str], dict]:
         for p in problems + notes:
             kind = rule_kind(p)
             vanilla_counts[kind] = vanilla_counts.get(kind, 0) + 1
-    failures, all_notes, accepted_live = ([], [], set())
+    failures, all_notes, accepted_live = (list(load_failures), [], set())
     for label, recipe, out in recipes:
         problems = []
         inputs = recipe.get('Input') or []

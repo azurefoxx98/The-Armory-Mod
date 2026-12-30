@@ -4,40 +4,15 @@
 
 from __future__ import annotations
 import argparse
-import copy
 import json
 import os
 from pathlib import PurePosixPath
 import sys
 import zipfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from familycheck import ASSETS, MODRES, read_json, resolve_armors
+from familycheck import ASSETS, MODRES, overlay, read_json, resolve_armors
 BUILTIN_BENCHES = {'Fieldcraft'}
 ACCEPTED = {'item Weapon_Dualswords_Iron': "Developer quality test item since 1.15.0, borrowing the iron sword's name and model. Its recipe names no bench, so nobody can craft it, which is right for a test item."}
-OPERATORS = ('++', '--', '+', '-', '?', '~')
-
-def split_operator(key: str) -> tuple[str, str]:
-    for op in OPERATORS:
-        if key.endswith(op) and len(key) > len(op):
-            return (key[:-len(op)], op)
-    return (key, '')
-
-def overlay(base: dict, patch: dict, where: str) -> dict:
-    result = copy.deepcopy(base)
-    for key, value in patch.items():
-        plain, op = split_operator(key)
-        if op == '':
-            result[plain] = copy.deepcopy(value)
-        elif op == '?':
-            result.setdefault(plain, copy.deepcopy(value))
-        elif op in ('+', '++', '-', '--'):
-            current = result.get(plain) or []
-            if not isinstance(current, list) or not isinstance(value, list):
-                raise ValueError(f'{where}: operator {op} on a non-list field {plain}')
-            result[plain] = current + value if op in ('+', '++') else value + current
-        else:
-            raise ValueError(f'{where}: operator {op} on {plain} is not modelled by this check')
-    return result
 
 def walk(root: str, suffix: str):
     for dirpath, _dirs, files in os.walk(root):
@@ -205,14 +180,61 @@ def route_problems(row: dict, bench_map: dict[str, list[dict]]) -> tuple[list[st
             problems.append(f'no block grants the augment tag {tag}')
     return (problems, notes)
 AUGMENTS: set[str] = set()
+INTERACTION_DIRS = ('Server/Item/Interactions/', 'Server/Item/RootInteractions/')
+
+def taught_items(items: dict[str, dict], resources: str) -> set[str]:
+    pending: list = list(items.values())
+    with zipfile.ZipFile(ASSETS) as archive:
+        for name in archive.namelist():
+            if name.endswith('.json') and name.startswith(INTERACTION_DIRS):
+                pending.append(json.loads(archive.read(name).decode('utf-8-sig')))
+    for sub in INTERACTION_DIRS:
+        pending += [read_json(p) for p in walk(os.path.join(resources, *sub.strip('/').split('/')), '.json')]
+    found: set[str] = set()
+    while pending:
+        node = pending.pop()
+        if isinstance(node, dict):
+            if node.get('Type') == 'LearnRecipe' and isinstance(node.get('ItemId'), str):
+                found.add(node['ItemId'])
+            pending.extend(node.values())
+        elif isinstance(node, list):
+            pending.extend(node)
+    return found
+CRAFTING_ICON_ROOT = 'Icons/CraftingCategories/'
+
+def bench_icon_problems(bench_map: dict[str, list[dict]]) -> list[str]:
+    problems = []
+    for bench_id, declared in sorted(bench_map.items()):
+        for bench in declared:
+            for cat in bench.get('Categories') or []:
+                if not isinstance(cat, dict):
+                    continue
+                rows = [cat] + [c for c in cat.get('ItemCategories') or [] if isinstance(c, dict)]
+                for row in rows:
+                    icon = row.get('Icon')
+                    if isinstance(icon, str) and (not icon.startswith(CRAFTING_ICON_ROOT)):
+                        problems.append(f"item {bench['_item']}: bench {bench_id} tab {row.get('Id')} has its icon {icon} outside {CRAFTING_ICON_ROOT}, and the server refuses to start")
+    return problems
+
+def resource_type_shape_problems(items: dict[str, dict], local: set[str]) -> list[str]:
+    problems = []
+    for stem in sorted(local):
+        value = items[stem].get('ResourceTypes')
+        if value is None:
+            continue
+        if not isinstance(value, list) or not all((isinstance(r, dict) and isinstance(r.get('Id'), str) for r in value)):
+            problems.append(f'item {stem}: ResourceTypes is not a list of {{"Id": ...}}, so the game cannot read the item and drops it')
+    return problems
 
 def check(resources: str) -> tuple[list[str], list[str], dict]:
     items, local, recipes, vanilla_recipes, type_files = load(resources)
     AUGMENTS.clear()
     AUGMENTS.update(granted_augments(items))
+    taught = taught_items(items, resources)
     members = resource_members(items)
     bench_map = benches(items)
     armor_of = resolve_armors(items)
+    load_failures = bench_icon_problems(bench_map) + resource_type_shape_problems(items, local)
 
     def slot(item_id: str):
         try:
@@ -221,12 +243,13 @@ def check(resources: str) -> tuple[list[str], list[str], dict]:
             return None
         return armor.get('ArmorSlot') if isinstance(armor, dict) else None
     vanilla_counts: dict[str, int] = {}
-    for _label, recipe, _out in vanilla_recipes:
+    for _label, recipe, out in vanilla_recipes:
         problems, notes = bench_problems(recipe, bench_map)
+        problems += knowledge_problems(recipe, out, taught)
         for p in problems + notes:
             kind = rule_kind(p)
             vanilla_counts[kind] = vanilla_counts.get(kind, 0) + 1
-    failures, all_notes, accepted_live = ([], [], set())
+    failures, all_notes, accepted_live = (list(load_failures), [], set())
     for label, recipe, out in recipes:
         problems = []
         inputs = recipe.get('Input') or []
@@ -253,6 +276,7 @@ def check(resources: str) -> tuple[list[str], list[str], dict]:
         for row in outs:
             if isinstance(row, dict) and 'ItemId' in row and (row['ItemId'] not in items):
                 problems.append(f"output item {row['ItemId']} does not exist")
+        problems += knowledge_problems(recipe, out, taught)
         bench_fail, bench_notes = bench_problems(recipe, bench_map)
         all_notes += [f'{label}: {n}' for n in bench_notes]
         if problems + bench_fail:
@@ -266,8 +290,13 @@ def check(resources: str) -> tuple[list[str], list[str], dict]:
     stats = {'items': len(items), 'mod_items': len(local), 'recipes': len(recipes), 'vanilla_recipes': len(vanilla_recipes), 'families': len(members), 'benches': len(bench_map)}
     return (failures, all_notes, vanilla_counts, stats)
 
+def knowledge_problems(recipe: dict, out, taught: set[str]) -> list[str]:
+    if recipe.get('KnowledgeRequired') is True and out and (out not in taught):
+        return [f'it must be learned and nothing teaches it: no LearnRecipe action names {out}']
+    return []
+
 def rule_kind(message: str) -> str:
-    for marker, kind in (('declared by no item', 'missing bench'), ('bench, the recipe asks', 'bench type'), ('declares no category', 'category (note)'), ('tier(s)', 'tier'), ('exactly one input', 'structural inputs'), ('augment tag', 'augment')):
+    for marker, kind in (('declared by no item', 'missing bench'), ('bench, the recipe asks', 'bench type'), ('declares no category', 'category (note)'), ('tier(s)', 'tier'), ('exactly one input', 'structural inputs'), ('augment tag', 'augment'), ('must be learned', 'untaught')):
         if marker in message:
             return kind
     return 'other'

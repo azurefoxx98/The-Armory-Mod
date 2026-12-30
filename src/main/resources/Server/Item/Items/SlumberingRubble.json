@@ -65,11 +65,30 @@
     "ParticleColor": "#75755b",
     "BlockSoundSetId": "Stone"
   },
-  "ResourceTypes": [
-    {
-      "Id": "Rubble"
-    }
-  ],
+  "ResourceTypes": {
+    "Input": [
+      {
+        "ItemId": "Ingredient_Bar_Cobalt",
+        "Quantity": 1
+      },
+      {
+        "ItemId": "Alchemy_Kit",
+        "Quantity": 1
+      },
+      {
+        "ItemId": "Rock_Crystal_Void_Medium",
+        "Quantity": 1
+      }
+    ],
+    "BenchRequirement": [
+      {
+        "Type": "Crafting",
+        "Id": "Alchemybench",
+        "Categories": [ "Alchemy_Alloys" ]
+      }
+    ],
+    "KnowledgeRequired": true
+  },
   "PlayerAnimationsId": "Item",
   "Tags": {
     "Type": [
@@ -92,5 +111,29 @@
       -9
     ]
   },
-  "SubCategory": "Battlegrounds"
+  "SubCategory": "Battlegrounds",
+  "Recipe": {
+    "Input": [
+      {
+        "ItemId": "Ingredient_Bar_Draug",
+        "Quantity": 10
+      },
+      {
+        "ItemId": "Alchemy_Kit",
+        "Quantity": 1
+      },
+      {
+        "ItemId": "Ingredient_Rune_Shard",
+        "Quantity": 10
+      }
+    ],
+    "BenchRequirement": [
+      {
+        "Type": "Crafting",
+        "Id": "Alchemybench",
+        "Categories": [ "Alchemy_Alloys" ]
+      }
+    ],
+    "KnowledgeRequired": true
+  }
 }

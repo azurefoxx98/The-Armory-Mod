@@ -1,0 +1,54 @@
+{
+  "TranslationProperties": {
+    "Name": "server.items.Ingredient_Bar_Rosegold.name",
+    "Description": "server.items.Ingredient_Bar_Rosegold.description"
+  },
+  "Categories": [ "Items" ],
+  "Model": "Resources/Ingot/New_Ingot.blockymodel",
+  "Texture": "Resources/Ingot/RoseGold.png",
+  "ResourceTypes": [
+    {
+      "Id": "Metal_Bars"
+    }
+  ],
+  "PlayerAnimationsId": "Item",
+  "IconProperties": {
+    "Scale": 1,
+    "Translation": [ 0, -3 ],
+    "Rotation": [ 22.5, 45, 22.5 ]
+  },
+  "Icon": "Icons/ItemsGenerated/Ingredient_Bar_Rosegold.png",
+  "Tags": {
+    "Type": [ "Ingredient" ]
+  },
+  "ItemEntity": {
+    "ParticleSystemId": null
+  },
+  "ItemSoundSetId": "ISS_Items_Ingots",
+  "DropOnDeath": true,
+  "Quality": "Rare",
+  "Recipe": {
+    "Input": [
+      {
+        "ItemId": "Ingredient_Bar_Copper",
+        "Quantity": 1
+      },
+      {
+        "ItemId": "Alchemy_Kit",
+        "Quantity": 1
+      },
+      {
+        "ItemId": "Ingredient_Bar_Gold",
+        "Quantity": 1
+      }
+    ],
+    "BenchRequirement": [
+      {
+        "Type": "Crafting",
+        "Id": "Alchemybench",
+        "Categories": [ "Alchemy_Alloys" ]
+      }
+    ],
+    "KnowledgeRequired": true
+  }
+}

@@ -44,19 +44,82 @@ def shipped_items() -> dict[str, dict]:
                 raise ValueError(f'duplicate vanilla item id {item_id}')
             items[item_id] = document
     return items
+OPERATORS = ('++', '--', '+', '-', '?', '~', '#')
+PHASE = {'': 0, '?': 0, '+': 100, '++': 100, '-': 100, '--': 100}
 
-def overlay(base: dict, patch: dict) -> dict:
+def split_operator(key: str) -> tuple[str, str]:
+    for op in OPERATORS:
+        if key.endswith(op) and len(key) > len(op):
+            return (key[:-len(op)], op)
+    return (key, '')
+
+def overlay(base: dict, patch: dict, where: str='item patch') -> dict:
     result = copy.deepcopy(base)
-    for key, value in patch.items():
-        if key.endswith('+'):
-            plain = key[:-1]
-            current = result.get(plain, [])
-            if not isinstance(current, list) or not isinstance(value, list):
-                raise ValueError(f'cannot append non-list patch field {key}')
-            result[plain] = copy.deepcopy(current) + copy.deepcopy(value)
-        else:
-            result[key] = copy.deepcopy(value)
+    _merge_object(result, patch, where)
     return result
+
+def _has_marker(node) -> bool:
+    return isinstance(node, dict) and any((k.startswith('$') for k in node))
+
+def _same(a, b) -> bool:
+    if isinstance(a, bool) or isinstance(b, bool):
+        return type(a) is type(b) and a == b
+    if isinstance(a, dict) and isinstance(b, dict):
+        return a.keys() == b.keys() and all((_same(a[k], b[k]) for k in a))
+    if isinstance(a, list) and isinstance(b, list):
+        return len(a) == len(b) and all((_same(x, y) for x, y in zip(a, b)))
+    if isinstance(a, (dict, list)) or isinstance(b, (dict, list)):
+        return False
+    return a == b
+
+def _resolved(element, where: str):
+    if _has_marker(element):
+        raise ValueError(f'{where}: a $ marker inside a list element is not modelled by this check')
+    if isinstance(element, dict):
+        out: dict = {}
+        _merge_object(out, element, where)
+        return out
+    return copy.deepcopy(element)
+
+def _merge_object(target: dict, patch: dict, where: str) -> None:
+    entries = []
+    for key, value in patch.items():
+        if key.startswith('$'):
+            raise ValueError(f'{where}: marker {key} is not modelled by this check')
+        plain, op = split_operator(key)
+        if op not in PHASE:
+            raise ValueError(f'{where}: operator {op} on {plain} is not modelled by this check')
+        entries.append((PHASE[op], plain, op, value))
+    entries.sort(key=lambda e: e[0])
+    for _phase, plain, op, value in entries:
+        if op == '?' and (plain in target or value is None):
+            continue
+        if op in ('', '?'):
+            if value is None:
+                target.pop(plain, None)
+            elif isinstance(value, dict):
+                if _has_marker(value):
+                    raise ValueError(f'{where}: a $ marker under {plain} is not modelled by this check')
+                if not isinstance(target.get(plain), dict):
+                    target[plain] = {}
+                _merge_object(target[plain], value, where)
+            elif isinstance(value, list):
+                target[plain] = [_resolved(e, where) for e in value]
+            else:
+                target[plain] = copy.deepcopy(value)
+            continue
+        current = target.get(plain)
+        current = current if isinstance(current, list) else []
+        if not isinstance(value, list):
+            raise ValueError(f'{where}: operator {op} on a non-list field {plain}')
+        boundary = list(current)
+        additions = []
+        for element in value:
+            candidate = _resolved(element, where)
+            if op in ('+', '-') and any((_same(candidate, b) for b in boundary)):
+                continue
+            additions.append(candidate)
+        target[plain] = current + additions if op in ('+', '++') else additions + current
 
 def load_items(item_root: str) -> tuple[dict[str, dict], set[str], int]:
     effective = shipped_items()

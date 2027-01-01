@@ -143,7 +143,6 @@ GATE_STRINGS = [
     'familycheck\tFAIL: {}: {}: {}',
     'familycheck\tThe same amulet model is worn at the neck or on the head; splitting would orphan 4 items until the mod owner supplies recipes.',
     'familycheck\tThe same robe is worn hood-up as Head or hood-down as Chest; splitting would orphan 34 items until the mod owner supplies recipes.',
-    'familycheck\tcannot append non-list patch field {}',
     'familycheck\tdrop directory not found at {}',
     'familycheck\tduplicate mod item id {} in {} and {}',
     'familycheck\tduplicate vanilla item id {}',
@@ -166,6 +165,11 @@ GATE_STRINGS = [
     'familycheck\t{} distinct slots across {} reachable items',
     'familycheck\t{}: Armor is not an object',
     'familycheck\t{}: Parent is not a string',
+    'familycheck\t{}: a $ marker inside a list element is not modelled by this check',
+    'familycheck\t{}: a $ marker under {} is not modelled by this check',
+    'familycheck\t{}: marker {} is not modelled by this check',
+    'familycheck\t{}: operator {} on a non-list field {}',
+    'familycheck\t{}: operator {} on {} is not modelled by this check',
     'itemcheck\tCustomModel {} exists in neither the mod nor the game',
     'itemcheck\tCustomModelTexture {} exists in neither the mod nor the game',
     'itemcheck\tit belongs to the family {}, which has no family file',
@@ -226,7 +230,11 @@ GATE_STRINGS = [
     'recipecheck\tinput family {} holds only {} armour, the recipe makes {} armour',
     'recipecheck\tinput item {} does not exist',
     'recipecheck\tinput {} names no item, family or tag',
+    'recipecheck\tit must be learned and nothing teaches it: no LearnRecipe action names {}',
     'recipecheck\titem patch target does not exist: {}',
+    'recipecheck\titem {}: ResourceTypes is not a list of {"Id": ...}, so the game cannot read the item and drops it',
+    'recipecheck\titem {}: bench {} tab {} has its icon {} outside {}, and the server refuses to start',
+    'recipecheck\tmust be learned',
     'recipecheck\tno block grants the augment tag {}',
     'recipecheck\toutput item {} does not exist',
     'recipecheck\tpatched recipe {}',
@@ -240,8 +248,6 @@ GATE_STRINGS = [
     'recipecheck\tvanilla item {}',
     'recipecheck\tvanilla recipe {}',
     'recipecheck\t{}: ACCEPTED: {}',
-    'recipecheck\t{}: operator {} on a non-list field {}',
-    'recipecheck\t{}: operator {} on {} is not modelled by this check',
     'recipecheck\t{}: stale accepted entry, the recipe no longer fails (reason was: {})',
 ]
 
@@ -305,6 +311,10 @@ SAMPLES = [
     ("itemcheck", "Server/Item/Items/A/B.json: it names Items/X/Red.png but the file is Common/Items/X/red.png. The capitals must match, or a server stops at boot", "different capital letters"),
     ("itemcheck", "Server/Item/Items/A/B.json: it teaches different recipes on different buttons (Food_Pie_Apple, Praetorian_Helm), so a player can use it up on the wrong one", "mouse buttons teach different recipes"),
     ("itemcheck", "Server/Item/Items/A/B.json: it teaches the recipe of Ghost_Item, which is no item", "recipe of Ghost_Item"),
+    # New kinds go at the end: tests below pick samples by their place in this list.
+    ("recipecheck", "item Bench_Alchemy: bench Alchemybench tab Alchemy_Alloys has its icon Icons/ItemCategories/Alchemy.png outside Icons/CraftingCategories/, and the server refuses to start", "The Alchemy_Alloys tab of the bench Alchemybench"),
+    ("recipecheck", "item SlumberingRubble: ResourceTypes is not a list of {\"Id\": ...}, so the game cannot read the item and drops it", "Its ResourceTypes is not a list"),
+    ("recipecheck", "item Ingredient_Bar_Rosegold: it must be learned and nothing teaches it: no LearnRecipe action names Ingredient_Bar_Rosegold", "nothing teaches it"),
 ]
 
 
@@ -701,17 +711,34 @@ def main(argv: list[str]) -> int:
         rel_item = os.path.relpath(item, res).replace(os.sep, "/")
         # A sound set that exists nowhere, written twice at the end, where the game reads it.
         edit(item, lambda t: t.rstrip()[:-1].rstrip() + ',\n  "ItemSoundSetId": "ISS_Ghost",\n  "ItemSoundSetId": "ISS_Ghost"\n}\n')
-        # A language file saved from an older copy: its last name is lost. The last one at most one file uses, so the
+        # A language file saved from an older copy: its last name is lost. The last one at most one file reads, so the
         # planted fault stays one fault whatever her file ends with (a description shared by 13 items once made it 13).
         lang = os.path.join(res, "Server", "Languages", "en-US", "server.lang")
         lost = None
-        users: dict[str, int] = {}
+        # An item reads the names its Parent chain writes as well as its own: the Crenulated Shield's name, written
+        # once, is read by its 25 colours, and losing it made 27 new findings. Every reader counts. Counting too
+        # many only makes the choice fall on an earlier line.
+        keys_of: dict[str, set] = {}
+        parent_of: dict[str, str] = {}
         for dirpath, _dirs, files in os.walk(os.path.join(res, "Server")):
             for f in files:
                 if f.endswith(".json"):
                     with open(os.path.join(dirpath, f), encoding="utf-8-sig", errors="replace") as fh:
-                        for key in set(re.findall(r'"server\.([^"]+)"', fh.read())):
-                            users[key] = users.get(key, 0) + 1
+                        text = fh.read()
+                    stem = os.path.splitext(f)[0]
+                    keys_of.setdefault(stem, set()).update(re.findall(r'"server\.([^"]+)"', text))
+                    parent = re.search(r'"Parent"\s*:\s*"([^"]+)"', text)
+                    if parent:
+                        parent_of[stem] = parent.group(1)
+        users: dict[str, int] = {}
+        for stem, own in keys_of.items():
+            read, seen, at = set(own), {stem}, parent_of.get(stem)
+            while at and at not in seen:
+                seen.add(at)
+                read |= keys_of.get(at, set())
+                at = parent_of.get(at)
+            for key in read:
+                users[key] = users.get(key, 0) + 1
 
         def drop_last(text: str) -> str:
             nonlocal lost

@@ -53,7 +53,7 @@ dependencies {
     // items actually is at runtime. That version should change when we choose, not when a
     // build machine resolves a range. The dependency is shaded into this jar, so a server
     // owner installs nothing extra.
-    implementation 'com.riprod:patchly:3.6.2'
+    implementation 'com.riprod:patchly:3.7.3'
     // Pinned at 1.2.1 because the docs name unpublished 1.1.0. Version 1.2.1 moved uploads
     // onto isolated virtual threads so a slow upload cannot delay unrelated server tasks.
     implementation 'com.alechilles:alecstelemetry-runtime:1.2.1'

@@ -65,30 +65,11 @@
     "ParticleColor": "#75755b",
     "BlockSoundSetId": "Stone"
   },
-  "ResourceTypes": {
-    "Input": [
-      {
-        "ItemId": "Ingredient_Bar_Cobalt",
-        "Quantity": 1
-      },
-      {
-        "ItemId": "Alchemy_Kit",
-        "Quantity": 1
-      },
-      {
-        "ItemId": "Rock_Crystal_Void_Medium",
-        "Quantity": 1
-      }
-    ],
-    "BenchRequirement": [
-      {
-        "Type": "Crafting",
-        "Id": "Alchemybench",
-        "Categories": [ "Alchemy_Alloys" ]
-      }
-    ],
-    "KnowledgeRequired": true
-  },
+  "ResourceTypes": [
+    {
+      "Id": "Rubble"
+    }
+  ],
   "PlayerAnimationsId": "Item",
   "Tags": {
     "Type": [

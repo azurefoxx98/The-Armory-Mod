@@ -14,25 +14,6 @@
   "Icon": "Icons/ItemsGenerated/RookBootsFrosty.png",
   "Model": "Items/Armors/Knight/boots.blockymodel",
   "Texture": "Items/Armors/Knight/frosty.png",
-  "Recipe": {
-    "Input": [
-      {
-        "Quantity": 1,
-        "ResourceTypeId": "RookLegs"
-      }
-    ],
-    "BenchRequirement": [
-      {
-        "Id": "ArmoryAlteration",
-        "Type": "StructuralCrafting",
-        "Categories": [
-          "ArmoryAlteration"
-        ]
-      }
-    ],
-    "KnowledgeRequired": false,
-    "TimeSeconds": 0
-  },
   "Interactions": {
     "Primary": {
       "Interactions": [
@@ -70,6 +51,12 @@
           "Amount": 0.07,
           "CalculationType": "Percent"
         }
+      ],
+      "Ice": [
+        {
+          "CalculationType": "Percent",
+          "Amount": 0.15
+        }
       ]
     },
     "StatModifiers": {
@@ -77,6 +64,15 @@
         {
           "Amount": 13,
           "CalculationType": "Additive"
+        }
+      ]
+    },
+    "DamageEnhancement": {
+      "Ice": [
+        {
+          "Target": "Max",
+          "CalculationType": "Multiplicative",
+          "Amount": 0.05
         }
       ]
     }
@@ -103,10 +99,5 @@
       -19
     ]
   },
-  "ResourceTypes": [
-    {
-      "Id": "RookLegs"
-    }
-  ],
   "SubCategory": "Rook Set"
 }

@@ -1,0 +1,38 @@
+{
+  "Id": "Armory_Barding_Horse",
+  "$Comment": "Adds the barding slot to the horse model. Put your models and textures here. None keeps Weight 1 and every armor keeps Weight 0, so horses never spawn wearing barding.",
+  "Target": "Server/Models/Livestock/Horse.json",
+  "When": {
+    "TargetExists": true
+  },
+  "Priority": 110,
+  "Enabled": true,
+  "Operations": [
+    {
+      "Id": "add-barding-slot",
+      "Op": "Merge",
+      "Path": "",
+      "Value": {
+        "RandomAttachmentSets": {
+          "Armory_Barding": {
+            "None": {
+              "Model": "NPC/Livestock/Horse/Models/Attachments/Blanket_Horse.blockymodel",
+              "Texture": "NPC/Wildlife/Moose/Models/Empty.png",
+              "Weight": 1
+            },
+            "Iron": {
+              "Model": "NPC/Livestock/Horse/Models/Attachments/Blanket_Horse.blockymodel",
+              "Texture": "NPC/Wildlife/Moose/Models/Attachments/Blanket_Gray.png",
+              "Weight": 0
+            },
+            "Cobalt": {
+              "Model": "NPC/Livestock/Horse/Models/Attachments/Blanket_Horse.blockymodel",
+              "Texture": "NPC/Wildlife/Moose/Models/Attachments/Blanket_Blue.png",
+              "Weight": 0
+            }
+          }
+        }
+      }
+    }
+  ]
+}

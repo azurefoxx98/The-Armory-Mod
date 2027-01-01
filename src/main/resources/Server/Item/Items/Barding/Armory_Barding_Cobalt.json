@@ -1,0 +1,52 @@
+{
+  "TranslationProperties": {
+    "Name": "server.items.Armory_Barding_Cobalt.name",
+    "Description": "server.items.Armory_Barding_Cobalt.description"
+  },
+  "Categories": [
+    "Items.Armors"
+  ],
+  "Quality": "Rare",
+  "PlayerAnimationsId": "Item",
+  "UsePlayerAnimations": true,
+  "Model": "Items/AnimalHusbandry/Saddle.blockymodel",
+  "Texture": "NPC/Wildlife/Moose/Models/Attachments/Saddle_Leather.png",
+  "Scale": 0.5,
+  "Icon": "Icons/ItemsGenerated/AH_Saddle.png",
+  "IconProperties": {
+    "Scale": 0.5,
+    "Rotation": [
+      14,
+      289,
+      340
+    ],
+    "Translation": [
+      15,
+      -25
+    ]
+  },
+  "MaxStack": 1,
+  "Recipe": {
+    "Input": [
+      {
+        "ItemId": "Ingredient_Bar_Cobalt",
+        "Quantity": 16
+      },
+      {
+        "ItemId": "Ingredient_Leather_Heavy",
+        "Quantity": 6
+      }
+    ],
+    "OutputQuantity": 1,
+    "TimeSeconds": 3,
+    "BenchRequirement": [
+      {
+        "Type": "Crafting",
+        "Id": "Armor_Bench",
+        "Categories": [
+          "Armor_Chest"
+        ]
+      }
+    ]
+  }
+}

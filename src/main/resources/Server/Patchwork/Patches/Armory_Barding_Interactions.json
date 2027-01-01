@@ -1,0 +1,105 @@
+{
+  "Id": "Armory_Barding_Interactions",
+  "$Comment": "Lets the owner put barding on or swap it (hold it and press F), and take it off (crouch with an empty hand and press F). Keep both Values lists the same: ItemId=SlotValue.",
+  "Target": "Server/Tamework/Interactions/AHIntLivestock.json",
+  "When": {
+    "TargetExists": true
+  },
+  "Priority": 110,
+  "Enabled": true,
+  "Operations": [
+    {
+      "Id": "equip-barding",
+      "Op": "Insert",
+      "Path": "/Interactions",
+      "Position": "Start",
+      "Existing": {
+        "PromptHint": "server.armory.interactions.equipBarding"
+      },
+      "Value": {
+        "Type": "Custom",
+        "Requires": {
+          "All": {
+            "IsTamed": true,
+            "PlayerIsOwner": true,
+            "ItemsInHand": [
+              {
+                "Items": [
+                  "Armory_Barding_Iron",
+                  "Armory_Barding_Cobalt"
+                ],
+                "Quantity": 1
+              }
+            ],
+            "Custom": [
+              {
+                "Id": "tamework:attachment_exchange_available",
+                "Param": "Armory_Barding",
+                "Values": [
+                  "Armory_Barding_Iron=Iron",
+                  "Armory_Barding_Cobalt=Cobalt"
+                ]
+              }
+            ]
+          }
+        },
+        "Effects": {
+          "Custom": [
+            {
+              "Id": "tamework:exchange_attachment",
+              "Param": "Armory_Barding",
+              "Values": [
+                "Armory_Barding_Iron=Iron",
+                "Armory_Barding_Cobalt=Cobalt"
+              ]
+            }
+          ]
+        },
+        "PromptHint": "server.armory.interactions.equipBarding"
+      }
+    },
+    {
+      "Id": "remove-barding",
+      "Op": "Insert",
+      "Path": "/Interactions",
+      "Position": "Start",
+      "Existing": {
+        "PromptHint": "server.armory.interactions.removeBarding"
+      },
+      "Value": {
+        "Type": "Custom",
+        "Requires": {
+          "All": {
+            "IsTamed": true,
+            "PlayerIsOwner": true,
+            "PlayerHandEmpty": true,
+            "PlayerCrouching": true,
+            "Custom": [
+              {
+                "Id": "tamework:attachment_exchange_available",
+                "Param": "Armory_Barding",
+                "Values": [
+                  "Armory_Barding_Iron=Iron",
+                  "Armory_Barding_Cobalt=Cobalt"
+                ]
+              }
+            ]
+          }
+        },
+        "Effects": {
+          "Custom": [
+            {
+              "Id": "tamework:exchange_attachment",
+              "Param": "Armory_Barding",
+              "Values": [
+                "Armory_Barding_Iron=Iron",
+                "Armory_Barding_Cobalt=Cobalt"
+              ]
+            }
+          ]
+        },
+        "PromptHint": "server.armory.interactions.removeBarding"
+      }
+    }
+  ]
+}

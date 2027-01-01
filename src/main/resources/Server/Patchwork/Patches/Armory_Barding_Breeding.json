@@ -1,0 +1,18 @@
+{
+  "Id": "Armory_Barding_Breeding",
+  "$Comment": "Stops foals from inheriting a parent's barding.",
+  "Target": "Server/Tamework/Breeding/AHBreedLivestock.json",
+  "When": {
+    "TargetExists": true
+  },
+  "Priority": 110,
+  "Enabled": true,
+  "Operations": [
+    {
+      "Id": "exclude-barding",
+      "Op": "Add",
+      "Path": "/Inheritance/AttachmentInheritance/ExcludedSets/-",
+      "Value": "Armory_Barding"
+    }
+  ]
+}

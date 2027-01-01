@@ -1,0 +1,108 @@
+{
+  "TranslationProperties": {
+    "Name": "server.items.MoptopMask.name"
+  },
+  "Quality": "Uncommon",
+  "ItemLevel": 20,
+  "PlayerAnimationsId": "Block",
+  "ItemSoundSetId": "ISS_Armor_Heavy",
+  "Categories": [
+    "ArmoryCategory.ArmoryArmors",
+"Items.Armors"
+  ],
+  "Icon": "Icons/ItemsGenerated/Kweebec_Mask.png",
+  "IconProperties": {
+    "Scale": 0.4,
+    "Translation": [
+      4,
+      -11
+    ],
+    "Rotation": [
+      -6,
+      8,
+      15
+    ]
+  },
+  "Model": "Items/Armors/Kweebec/MoptopMask/Kweebec_Rootling_Hair_Moptop.blockymodel",
+  "Texture": "Items/Armors/Kweebec/MoptopMask/Kweebec_Rootling_Hair_Moptop.png",
+  "Interactions": {
+    "Primary": {
+      "Interactions": [
+        {
+          "Type": "EquipItem"
+        }
+      ]
+    },
+    "Secondary": {
+      "Interactions": [
+        {
+          "Type": "EquipItem"
+        }
+      ]
+    }
+  },
+  "Armor": {
+    "ArmorSlot": "Head",
+    "BaseDamageResistance": 0,
+    "CosmeticsToHide": [
+      "Haircut",
+      "HeadAccessory"
+    ],
+    "DamageResistance": {
+      "Physical": [
+        {
+          "Amount": 0.05,
+          "CalculationType": "Percent"
+        }
+      ],
+      "Projectile": [
+        {
+          "Amount": 0.05,
+          "CalculationType": "Percent"
+        }
+      ]
+    },
+    "StatModifiers": {
+      "Health": [
+        {
+          "Amount": 9,
+          "CalculationType": "Additive"
+        }
+      ]
+    },
+    "Regenerating": {
+      "Health": [
+        {
+          "Interval": 1,
+          "Amount": 0.1,
+          "RegenType": "Additive"
+        }
+      ]
+    },
+    "DamageEnhancement": {
+      "Earth": [
+        {
+          "Target": "Max",
+          "CalculationType": "Multiplicative",
+          "Amount": 0.09
+        }
+      ]
+    }
+  },
+  "MaxDurability": 100,
+  "DurabilityLossOnHit": 0.5,
+  "Tags": {
+    "Type": [
+      "Armor"
+    ],
+    "Family": [
+      "Iron"
+    ]
+  },
+  "SubCategory": "Kweebec",
+  "ResourceTypes": [
+    {
+      "Id": "Resource_Kweebec_Mask"
+    }
+  ]
+}

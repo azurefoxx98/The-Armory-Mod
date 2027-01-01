@@ -22,15 +22,15 @@
         {
           "id": "2",
           "name": "Helmet_Base",
-          "position": {"x": 0, "y": 1, "z": -1.5},
+          "position": {"x": 0, "y": -20, "z": 0.5},
           "orientation": {"x": 0, "y": 0, "z": 0, "w": 1},
           "shape": {
             "type": "box",
-            "offset": {"x": 0, "y": -0.25, "z": 2},
-            "stretch": {"x": 1, "y": 1, "z": 1.1125},
+            "offset": {"x": 0, "y": 21, "z": -1.5},
+            "stretch": {"x": 1, "y": 1, "z": 1.125},
             "settings": {
               "isPiece": false,
-              "size": {"x": 32, "y": 30, "z": 29}
+              "size": {"x": 32, "y": 30, "z": 25}
             },
             "textureLayout": {
               "back": {
@@ -39,12 +39,7 @@
                 "angle": 0
               },
               "right": {
-                "offset": {"x": 68, "y": 89},
-                "mirror": {"x": false, "y": false},
-                "angle": 0
-              },
-              "front": {
-                "offset": {"x": 68, "y": 30},
+                "offset": {"x": 72, "y": 89},
                 "mirror": {"x": false, "y": false},
                 "angle": 0
               },
@@ -54,13 +49,13 @@
                 "angle": 0
               },
               "top": {
-                "offset": {"x": 68, "y": 60},
-                "mirror": {"x": false, "y": false},
+                "offset": {"x": 100, "y": 89},
+                "mirror": {"x": true, "y": true},
                 "angle": 0
               },
               "bottom": {
-                "offset": {"x": 86, "y": 0},
-                "mirror": {"x": false, "y": false},
+                "offset": {"x": 118, "y": 4},
+                "mirror": {"x": true, "y": false},
                 "angle": 0
               }
             },
@@ -73,7 +68,49 @@
             {
               "id": "3",
               "name": "Head--C1",
-              "position": {"x": 0, "y": -0.5, "z": 0},
+              "position": {"x": -13.5076, "y": 0, "z": 10.78682},
+              "orientation": {"x": 0, "y": -0.08716, "z": 0, "w": 0.99619},
+              "shape": {
+                "type": "box",
+                "offset": {"x": 6, "y": 0, "z": 1.5},
+                "stretch": {"x": 1.1, "y": 0.9875, "z": 1.125},
+                "settings": {
+                  "isPiece": false,
+                  "size": {"x": 16, "y": 30, "z": 8},
+                  "isStaticBox": true
+                },
+                "textureLayout": {
+                  "front": {
+                    "offset": {"x": 68, "y": 30},
+                    "mirror": {"x": false, "y": false},
+                    "angle": 0
+                  },
+                  "left": {
+                    "offset": {"x": 118, "y": 89},
+                    "mirror": {"x": false, "y": false},
+                    "angle": 0
+                  },
+                  "top": {
+                    "offset": {"x": 100, "y": 68},
+                    "mirror": {"x": true, "y": true},
+                    "angle": 0
+                  },
+                  "bottom": {
+                    "offset": {"x": 118, "y": 0},
+                    "mirror": {"x": true, "y": false},
+                    "angle": 0
+                  }
+                },
+                "unwrapMode": "custom",
+                "visible": true,
+                "doubleSided": false,
+                "shadingMode": "flat"
+              }
+            },
+            {
+              "id": "4",
+              "name": "Head--C2",
+              "position": {"x": 0, "y": -0.5, "z": 2},
               "orientation": {"x": 0, "y": 0, "z": 0, "w": 1},
               "shape": {
                 "type": "box",
@@ -106,13 +143,13 @@
                     "angle": 0
                   },
                   "top": {
-                    "offset": {"x": 221, "y": 39},
-                    "mirror": {"x": false, "y": false},
+                    "offset": {"x": 224, "y": 46},
+                    "mirror": {"x": true, "y": true},
                     "angle": 0
                   },
                   "bottom": {
-                    "offset": {"x": 227, "y": 117},
-                    "mirror": {"x": false, "y": false},
+                    "offset": {"x": 230, "y": 117},
+                    "mirror": {"x": true, "y": false},
                     "angle": 0
                   }
                 },
@@ -123,9 +160,9 @@
               }
             },
             {
-              "id": "4",
-              "name": "Head--C2",
-              "position": {"x": -6.5, "y": 14, "z": 15},
+              "id": "5",
+              "name": "Head--C3",
+              "position": {"x": -6.5, "y": 14, "z": 18},
               "orientation": {"x": 0, "y": 0.70711, "z": 0, "w": 0.70711},
               "shape": {
                 "type": "box",
@@ -158,13 +195,13 @@
                     "angle": 0
                   },
                   "top": {
-                    "offset": {"x": 227, "y": 141},
-                    "mirror": {"x": false, "y": false},
+                    "offset": {"x": 230, "y": 148},
+                    "mirror": {"x": true, "y": true},
                     "angle": 0
                   },
                   "bottom": {
-                    "offset": {"x": 230, "y": 117},
-                    "mirror": {"x": false, "y": false},
+                    "offset": {"x": 233, "y": 117},
+                    "mirror": {"x": true, "y": false},
                     "angle": 0
                   }
                 },
@@ -175,9 +212,9 @@
               }
             },
             {
-              "id": "5",
-              "name": "Head--C3",
-              "position": {"x": 0, "y": 13, "z": -12.5},
+              "id": "6",
+              "name": "Head--C4",
+              "position": {"x": 0, "y": 13, "z": -10.5},
               "orientation": {"x": -0.38268, "y": 0, "z": 0, "w": 0.92388},
               "shape": {
                 "type": "box",
@@ -210,65 +247,13 @@
                     "angle": 0
                   },
                   "top": {
-                    "offset": {"x": 224, "y": 55},
-                    "mirror": {"x": false, "y": false},
+                    "offset": {"x": 232, "y": 63},
+                    "mirror": {"x": true, "y": true},
                     "angle": 0
                   },
                   "bottom": {
-                    "offset": {"x": 224, "y": 63},
-                    "mirror": {"x": false, "y": false},
-                    "angle": 0
-                  }
-                },
-                "unwrapMode": "custom",
-                "visible": true,
-                "doubleSided": false,
-                "shadingMode": "flat"
-              }
-            },
-            {
-              "id": "6",
-              "name": "Head--C4",
-              "position": {"x": 0, "y": 13, "z": -12.5},
-              "orientation": {"x": -0.38268, "y": 0, "z": 0, "w": 0.92388},
-              "shape": {
-                "type": "box",
-                "offset": {"x": 0, "y": 19, "z": -12},
-                "stretch": {"x": 1, "y": 1, "z": 1},
-                "settings": {
-                  "isPiece": false,
-                  "size": {"x": 0, "y": 46, "z": 54},
-                  "isStaticBox": true
-                },
-                "textureLayout": {
-                  "back": {
-                    "offset": {"x": 0, "y": 0},
-                    "mirror": {"x": false, "y": false},
-                    "angle": 0
-                  },
-                  "right": {
-                    "offset": {"x": 0, "y": 0},
-                    "mirror": {"x": false, "y": false},
-                    "angle": 0
-                  },
-                  "front": {
-                    "offset": {"x": 0, "y": 0},
-                    "mirror": {"x": false, "y": false},
-                    "angle": 0
-                  },
-                  "left": {
-                    "offset": {"x": 54, "y": 0},
+                    "offset": {"x": 232, "y": 63},
                     "mirror": {"x": true, "y": false},
-                    "angle": 0
-                  },
-                  "top": {
-                    "offset": {"x": 0, "y": 0},
-                    "mirror": {"x": false, "y": false},
-                    "angle": 0
-                  },
-                  "bottom": {
-                    "offset": {"x": 0, "y": 0},
-                    "mirror": {"x": false, "y": false},
                     "angle": 0
                   }
                 },
@@ -281,7 +266,148 @@
             {
               "id": "7",
               "name": "Head--C5",
-              "position": {"x": 0, "y": -16, "z": -12.5},
+              "position": {"x": 0, "y": 12.94975, "z": -7.62132},
+              "orientation": {"x": -0.35355, "y": -0.35355, "z": 0.14645, "w": 0.85355},
+              "shape": {
+                "type": "box",
+                "offset": {"x": 0, "y": 14, "z": -4.5},
+                "stretch": {"x": 1, "y": 1, "z": 1},
+                "settings": {
+                  "isPiece": false,
+                  "size": {"x": 0, "y": 46, "z": 9},
+                  "isStaticBox": true
+                },
+                "textureLayout": {
+                  "back": {
+                    "offset": {"x": 0, "y": 0},
+                    "mirror": {"x": false, "y": false},
+                    "angle": 0
+                  },
+                  "right": {
+                    "offset": {"x": 13, "y": 0},
+                    "mirror": {"x": false, "y": false},
+                    "angle": 0
+                  },
+                  "front": {
+                    "offset": {"x": 0, "y": 0},
+                    "mirror": {"x": false, "y": false},
+                    "angle": 0
+                  },
+                  "top": {
+                    "offset": {"x": 0, "y": 22},
+                    "mirror": {"x": false, "y": true},
+                    "angle": 0
+                  },
+                  "bottom": {
+                    "offset": {"x": 0, "y": 13},
+                    "mirror": {"x": false, "y": false},
+                    "angle": 0
+                  }
+                },
+                "unwrapMode": "custom",
+                "visible": true,
+                "doubleSided": true,
+                "shadingMode": "flat"
+              }
+            },
+            {
+              "id": "8",
+              "name": "Head--C6",
+              "position": {"x": 0, "y": 18.56352, "z": -19.91194},
+              "orientation": {"x": -0.46175, "y": 0, "z": 0, "w": 0.88701},
+              "shape": {
+                "type": "box",
+                "offset": {"x": 0, "y": 14, "z": -13},
+                "stretch": {"x": 1, "y": 1, "z": 1},
+                "settings": {
+                  "isPiece": false,
+                  "size": {"x": 0, "y": 46, "z": 40},
+                  "isStaticBox": true
+                },
+                "textureLayout": {
+                  "back": {
+                    "offset": {"x": 0, "y": 0},
+                    "mirror": {"x": false, "y": false},
+                    "angle": 0
+                  },
+                  "right": {
+                    "offset": {"x": 6, "y": 0},
+                    "mirror": {"x": false, "y": false},
+                    "angle": 0
+                  },
+                  "front": {
+                    "offset": {"x": 0, "y": 0},
+                    "mirror": {"x": false, "y": false},
+                    "angle": 0
+                  },
+                  "top": {
+                    "offset": {"x": 0, "y": 46},
+                    "mirror": {"x": false, "y": true},
+                    "angle": 0
+                  },
+                  "bottom": {
+                    "offset": {"x": 0, "y": 6},
+                    "mirror": {"x": false, "y": false},
+                    "angle": 0
+                  }
+                },
+                "unwrapMode": "custom",
+                "visible": true,
+                "doubleSided": true,
+                "shadingMode": "flat"
+              }
+            },
+            {
+              "id": "9",
+              "name": "Head--C7",
+              "position": {"x": 6.36396, "y": 18.34924, "z": -22.02082},
+              "orientation": {"x": -0.38259, "y": -0.02015, "z": 0.00835, "w": 0.92366},
+              "shape": {
+                "type": "box",
+                "offset": {"x": 0, "y": 0, "z": -12},
+                "stretch": {"x": 1, "y": 1, "z": 1},
+                "settings": {
+                  "isPiece": false,
+                  "size": {"x": 0, "y": 46, "z": 24},
+                  "isStaticBox": true
+                },
+                "textureLayout": {
+                  "back": {
+                    "offset": {"x": 0, "y": 0},
+                    "mirror": {"x": false, "y": false},
+                    "angle": 0
+                  },
+                  "right": {
+                    "offset": {"x": 22, "y": 0},
+                    "mirror": {"x": false, "y": false},
+                    "angle": 0
+                  },
+                  "front": {
+                    "offset": {"x": 0, "y": 0},
+                    "mirror": {"x": false, "y": false},
+                    "angle": 0
+                  },
+                  "top": {
+                    "offset": {"x": 0, "y": -2},
+                    "mirror": {"x": false, "y": false},
+                    "angle": 0
+                  },
+                  "bottom": {
+                    "offset": {"x": 0, "y": 22},
+                    "mirror": {"x": false, "y": false},
+                    "angle": 0
+                  }
+                },
+                "unwrapMode": "custom",
+                "visible": true,
+                "doubleSided": true,
+                "shadingMode": "flat"
+              }
+            },
+            {
+              "id": "10",
+              "name": "Head--C8",
+              "position": {"x": 0, "y": -16, "z": -10.5},
               "orientation": {"x": -0.38268, "y": 0, "z": 0, "w": 0.92388},
               "shape": {
                 "type": "box",
@@ -314,13 +440,13 @@
                     "angle": 0
                   },
                   "top": {
-                    "offset": {"x": 154, "y": 102},
-                    "mirror": {"x": false, "y": false},
+                    "offset": {"x": 188, "y": 112},
+                    "mirror": {"x": true, "y": true},
                     "angle": 0
                   },
                   "bottom": {
-                    "offset": {"x": 163, "y": 158},
-                    "mirror": {"x": false, "y": false},
+                    "offset": {"x": 197, "y": 158},
+                    "mirror": {"x": true, "y": false},
                     "angle": 0
                   }
                 },
@@ -331,22 +457,22 @@
               }
             },
             {
-              "id": "8",
-              "name": "Head--C6",
-              "position": {"x": 0, "y": 4.5, "z": -3},
-              "orientation": {"x": 0, "y": 0, "z": 0, "w": 1},
+              "id": "11",
+              "name": "Head--C9",
+              "position": {"x": -15.31063, "y": -2.5, "z": 11.12155},
+              "orientation": {"x": 0, "y": -0.08716, "z": 0, "w": 0.99619},
               "shape": {
                 "type": "box",
-                "offset": {"x": 0, "y": -4.5, "z": 8.5},
-                "stretch": {"x": 1, "y": 1, "z": 1},
+                "offset": {"x": 7, "y": 2.5, "z": 4.5},
+                "stretch": {"x": 1.125, "y": 1, "z": 1},
                 "settings": {
                   "isPiece": false,
-                  "size": {"x": 36, "y": 12, "z": 24},
+                  "size": {"x": 18, "y": 12, "z": 8},
                   "isStaticBox": true
                 },
                 "textureLayout": {
                   "back": {
-                    "offset": {"x": 109, "y": 141},
+                    "offset": {"x": 127, "y": 141},
                     "mirror": {"x": false, "y": false},
                     "angle": 0
                   },
@@ -361,18 +487,18 @@
                     "angle": 0
                   },
                   "left": {
-                    "offset": {"x": 181, "y": 21},
+                    "offset": {"x": 197, "y": 21},
                     "mirror": {"x": false, "y": false},
                     "angle": 0
                   },
                   "top": {
-                    "offset": {"x": 100, "y": 29},
-                    "mirror": {"x": false, "y": false},
+                    "offset": {"x": 136, "y": 37},
+                    "mirror": {"x": true, "y": true},
                     "angle": 0
                   },
                   "bottom": {
-                    "offset": {"x": 100, "y": 53},
-                    "mirror": {"x": false, "y": false},
+                    "offset": {"x": 136, "y": 53},
+                    "mirror": {"x": true, "y": false},
                     "angle": 0
                   }
                 },
@@ -383,9 +509,61 @@
               }
             },
             {
-              "id": "9",
-              "name": "Head--C7",
-              "position": {"x": 6.5, "y": 14, "z": 15},
+              "id": "12",
+              "name": "Head--C10",
+              "position": {"x": 0, "y": 4.5, "z": -1},
+              "orientation": {"x": 0, "y": 0, "z": 0, "w": 1},
+              "shape": {
+                "type": "box",
+                "offset": {"x": 0, "y": -4.5, "z": 4.5},
+                "stretch": {"x": 1, "y": 1, "z": 1},
+                "settings": {
+                  "isPiece": false,
+                  "size": {"x": 36, "y": 12, "z": 16},
+                  "isStaticBox": true
+                },
+                "textureLayout": {
+                  "back": {
+                    "offset": {"x": 109, "y": 141},
+                    "mirror": {"x": false, "y": false},
+                    "angle": 0
+                  },
+                  "right": {
+                    "offset": {"x": 108, "y": 77},
+                    "mirror": {"x": false, "y": false},
+                    "angle": 0
+                  },
+                  "front": {
+                    "offset": {"x": 145, "y": 22},
+                    "mirror": {"x": false, "y": false},
+                    "angle": 0
+                  },
+                  "left": {
+                    "offset": {"x": 181, "y": 21},
+                    "mirror": {"x": false, "y": false},
+                    "angle": 0
+                  },
+                  "top": {
+                    "offset": {"x": 136, "y": 53},
+                    "mirror": {"x": true, "y": true},
+                    "angle": 0
+                  },
+                  "bottom": {
+                    "offset": {"x": 136, "y": 61},
+                    "mirror": {"x": true, "y": false},
+                    "angle": 0
+                  }
+                },
+                "unwrapMode": "custom",
+                "visible": true,
+                "doubleSided": false,
+                "shadingMode": "flat"
+              }
+            },
+            {
+              "id": "13",
+              "name": "Head--C11",
+              "position": {"x": 6.5, "y": 14, "z": 18},
               "orientation": {"x": 0, "y": -0.70711, "z": 0, "w": 0.70711},
               "shape": {
                 "type": "box",
@@ -418,13 +596,13 @@
                     "angle": 0
                   },
                   "top": {
-                    "offset": {"x": 230, "y": 141},
-                    "mirror": {"x": false, "y": false},
+                    "offset": {"x": 233, "y": 148},
+                    "mirror": {"x": true, "y": true},
                     "angle": 0
                   },
                   "bottom": {
-                    "offset": {"x": 231, "y": 148},
-                    "mirror": {"x": false, "y": false},
+                    "offset": {"x": 234, "y": 148},
+                    "mirror": {"x": true, "y": false},
                     "angle": 0
                   }
                 },
@@ -435,9 +613,9 @@
               }
             },
             {
-              "id": "10",
-              "name": "Head--C8",
-              "position": {"x": 0, "y": -0.5, "z": 0},
+              "id": "14",
+              "name": "Head--C12",
+              "position": {"x": 0, "y": -0.5, "z": 2},
               "orientation": {"x": 0, "y": 0, "z": 0, "w": 1},
               "shape": {
                 "type": "box",
@@ -450,33 +628,221 @@
                 },
                 "textureLayout": {
                   "back": {
-                    "offset": {"x": 232, "y": 20},
-                    "mirror": {"x": true, "y": false},
+                    "offset": {"x": 220, "y": 230},
+                    "mirror": {"x": false, "y": false},
                     "angle": 0
                   },
                   "right": {
-                    "offset": {"x": 231, "y": 148},
-                    "mirror": {"x": true, "y": false},
+                    "offset": {"x": 225, "y": 212},
+                    "mirror": {"x": false, "y": false},
                     "angle": 0
                   },
                   "front": {
-                    "offset": {"x": 233, "y": 188},
-                    "mirror": {"x": true, "y": false},
+                    "offset": {"x": 45, "y": 231},
+                    "mirror": {"x": false, "y": false},
                     "angle": 0
                   },
                   "left": {
-                    "offset": {"x": 60, "y": 131},
+                    "offset": {"x": 225, "y": 220},
+                    "mirror": {"x": false, "y": false},
+                    "angle": 0
+                  },
+                  "top": {
+                    "offset": {"x": 234, "y": 162},
+                    "mirror": {"x": true, "y": true},
+                    "angle": 0
+                  },
+                  "bottom": {
+                    "offset": {"x": 194, "y": 231},
+                    "mirror": {"x": true, "y": false},
+                    "angle": 0
+                  }
+                },
+                "unwrapMode": "custom",
+                "visible": true,
+                "doubleSided": false,
+                "shadingMode": "flat"
+              }
+            },
+            {
+              "id": "15",
+              "name": "Head--C13",
+              "position": {"x": -6.36396, "y": 18.34924, "z": -22.02082},
+              "orientation": {"x": -0.38259, "y": 0.02015, "z": -0.00835, "w": 0.92366},
+              "shape": {
+                "type": "box",
+                "offset": {"x": 0, "y": 0, "z": -12},
+                "stretch": {"x": 1, "y": 1, "z": 1},
+                "settings": {
+                  "isPiece": false,
+                  "size": {"x": 0, "y": 46, "z": 24},
+                  "isStaticBox": true
+                },
+                "textureLayout": {
+                  "back": {
+                    "offset": {"x": 0, "y": 0},
+                    "mirror": {"x": false, "y": false},
+                    "angle": 0
+                  },
+                  "front": {
+                    "offset": {"x": 0, "y": 0},
+                    "mirror": {"x": false, "y": false},
+                    "angle": 0
+                  },
+                  "left": {
+                    "offset": {"x": 46, "y": 0},
                     "mirror": {"x": true, "y": false},
                     "angle": 0
                   },
                   "top": {
-                    "offset": {"x": 224, "y": 39},
-                    "mirror": {"x": true, "y": false},
+                    "offset": {"x": 0, "y": -2},
+                    "mirror": {"x": false, "y": false},
                     "angle": 0
                   },
                   "bottom": {
-                    "offset": {"x": 230, "y": 117},
+                    "offset": {"x": 0, "y": 22},
+                    "mirror": {"x": false, "y": false},
+                    "angle": 0
+                  }
+                },
+                "unwrapMode": "custom",
+                "visible": true,
+                "doubleSided": true,
+                "shadingMode": "flat"
+              }
+            },
+            {
+              "id": "16",
+              "name": "Head--C14",
+              "position": {"x": 0, "y": 12.94975, "z": -7.62132},
+              "orientation": {"x": -0.35355, "y": 0.35355, "z": -0.14645, "w": 0.85355},
+              "shape": {
+                "type": "box",
+                "offset": {"x": 0, "y": 14, "z": -4.5},
+                "stretch": {"x": 1, "y": 1, "z": 1},
+                "settings": {
+                  "isPiece": false,
+                  "size": {"x": 0, "y": 46, "z": 9},
+                  "isStaticBox": true
+                },
+                "textureLayout": {
+                  "back": {
+                    "offset": {"x": 0, "y": 0},
+                    "mirror": {"x": false, "y": false},
+                    "angle": 0
+                  },
+                  "front": {
+                    "offset": {"x": 0, "y": 0},
+                    "mirror": {"x": false, "y": false},
+                    "angle": 0
+                  },
+                  "left": {
+                    "offset": {"x": 22, "y": 0},
                     "mirror": {"x": true, "y": false},
+                    "angle": 0
+                  },
+                  "top": {
+                    "offset": {"x": 0, "y": 22},
+                    "mirror": {"x": false, "y": true},
+                    "angle": 0
+                  },
+                  "bottom": {
+                    "offset": {"x": 0, "y": 13},
+                    "mirror": {"x": false, "y": false},
+                    "angle": 0
+                  }
+                },
+                "unwrapMode": "custom",
+                "visible": true,
+                "doubleSided": true,
+                "shadingMode": "flat"
+              }
+            },
+            {
+              "id": "17",
+              "name": "Head--C15",
+              "position": {"x": 15.31063, "y": -2.5, "z": 11.12155},
+              "orientation": {"x": 0, "y": 0.08716, "z": 0, "w": 0.99619},
+              "shape": {
+                "type": "box",
+                "offset": {"x": -7, "y": 2.5, "z": 4.5},
+                "stretch": {"x": 1.125, "y": 1, "z": 1},
+                "settings": {
+                  "isPiece": false,
+                  "size": {"x": 18, "y": 12, "z": 8},
+                  "isStaticBox": true
+                },
+                "textureLayout": {
+                  "back": {
+                    "offset": {"x": 145, "y": 141},
+                    "mirror": {"x": true, "y": false},
+                    "angle": 0
+                  },
+                  "right": {
+                    "offset": {"x": 205, "y": 21},
+                    "mirror": {"x": true, "y": false},
+                    "angle": 0
+                  },
+                  "front": {
+                    "offset": {"x": 163, "y": 22},
+                    "mirror": {"x": true, "y": false},
+                    "angle": 0
+                  },
+                  "left": {
+                    "offset": {"x": 108, "y": 77},
+                    "mirror": {"x": true, "y": false},
+                    "angle": 0
+                  },
+                  "top": {
+                    "offset": {"x": 118, "y": 37},
+                    "mirror": {"x": false, "y": true},
+                    "angle": 0
+                  },
+                  "bottom": {
+                    "offset": {"x": 118, "y": 53},
+                    "mirror": {"x": false, "y": false},
+                    "angle": 0
+                  }
+                },
+                "unwrapMode": "custom",
+                "visible": true,
+                "doubleSided": false,
+                "shadingMode": "flat"
+              }
+            },
+            {
+              "id": "18",
+              "name": "Head--C16",
+              "position": {"x": 13.5076, "y": 0, "z": 10.78682},
+              "orientation": {"x": 0, "y": 0.08716, "z": 0, "w": 0.99619},
+              "shape": {
+                "type": "box",
+                "offset": {"x": -6, "y": 0, "z": 1.5},
+                "stretch": {"x": 1.1, "y": 0.9875, "z": 1.125},
+                "settings": {
+                  "isPiece": false,
+                  "size": {"x": 16, "y": 30, "z": 8},
+                  "isStaticBox": true
+                },
+                "textureLayout": {
+                  "right": {
+                    "offset": {"x": 126, "y": 89},
+                    "mirror": {"x": true, "y": false},
+                    "angle": 0
+                  },
+                  "front": {
+                    "offset": {"x": 84, "y": 30},
+                    "mirror": {"x": true, "y": false},
+                    "angle": 0
+                  },
+                  "top": {
+                    "offset": {"x": 84, "y": 68},
+                    "mirror": {"x": false, "y": true},
+                    "angle": 0
+                  },
+                  "bottom": {
+                    "offset": {"x": 102, "y": 0},
+                    "mirror": {"x": false, "y": false},
                     "angle": 0
                   }
                 },

@@ -1,0 +1,109 @@
+{
+  "TranslationProperties": {
+    "Name": "server.items.LeafSkirt.name"
+  },
+  "Quality": "Uncommon",
+  "ItemLevel": 20,
+  "PlayerAnimationsId": "Block",
+  "ItemSoundSetId": "ISS_Armor_Heavy",
+  "Categories": [
+    "ArmoryCategory.ArmoryArmors",
+"Items.Armors"
+  ],
+  "Icon": "Icons/ItemsGenerated/Kweebec_Skirt.png",
+  "IconProperties": {
+    "Scale": 0.7,
+    "Translation": [
+      -8,
+      16
+    ],
+    "Rotation": [
+      -6,
+      8,
+      15
+    ]
+  },
+  "Model": "Items/Armors/Kweebec/Skirt/Kweebec_Rootling_Belt_Petalwear.blockymodel",
+  "Texture": "Items/Armors/Kweebec/Skirt/Kweebec_Rootling_Belt_Petalwear.png",
+  "Interactions": {
+    "Primary": {
+      "Interactions": [
+        {
+          "Type": "EquipItem"
+        }
+      ]
+    },
+    "Secondary": {
+      "Interactions": [
+        {
+          "Type": "EquipItem"
+        }
+      ]
+    }
+  },
+  "Armor": {
+    "ArmorSlot": "Legs",
+    "BaseDamageResistance": 0,
+    "CosmeticsToHide": [
+      "Pants",
+      "Overpants",
+      "Shoes"
+    ],
+    "DamageResistance": {
+      "Physical": [
+        {
+          "Amount": 0.05,
+          "CalculationType": "Percent"
+        }
+      ],
+      "Projectile": [
+        {
+          "Amount": 0.05,
+          "CalculationType": "Percent"
+        }
+      ]
+    },
+    "StatModifiers": {
+      "Health": [
+        {
+          "Amount": 9,
+          "CalculationType": "Additive"
+        }
+      ]
+    },
+    "Regenerating": {
+      "Health": [
+        {
+          "Interval": 1,
+          "Amount": 0.1,
+          "RegenType": "Additive"
+        }
+      ]
+    },
+    "DamageEnhancement": {
+      "Earth": [
+        {
+          "Target": "Max",
+          "CalculationType": "Multiplicative",
+          "Amount": 0.09
+        }
+      ]
+    }
+  },
+  "MaxDurability": 100,
+  "DurabilityLossOnHit": 0.5,
+  "Tags": {
+    "Type": [
+      "Armor"
+    ],
+    "Family": [
+      "Iron"
+    ]
+  },
+  "SubCategory": "Kweebec",
+  "ResourceTypes": [
+    {
+      "Id": "Resource_Kweebec_Skirt"
+    }
+  ]
+}

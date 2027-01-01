@@ -30,7 +30,7 @@
     "Input": [
       {
         "Quantity": 1,
-        "ResourceTypeId": "RookHelm"
+        "ResourceTypeId": "RookFrostyHelm"
       }
     ],
     "BenchRequirement": [
@@ -82,6 +82,12 @@
           "Amount": 0.05,
           "CalculationType": "Percent"
         }
+      ],
+      "Ice": [
+        {
+          "CalculationType": "Percent",
+          "Amount": 0.15
+        }
       ]
     },
     "StatModifiers": {
@@ -89,6 +95,15 @@
         {
           "Amount": 9,
           "CalculationType": "Additive"
+        }
+      ]
+    },
+    "DamageEnhancement": {
+      "Ice": [
+        {
+          "Target": "Max",
+          "CalculationType": "Multiplicative",
+          "Amount": 0.05
         }
       ]
     }
@@ -105,7 +120,7 @@
   },
   "ResourceTypes": [
     {
-      "Id": "RookHelm"
+      "Id": "RookFrostyHelm"
     }
   ],
   "SubCategory": "Rook Set"

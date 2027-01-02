@@ -1,0 +1,26 @@
+{
+  "Parent": "RookHelmGreen",
+  "Quality": "Uncommon",
+  "Icon": "Icons/ItemsGenerated/RookHelmGreen_Gold_BlueOpen.png",
+  "Model": "Items/Armors/Knight/helmet_open.blockymodel",
+  "Texture": "Items/Armors/Knight/gold_blue.png",
+  "Recipe": {
+    "Input": [
+      {
+        "Quantity": 1,
+        "ResourceTypeId": "RookHelm"
+      }
+    ],
+    "BenchRequirement": [
+      {
+        "Id": "ArmoryAlteration",
+        "Type": "StructuralCrafting",
+        "Categories": [
+          "ArmoryAlteration"
+        ]
+      }
+    ],
+    "KnowledgeRequired": false,
+    "TimeSeconds": 0
+  }
+}
